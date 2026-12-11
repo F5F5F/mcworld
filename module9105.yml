@@ -1,0 +1,1140 @@
+code:
+  blocks:
+    exec_block_1_4_4:
+      category: METHOD
+      type: METHOD
+      name: update_win_top
+      location:
+        x: 4
+        y: 1
+        z: 4
+      actions:
+        action_block2:
+          category: VARIABLE_ACTION
+          type: VAR_GET_KEYS_SET
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: update_win_top___ks1
+                type: LOCAL
+            map:
+              type: VARIABLE
+              value:
+                name: top_wins
+                type: SAVED
+          location:
+            x: 4
+        condition_block3:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_LIST_CONTAINS
+          target: SELECTED
+          arguments:
+            elements:
+              type: LIST
+              value:
+                '1':
+                  type: TEXT
+                  value: '%selected%'
+            list:
+              type: VARIABLE
+              value:
+                name: update_win_top___ks1
+                type: LOCAL
+            all:
+              type: BOOLEAN
+              value: false
+          actions:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_PUT_INTO_MAP
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: top_wins
+                    type: SAVED
+                key:
+                  type: TEXT
+                  value: '%selected%'
+                value:
+                  type: VARIABLE
+                  value:
+                    name: '%selected%_wins'
+                    type: SAVED
+              target: SELECTED
+              location:
+                x: 4
+            action_block3:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: sort_map_desc__map
+                    type: LOCAL
+                value:
+                  type: VARIABLE
+                  value:
+                    name: top_wins
+                    type: SAVED
+              location:
+                x: 6
+            action_block4:
+              category: LAUNCH_METHOD_ACTION
+              type: LAUNCH_METHOD
+              name: sort_map_desc
+              arguments: {}
+              location:
+                x: 8
+            action_block5:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: top_wins
+                    type: SAVED
+                value:
+                  type: VARIABLE
+                  value:
+                    name: sort_map_desc__map
+                    type: LOCAL
+              location:
+                x: 10
+          else:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: last_in_top_name
+                    type: LOCAL
+                value:
+                  type: NUMBER
+                  value: 0.0
+              location:
+                x: 4
+            action_block3:
+              category: VARIABLE_ACTION
+              type: VAR_GET_KEYS_SET
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: update_win_top___ml2
+                    type: LOCAL
+                map:
+                  type: VARIABLE
+                  value:
+                    name: top_wins
+                    type: SAVED
+              location:
+                x: 6
+            action_block4:
+              category: VARIABLE_ACTION
+              type: VAR_GET_LIST_SIZE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: update_win_top___mn3
+                    type: LOCAL
+                list:
+                  type: VARIABLE
+                  value:
+                    name: update_win_top___ml2
+                    type: LOCAL
+              location:
+                x: 8
+            condition_block5:
+              category: VARIABLE_CONDITION
+              type: IF_VAR_NUMBER_GREATER
+              target: RANDOM_PLAYER
+              arguments:
+                first:
+                  type: VARIABLE
+                  value:
+                    name: update_win_top___mn3
+                    type: LOCAL
+                second:
+                  type: NUMBER
+                  value: 10.0
+                equals:
+                  type: BOOLEAN
+                  value: true
+              actions:
+                action_block2:
+                  category: VARIABLE_ACTION
+                  type: VAR_GET_BY_ID_FROM_LIST
+                  arguments:
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: last_in_top_name
+                        type: LOCAL
+                    list:
+                      type: VARIABLE
+                      value:
+                        name: update_win_top___ml2
+                        type: LOCAL
+                    index:
+                      type: NUMBER
+                      value: 10.0
+                  location:
+                    x: 4
+              location:
+                x: 10
+            action_block6:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: last_in_top_value
+                    type: LOCAL
+                value:
+                  type: NUMBER
+                  value: 0.0
+              location:
+                x: 12
+            action_block7:
+              category: VARIABLE_ACTION
+              type: VAR_GET_VALUES_SET
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: update_win_top___ml4
+                    type: LOCAL
+                map:
+                  type: VARIABLE
+                  value:
+                    name: top_wins
+                    type: SAVED
+              location:
+                x: 14
+            action_block8:
+              category: VARIABLE_ACTION
+              type: VAR_GET_LIST_SIZE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: update_win_top___mn5
+                    type: LOCAL
+                list:
+                  type: VARIABLE
+                  value:
+                    name: update_win_top___ml4
+                    type: LOCAL
+              location:
+                x: 16
+            condition_block9:
+              category: VARIABLE_CONDITION
+              type: IF_VAR_NUMBER_GREATER
+              target: RANDOM_PLAYER
+              arguments:
+                first:
+                  type: VARIABLE
+                  value:
+                    name: update_win_top___mn5
+                    type: LOCAL
+                second:
+                  type: NUMBER
+                  value: 10.0
+                equals:
+                  type: BOOLEAN
+                  value: true
+              actions:
+                action_block2:
+                  category: VARIABLE_ACTION
+                  type: VAR_GET_BY_ID_FROM_LIST
+                  arguments:
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: last_in_top_value
+                        type: LOCAL
+                    list:
+                      type: VARIABLE
+                      value:
+                        name: update_win_top___ml4
+                        type: LOCAL
+                    index:
+                      type: NUMBER
+                      value: 10.0
+                  location:
+                    x: 4
+              location:
+                x: 18
+            condition_block10:
+              category: VARIABLE_CONDITION
+              type: IF_VAR_NUMBER_GREATER
+              target: SELECTED
+              arguments:
+                first:
+                  type: VARIABLE
+                  value:
+                    name: '%selected%_wins'
+                    type: SAVED
+                second:
+                  type: VARIABLE
+                  value:
+                    name: last_in_top_value
+                    type: LOCAL
+                equals:
+                  type: BOOLEAN
+                  value: false
+              actions:
+                action_block2:
+                  category: VARIABLE_ACTION
+                  type: VAR_REMOVE_FROM_MAP_BY_KEY
+                  arguments:
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: top_wins
+                        type: SAVED
+                    key:
+                      type: VARIABLE
+                      value:
+                        name: last_in_top_name
+                        type: LOCAL
+                  location:
+                    x: 4
+                action_block3:
+                  category: VARIABLE_ACTION
+                  type: VAR_PUT_INTO_MAP
+                  arguments:
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: top_wins
+                        type: SAVED
+                    key:
+                      type: TEXT
+                      value: '%selected%'
+                    value:
+                      type: VARIABLE
+                      value:
+                        name: '%selected%_wins'
+                        type: SAVED
+                  target: SELECTED
+                  location:
+                    x: 6
+                action_block4:
+                  category: VARIABLE_ACTION
+                  type: VAR_SET_VALUE
+                  arguments:
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: sort_map_desc__map
+                        type: LOCAL
+                    value:
+                      type: VARIABLE
+                      value:
+                        name: top_wins
+                        type: SAVED
+                  location:
+                    x: 8
+                action_block5:
+                  category: LAUNCH_METHOD_ACTION
+                  type: LAUNCH_METHOD
+                  name: sort_map_desc
+                  arguments: {}
+                  location:
+                    x: 10
+                action_block6:
+                  category: VARIABLE_ACTION
+                  type: VAR_SET_VALUE
+                  arguments:
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: top_wins
+                        type: SAVED
+                    value:
+                      type: VARIABLE
+                      value:
+                        name: sort_map_desc__map
+                        type: LOCAL
+                  location:
+                    x: 12
+              location:
+                x: 20
+          location:
+            x: 6
+        action_block4:
+          category: LAUNCH_METHOD_ACTION
+          type: LAUNCH_METHOD
+          name: upd_rating_top
+          arguments: {}
+          target: SELECTED
+          location:
+            x: 8
+    exec_block_1_4_8:
+      category: METHOD
+      type: METHOD
+      name: upd_rating_top
+      location:
+        x: 4
+        y: 1
+        z: 8
+      actions:
+        action_block2:
+          category: VARIABLE_ACTION
+          type: VAR_SET_VALUE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: calc_rating__name
+                type: LOCAL
+            value:
+              type: TEXT
+              value: '%selected%'
+          target: SELECTED
+          location:
+            x: 4
+        action_block3:
+          category: VARIABLE_ACTION
+          type: VAR_SET_VALUE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: calc_rating__rating
+                type: LOCAL
+            value:
+              type: VARIABLE
+              value:
+                name: upd_rating_top__pl_rating
+                type: LOCAL
+          location:
+            x: 6
+        action_block4:
+          category: LAUNCH_METHOD_ACTION
+          type: LAUNCH_METHOD
+          name: calc_rating
+          arguments: {}
+          target: SELECTED
+          location:
+            x: 8
+        action_block5:
+          category: VARIABLE_ACTION
+          type: VAR_SET_VALUE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: upd_rating_top__pl_rating
+                type: LOCAL
+            value:
+              type: VARIABLE
+              value:
+                name: calc_rating__rating
+                type: LOCAL
+          location:
+            x: 10
+        action_block6:
+          category: VARIABLE_ACTION
+          type: VAR_GET_KEYS_SET
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: upd_rating_top___ks1
+                type: LOCAL
+            map:
+              type: VARIABLE
+              value:
+                name: top_rating
+                type: SAVED
+          location:
+            x: 12
+        condition_block7:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_LIST_CONTAINS
+          target: SELECTED
+          arguments:
+            elements:
+              type: LIST
+              value:
+                '1':
+                  type: TEXT
+                  value: '%selected%'
+            list:
+              type: VARIABLE
+              value:
+                name: upd_rating_top___ks1
+                type: LOCAL
+            all:
+              type: BOOLEAN
+              value: false
+          actions:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_PUT_INTO_MAP
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: top_rating
+                    type: SAVED
+                key:
+                  type: TEXT
+                  value: '%selected%'
+                value:
+                  type: VARIABLE
+                  value:
+                    name: upd_rating_top__pl_rating
+                    type: LOCAL
+              target: SELECTED
+              location:
+                x: 4
+            action_block3:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: sort_map_desc__map
+                    type: LOCAL
+                value:
+                  type: VARIABLE
+                  value:
+                    name: top_rating
+                    type: SAVED
+              location:
+                x: 6
+            action_block4:
+              category: LAUNCH_METHOD_ACTION
+              type: LAUNCH_METHOD
+              name: sort_map_desc
+              arguments: {}
+              location:
+                x: 8
+            action_block5:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: top_rating
+                    type: SAVED
+                value:
+                  type: VARIABLE
+                  value:
+                    name: sort_map_desc__map
+                    type: LOCAL
+              location:
+                x: 10
+          else:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: last_in_top_name
+                    type: LOCAL
+                value:
+                  type: NUMBER
+                  value: 0.0
+              location:
+                x: 4
+            action_block3:
+              category: VARIABLE_ACTION
+              type: VAR_GET_KEYS_SET
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: upd_rating_top___ml2
+                    type: LOCAL
+                map:
+                  type: VARIABLE
+                  value:
+                    name: top_rating
+                    type: SAVED
+              location:
+                x: 6
+            action_block4:
+              category: VARIABLE_ACTION
+              type: VAR_GET_LIST_SIZE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: upd_rating_top___mn3
+                    type: LOCAL
+                list:
+                  type: VARIABLE
+                  value:
+                    name: upd_rating_top___ml2
+                    type: LOCAL
+              location:
+                x: 8
+            condition_block5:
+              category: VARIABLE_CONDITION
+              type: IF_VAR_NUMBER_GREATER
+              target: RANDOM_PLAYER
+              arguments:
+                first:
+                  type: VARIABLE
+                  value:
+                    name: upd_rating_top___mn3
+                    type: LOCAL
+                second:
+                  type: NUMBER
+                  value: 10.0
+                equals:
+                  type: BOOLEAN
+                  value: true
+              actions:
+                action_block2:
+                  category: VARIABLE_ACTION
+                  type: VAR_GET_BY_ID_FROM_LIST
+                  arguments:
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: last_in_top_name
+                        type: LOCAL
+                    list:
+                      type: VARIABLE
+                      value:
+                        name: upd_rating_top___ml2
+                        type: LOCAL
+                    index:
+                      type: NUMBER
+                      value: 10.0
+                  location:
+                    x: 4
+              location:
+                x: 10
+            action_block6:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: last_in_top_value
+                    type: LOCAL
+                value:
+                  type: NUMBER
+                  value: 0.0
+              location:
+                x: 12
+            action_block7:
+              category: VARIABLE_ACTION
+              type: VAR_GET_VALUES_SET
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: upd_rating_top___ml4
+                    type: LOCAL
+                map:
+                  type: VARIABLE
+                  value:
+                    name: top_rating
+                    type: SAVED
+              location:
+                x: 14
+            action_block8:
+              category: VARIABLE_ACTION
+              type: VAR_GET_LIST_SIZE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: upd_rating_top___mn5
+                    type: LOCAL
+                list:
+                  type: VARIABLE
+                  value:
+                    name: upd_rating_top___ml4
+                    type: LOCAL
+              location:
+                x: 16
+            condition_block9:
+              category: VARIABLE_CONDITION
+              type: IF_VAR_NUMBER_GREATER
+              target: RANDOM_PLAYER
+              arguments:
+                first:
+                  type: VARIABLE
+                  value:
+                    name: upd_rating_top___mn5
+                    type: LOCAL
+                second:
+                  type: NUMBER
+                  value: 10.0
+                equals:
+                  type: BOOLEAN
+                  value: true
+              actions:
+                action_block2:
+                  category: VARIABLE_ACTION
+                  type: VAR_GET_BY_ID_FROM_LIST
+                  arguments:
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: last_in_top_value
+                        type: LOCAL
+                    list:
+                      type: VARIABLE
+                      value:
+                        name: upd_rating_top___ml4
+                        type: LOCAL
+                    index:
+                      type: NUMBER
+                      value: 10.0
+                  location:
+                    x: 4
+              location:
+                x: 18
+            condition_block10:
+              category: VARIABLE_CONDITION
+              type: IF_VAR_NUMBER_GREATER
+              target: RANDOM_PLAYER
+              arguments:
+                first:
+                  type: VARIABLE
+                  value:
+                    name: upd_rating_top__pl_rating
+                    type: LOCAL
+                second:
+                  type: VARIABLE
+                  value:
+                    name: last_in_top_value
+                    type: LOCAL
+                equals:
+                  type: BOOLEAN
+                  value: false
+              actions:
+                action_block2:
+                  category: VARIABLE_ACTION
+                  type: VAR_REMOVE_FROM_MAP_BY_KEY
+                  arguments:
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: top_rating
+                        type: SAVED
+                    key:
+                      type: VARIABLE
+                      value:
+                        name: last_in_top_name
+                        type: LOCAL
+                  location:
+                    x: 4
+                action_block3:
+                  category: VARIABLE_ACTION
+                  type: VAR_PUT_INTO_MAP
+                  arguments:
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: top_rating
+                        type: SAVED
+                    key:
+                      type: TEXT
+                      value: '%selected%'
+                    value:
+                      type: VARIABLE
+                      value:
+                        name: upd_rating_top__pl_rating
+                        type: LOCAL
+                  target: SELECTED
+                  location:
+                    x: 6
+                action_block4:
+                  category: VARIABLE_ACTION
+                  type: VAR_SET_VALUE
+                  arguments:
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: sort_map_desc__map
+                        type: LOCAL
+                    value:
+                      type: VARIABLE
+                      value:
+                        name: top_rating
+                        type: SAVED
+                  location:
+                    x: 8
+                action_block5:
+                  category: LAUNCH_METHOD_ACTION
+                  type: LAUNCH_METHOD
+                  name: sort_map_desc
+                  arguments: {}
+                  location:
+                    x: 10
+                action_block6:
+                  category: VARIABLE_ACTION
+                  type: VAR_SET_VALUE
+                  arguments:
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: top_rating
+                        type: SAVED
+                    value:
+                      type: VARIABLE
+                      value:
+                        name: sort_map_desc__map
+                        type: LOCAL
+                  location:
+                    x: 12
+              location:
+                x: 20
+          location:
+            x: 14
+    exec_block_1_4_12:
+      category: METHOD
+      type: METHOD
+      name: choose_map
+      location:
+        x: 4
+        y: 1
+        z: 12
+      actions:
+        action_block2:
+          category: SELECTION_ACTION
+          type: SELECTION_SET
+          condition:
+            category: VARIABLE_CONDITION
+            type: IF_VAR_EQUALS
+          arguments:
+            values:
+              type: LIST
+              value:
+                '1':
+                  type: NUMBER
+                  value: 1.0
+            variable:
+              type: VARIABLE
+              value:
+                name: '%target%_is_in_queue'
+                type: GLOBAL
+          location:
+            x: 4
+        action_block3:
+          category: SELECTION_ACTION
+          type: SELECTION_REMOVE
+          condition:
+            category: ENTITY_CONDITION
+            type: IF_ENTITY_IS_PLAYER
+            opposed: true
+          arguments: {}
+          location:
+            x: 6
+        action_block4:
+          category: SELECTION_ACTION
+          type: SELECTION_REMOVE
+          condition:
+            category: VARIABLE_CONDITION
+            type: IF_VAR_EQUALS
+            opposed: true
+          arguments:
+            values:
+              type: LIST
+              value:
+                '1':
+                  type: NUMBER
+                  value: 1.0
+            variable:
+              type: VARIABLE
+              value:
+                name: '%target%_prefered_map'
+                type: GLOBAL
+          location:
+            x: 8
+        action_block5:
+          category: VARIABLE_ACTION
+          type: VAR_SET_VALUE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: choose_map__map1_rating
+                type: LOCAL
+            value:
+              type: EVENT_VALUE
+              value:
+                name: TARGETS_COUNT
+          location:
+            x: 10
+        action_block6:
+          category: SELECTION_ACTION
+          type: SELECTION_SET
+          condition:
+            category: VARIABLE_CONDITION
+            type: IF_VAR_EQUALS
+          arguments:
+            values:
+              type: LIST
+              value:
+                '1':
+                  type: NUMBER
+                  value: 1.0
+            variable:
+              type: VARIABLE
+              value:
+                name: '%target%_is_in_queue'
+                type: GLOBAL
+          location:
+            x: 12
+        action_block7:
+          category: SELECTION_ACTION
+          type: SELECTION_REMOVE
+          condition:
+            category: ENTITY_CONDITION
+            type: IF_ENTITY_IS_PLAYER
+            opposed: true
+          arguments: {}
+          location:
+            x: 14
+        action_block8:
+          category: SELECTION_ACTION
+          type: SELECTION_REMOVE
+          condition:
+            category: VARIABLE_CONDITION
+            type: IF_VAR_EQUALS
+            opposed: true
+          arguments:
+            values:
+              type: LIST
+              value:
+                '1':
+                  type: NUMBER
+                  value: 2.0
+            variable:
+              type: VARIABLE
+              value:
+                name: '%target%_prefered_map'
+                type: GLOBAL
+          location:
+            x: 16
+        action_block9:
+          category: VARIABLE_ACTION
+          type: VAR_SET_VALUE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: choose_map__map2_rating
+                type: LOCAL
+            value:
+              type: EVENT_VALUE
+              value:
+                name: TARGETS_COUNT
+          location:
+            x: 18
+        condition_block10:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_EQUALS
+          target: RANDOM_PLAYER
+          arguments:
+            values:
+              type: LIST
+              value:
+                '1':
+                  type: VARIABLE
+                  value:
+                    name: choose_map__map2_rating
+                    type: LOCAL
+            variable:
+              type: VARIABLE
+              value:
+                name: choose_map__map1_rating
+                type: LOCAL
+          actions:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_SET_RANDOM_VALUE
+              arguments:
+                values:
+                  type: LIST
+                  value:
+                    '1':
+                      type: NUMBER
+                      value: 1.0
+                    '2':
+                      type: NUMBER
+                      value: 2.0
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: map
+                    type: GLOBAL
+              location:
+                x: 4
+          else:
+            condition_block2:
+              category: VARIABLE_CONDITION
+              type: IF_VAR_NUMBER_GREATER
+              target: RANDOM_PLAYER
+              arguments:
+                first:
+                  type: VARIABLE
+                  value:
+                    name: choose_map__map1_rating
+                    type: LOCAL
+                second:
+                  type: VARIABLE
+                  value:
+                    name: choose_map__map2_rating
+                    type: LOCAL
+                equals:
+                  type: BOOLEAN
+                  value: false
+              actions:
+                action_block2:
+                  category: VARIABLE_ACTION
+                  type: VAR_SET_VALUE
+                  arguments:
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: map
+                        type: GLOBAL
+                    value:
+                      type: NUMBER
+                      value: 1.0
+                  location:
+                    x: 4
+              else:
+                condition_block2:
+                  category: VARIABLE_CONDITION
+                  type: IF_VAR_NUMBER_LESS
+                  target: RANDOM_PLAYER
+                  arguments:
+                    first:
+                      type: VARIABLE
+                      value:
+                        name: choose_map__map1_rating
+                        type: LOCAL
+                    second:
+                      type: VARIABLE
+                      value:
+                        name: choose_map__map2_rating
+                        type: LOCAL
+                    equals:
+                      type: BOOLEAN
+                      value: false
+                  actions:
+                    action_block2:
+                      category: VARIABLE_ACTION
+                      type: VAR_SET_VALUE
+                      arguments:
+                        variable:
+                          type: VARIABLE
+                          value:
+                            name: map
+                            type: GLOBAL
+                        value:
+                          type: NUMBER
+                          value: 2.0
+                      location:
+                        x: 4
+                  location:
+                    x: 4
+              location:
+                x: 4
+          location:
+            x: 20
+        condition_block11:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_EQUALS
+          target: RANDOM_PLAYER
+          arguments:
+            values:
+              type: LIST
+              value:
+                '1':
+                  type: NUMBER
+                  value: 1.0
+            variable:
+              type: VARIABLE
+              value:
+                name: map
+                type: GLOBAL
+          actions:
+            action_block2:
+              category: PLAYER_ACTION
+              type: PLAYER_SEND_MESSAGE
+              target: ALL_PLAYERS
+              arguments:
+                messages:
+                  type: LIST
+                  value:
+                    '1':
+                      type: TEXT
+                      value: '§x§A§B§C§4§D§6☞ Выбрана карта: §7[Classic] §a§n[Blitz]'
+                type:
+                  type: TEXT
+                  value: new-line
+              location:
+                x: 4
+          else:
+            condition_block2:
+              category: VARIABLE_CONDITION
+              type: IF_VAR_EQUALS
+              target: RANDOM_PLAYER
+              arguments:
+                values:
+                  type: LIST
+                  value:
+                    '1':
+                      type: NUMBER
+                      value: 2.0
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: map
+                    type: GLOBAL
+              actions:
+                action_block2:
+                  category: PLAYER_ACTION
+                  type: PLAYER_SEND_MESSAGE
+                  target: ALL_PLAYERS
+                  arguments:
+                    messages:
+                      type: LIST
+                      value:
+                        '1':
+                          type: TEXT
+                          value: '§x§A§B§C§4§D§6☞ Выбрана карта: §a§n[Classic]§7 [Blitz]'
+                    type:
+                      type: TEXT
+                      value: new-line
+                  location:
+                    x: 4
+              location:
+                x: 4
+          location:
+            x: 22
+owner: 1a88f49a-cb4e-364f-a279-be86414f80a0
+name: §7Модуль Fayfi5
+description: §7Мой крутой модуль!
+icon: CHEST
+creation-time: 1795614157753
+planets:
+- 1
+- 10

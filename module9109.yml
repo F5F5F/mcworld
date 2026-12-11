@@ -1,0 +1,3811 @@
+code:
+  blocks:
+    exec_block_1_4_4:
+      category: EVENT_PLAYER
+      type: PLAYER_INTERACT
+      location:
+        x: 4
+        y: 1
+        z: 4
+      actions:
+        condition_block2:
+          category: PLAYER_CONDITION
+          type: IF_PLAYER_IN_AREA
+          target: SELECTED
+          arguments:
+            first:
+              type: LOCATION
+              value:
+                x: -40.0
+                y: -20.0
+                z: -40.0
+                yaw: 0.0
+                pitch: 0.0
+            second:
+              type: LOCATION
+              value:
+                x: 41.0
+                y: 41.0
+                z: 41.0
+                yaw: 0.0
+                pitch: 0.0
+          actions:
+            condition_block2:
+              category: PLAYER_CONDITION
+              type: IF_PLAYER_NAME_EQUALS
+              target: SELECTED
+              opposed: true
+              arguments:
+                names:
+                  type: LIST
+                  value:
+                    '1':
+                      type: TEXT
+                      value: Fayfi5
+                require-caps:
+                  type: BOOLEAN
+                  value: false
+              actions:
+                action_block2:
+                  category: CONTROL_ACTION
+                  type: CONTROL_CANCEL_EVENT
+                  arguments: {}
+                  location:
+                    x: 4
+              location:
+                x: 4
+          location:
+            x: 4
+    exec_block_1_4_8:
+      category: EVENT_PLAYER
+      type: PLAYER_CLICK_INVENTORY
+      location:
+        x: 4
+        y: 1
+        z: 8
+      actions:
+        condition_block2:
+          category: PLAYER_CONDITION
+          type: IF_PLAYER_IS_INVENTORY_OWN
+          opposed: true
+          arguments: {}
+          actions:
+            condition_block2:
+              category: PLAYER_CONDITION
+              type: IF_PLAYER_INVENTORY_NAME_EQUALS
+              target: SELECTED
+              arguments:
+                names:
+                  type: LIST
+                  value:
+                    '1':
+                      type: TEXT
+                      value: Обратная связь
+                require-color:
+                  type: BOOLEAN
+                  value: true
+                require-caps:
+                  type: BOOLEAN
+                  value: true
+              actions:
+                condition_block2:
+                  category: VARIABLE_CONDITION
+                  type: IF_VAR_ITEM_EQUALS
+                  target: RANDOM_PLAYER
+                  arguments:
+                    items:
+                      type: LIST
+                      value:
+                        '1':
+                          type: ITEM
+                          value:
+                            DataVersion: 4903
+                            id: minecraft:spectral_arrow
+                            count: 1
+                            components:
+                              minecraft:custom_name: '{italic: 0b, underlined: 0b,
+                                bold: 0b, color: "#FFB657", obfuscated: 0b, strikethrough:
+                                0b, text: "Предыдущая страница"}'
+                            schema_version: 1
+                    item:
+                      type: EVENT_VALUE
+                      value:
+                        name: ITEM
+                    ignore-amount:
+                      type: BOOLEAN
+                      value: true
+                    ignore-name:
+                      type: BOOLEAN
+                      value: false
+                    ignore-lore:
+                      type: BOOLEAN
+                      value: false
+                    ignore-enchantments:
+                      type: BOOLEAN
+                      value: false
+                    ignore-flags:
+                      type: BOOLEAN
+                      value: false
+                    ignore-material:
+                      type: BOOLEAN
+                      value: false
+                    ignore-damage:
+                      type: BOOLEAN
+                      value: true
+                  actions:
+                    action_block2:
+                      category: VARIABLE_ACTION
+                      type: VAR_SUBTRACT_ASSIGN_NUMBER
+                      arguments:
+                        variable:
+                          type: VARIABLE
+                          value:
+                            name: '%selected%_feedback_page'
+                            type: GLOBAL
+                        number:
+                          type: NUMBER
+                          value: 1.0
+                      target: SELECTED
+                      location:
+                        x: 4
+                    action_block3:
+                      category: VARIABLE_ACTION
+                      type: VAR_SET_VALUE
+                      arguments:
+                        variable:
+                          type: VARIABLE
+                          value:
+                            name: check_feedback__page
+                            type: LOCAL
+                        value:
+                          type: VARIABLE
+                          value:
+                            name: '%selected%_feedback_page'
+                            type: GLOBAL
+                      target: SELECTED
+                      location:
+                        x: 6
+                    action_block4:
+                      category: LAUNCH_METHOD_ACTION
+                      type: LAUNCH_METHOD
+                      name: check_feedback
+                      arguments: {}
+                      location:
+                        x: 8
+                    action_block5:
+                      category: PLAYER_ACTION
+                      type: PLAYER_PLAY_SOUND
+                      target: SELECTED
+                      arguments:
+                        sound:
+                          type: TEXT
+                          value: block.lever.click
+                        volume:
+                          type: NUMBER
+                          value: 0.6
+                        pitch:
+                          type: NUMBER
+                          value: 1.0
+                        category:
+                          type: TEXT
+                          value: master
+                        location:
+                          type: EVENT_VALUE
+                          value:
+                            name: LOCATION
+                            target: DEFAULT
+                      location:
+                        x: 10
+                  location:
+                    x: 4
+                condition_block3:
+                  category: VARIABLE_CONDITION
+                  type: IF_VAR_ITEM_EQUALS
+                  target: RANDOM_PLAYER
+                  arguments:
+                    items:
+                      type: LIST
+                      value:
+                        '1':
+                          type: ITEM
+                          value:
+                            DataVersion: 4903
+                            id: minecraft:spectral_arrow
+                            count: 1
+                            components:
+                              minecraft:custom_name: '{italic: 0b, underlined: 0b,
+                                bold: 0b, color: "#FFB657", obfuscated: 0b, strikethrough:
+                                0b, text: "Следующая страница"}'
+                            schema_version: 1
+                    item:
+                      type: EVENT_VALUE
+                      value:
+                        name: ITEM
+                    ignore-amount:
+                      type: BOOLEAN
+                      value: true
+                    ignore-name:
+                      type: BOOLEAN
+                      value: false
+                    ignore-lore:
+                      type: BOOLEAN
+                      value: false
+                    ignore-enchantments:
+                      type: BOOLEAN
+                      value: false
+                    ignore-flags:
+                      type: BOOLEAN
+                      value: false
+                    ignore-material:
+                      type: BOOLEAN
+                      value: false
+                    ignore-damage:
+                      type: BOOLEAN
+                      value: true
+                  actions:
+                    action_block2:
+                      category: VARIABLE_ACTION
+                      type: VAR_SUM_ASSIGN_NUMBER
+                      arguments:
+                        variable:
+                          type: VARIABLE
+                          value:
+                            name: '%selected%_feedback_page'
+                            type: GLOBAL
+                        number:
+                          type: NUMBER
+                          value: 1.0
+                      target: SELECTED
+                      location:
+                        x: 4
+                    action_block3:
+                      category: VARIABLE_ACTION
+                      type: VAR_SET_VALUE
+                      arguments:
+                        variable:
+                          type: VARIABLE
+                          value:
+                            name: check_feedback__page
+                            type: LOCAL
+                        value:
+                          type: VARIABLE
+                          value:
+                            name: '%selected%_feedback_page'
+                            type: GLOBAL
+                      target: SELECTED
+                      location:
+                        x: 6
+                    action_block4:
+                      category: LAUNCH_METHOD_ACTION
+                      type: LAUNCH_METHOD
+                      name: check_feedback
+                      arguments: {}
+                      location:
+                        x: 8
+                    action_block5:
+                      category: PLAYER_ACTION
+                      type: PLAYER_PLAY_SOUND
+                      target: SELECTED
+                      arguments:
+                        sound:
+                          type: TEXT
+                          value: block.lever.click
+                        volume:
+                          type: NUMBER
+                          value: 0.6
+                        pitch:
+                          type: NUMBER
+                          value: 1.0
+                        category:
+                          type: TEXT
+                          value: master
+                        location:
+                          type: EVENT_VALUE
+                          value:
+                            name: LOCATION
+                            target: DEFAULT
+                      location:
+                        x: 10
+                  location:
+                    x: 6
+                condition_block4:
+                  category: VARIABLE_CONDITION
+                  type: IF_VAR_ITEM_EQUALS
+                  target: RANDOM_PLAYER
+                  arguments:
+                    items:
+                      type: LIST
+                      value:
+                        '1':
+                          type: ITEM
+                          value:
+                            DataVersion: 4903
+                            id: minecraft:player_head
+                            count: 1
+                            schema_version: 1
+                    item:
+                      type: EVENT_VALUE
+                      value:
+                        name: ITEM
+                    ignore-amount:
+                      type: BOOLEAN
+                      value: true
+                    ignore-name:
+                      type: BOOLEAN
+                      value: true
+                    ignore-lore:
+                      type: BOOLEAN
+                      value: true
+                    ignore-enchantments:
+                      type: BOOLEAN
+                      value: true
+                    ignore-flags:
+                      type: BOOLEAN
+                      value: true
+                    ignore-material:
+                      type: BOOLEAN
+                      value: false
+                    ignore-damage:
+                      type: BOOLEAN
+                      value: true
+                  actions:
+                    condition_block2:
+                      category: VARIABLE_CONDITION
+                      type: IF_VAR_EQUALS
+                      target: RANDOM_PLAYER
+                      arguments:
+                        values:
+                          type: LIST
+                          value:
+                            '1':
+                              type: TEXT
+                              value: right
+                        variable:
+                          type: EVENT_VALUE
+                          value:
+                            name: CLICK_TYPE
+                      actions:
+                        action_block2:
+                          category: VARIABLE_ACTION
+                          type: VAR_GET_CUSTOM_DATA_FROM_ITEM
+                          arguments:
+                            variable:
+                              type: VARIABLE
+                              value:
+                                name: p_clck_inv__author
+                                type: LOCAL
+                            item:
+                              type: EVENT_VALUE
+                              value:
+                                name: ITEM
+                            key:
+                              type: TEXT
+                              value: author
+                          location:
+                            x: 4
+                        action_block3:
+                          category: VARIABLE_ACTION
+                          type: VAR_GET_CUSTOM_DATA_FROM_ITEM
+                          arguments:
+                            variable:
+                              type: VARIABLE
+                              value:
+                                name: p_clck_inv__i
+                                type: LOCAL
+                            item:
+                              type: EVENT_VALUE
+                              value:
+                                name: ITEM
+                            key:
+                              type: TEXT
+                              value: index
+                          location:
+                            x: 6
+                        action_block4:
+                          category: VARIABLE_ACTION
+                          type: VAR_SUM_NUMBERS
+                          arguments:
+                            numbers:
+                              type: LIST
+                              value:
+                                '1':
+                                  type: VARIABLE
+                                  value:
+                                    name: p_clck_inv__i
+                                    type: LOCAL
+                                '2':
+                                  type: NUMBER
+                                  value: 1.0
+                            variable:
+                              type: VARIABLE
+                              value:
+                                name: p_clck_inv___ix1
+                                type: LOCAL
+                          location:
+                            x: 8
+                        action_block5:
+                          category: VARIABLE_ACTION
+                          type: VAR_REMOVE_BY_ID_FROM_LIST
+                          arguments:
+                            variable:
+                              type: VARIABLE
+                              value:
+                                name: feedback_storage
+                                type: SAVED
+                            index:
+                              type: VARIABLE
+                              value:
+                                name: p_clck_inv___ix1
+                                type: LOCAL
+                          location:
+                            x: 10
+                        action_block6:
+                          category: VARIABLE_ACTION
+                          type: VAR_SUBTRACT_ASSIGN_NUMBER
+                          arguments:
+                            variable:
+                              type: VARIABLE
+                              value:
+                                name: '%var_local(p_clck_inv__author)_feedback_stored_items_amount'
+                                type: SAVED
+                            number:
+                              type: NUMBER
+                              value: 1.0
+                          location:
+                            x: 12
+                        action_block7:
+                          category: PLAYER_ACTION
+                          type: PLAYER_PLAY_SOUND
+                          target: SELECTED
+                          arguments:
+                            sound:
+                              type: TEXT
+                              value: entity.player.hurt_sweet_berry_bush
+                            volume:
+                              type: NUMBER
+                              value: 0.3
+                            pitch:
+                              type: NUMBER
+                              value: 1.25
+                            category:
+                              type: TEXT
+                              value: master
+                            location:
+                              type: EVENT_VALUE
+                              value:
+                                name: LOCATION
+                                target: DEFAULT
+                          location:
+                            x: 14
+                        action_block8:
+                          category: VARIABLE_ACTION
+                          type: VAR_SET_VALUE
+                          arguments:
+                            variable:
+                              type: VARIABLE
+                              value:
+                                name: check_feedback__page
+                                type: LOCAL
+                            value:
+                              type: VARIABLE
+                              value:
+                                name: '%selected%_feedback_page'
+                                type: GLOBAL
+                          target: SELECTED
+                          location:
+                            x: 16
+                        action_block9:
+                          category: LAUNCH_METHOD_ACTION
+                          type: LAUNCH_METHOD
+                          name: check_feedback
+                          arguments: {}
+                          location:
+                            x: 18
+                      location:
+                        x: 4
+                  location:
+                    x: 8
+                action_block5:
+                  category: CONTROL_ACTION
+                  type: CONTROL_CANCEL_EVENT
+                  arguments: {}
+                  location:
+                    x: 10
+              location:
+                x: 4
+          location:
+            x: 4
+    exec_block_1_4_12:
+      category: EVENT_PLAYER
+      type: PLAYER_RIGHT_CLICK
+      location:
+        x: 4
+        y: 1
+        z: 12
+      actions:
+        condition_block2:
+          category: PLAYER_CONDITION
+          type: IF_PLAYER_HAS_ITEM_IN_HAND
+          target: SELECTED
+          arguments:
+            items:
+              type: LIST
+              value:
+                '1':
+                  type: ITEM
+                  value:
+                    DataVersion: 4903
+                    id: minecraft:emerald
+                    count: 1
+                    schema_version: 1
+            hand:
+              type: TEXT
+              value: main-hand
+            ignore-amount:
+              type: BOOLEAN
+              value: true
+            ignore-name:
+              type: BOOLEAN
+              value: false
+            ignore-lore:
+              type: BOOLEAN
+              value: false
+            ignore-enchantments:
+              type: BOOLEAN
+              value: false
+            ignore-flags:
+              type: BOOLEAN
+              value: false
+            ignore-material:
+              type: BOOLEAN
+              value: false
+            ignore-damage:
+              type: BOOLEAN
+              value: true
+          actions:
+            action_block2:
+              category: PLAYER_ACTION
+              type: PLAYER_REMOVE_ITEMS
+              target: SELECTED
+              arguments:
+                items:
+                  type: LIST
+                  value:
+                    '1':
+                      type: ITEM
+                      value:
+                        DataVersion: 4903
+                        id: minecraft:emerald
+                        count: 1
+                        schema_version: 1
+              location:
+                x: 4
+            action_block3:
+              category: PLAYER_ACTION
+              type: PLAYER_SHOW_ACTIONBAR
+              target: SELECTED
+              arguments:
+                actionbar:
+                  type: LIST
+                  value:
+                    '1':
+                      type: TEXT
+                      value: §x§a§6§f§f§6§e+5♦
+                type:
+                  type: TEXT
+                  value: join
+              location:
+                x: 6
+            action_block4:
+              category: VARIABLE_ACTION
+              type: VAR_SUM_ASSIGN_NUMBER
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: '%player%_emeralds'
+                    type: GLOBAL
+                number:
+                  type: NUMBER
+                  value: 5.0
+              location:
+                x: 8
+            action_block5:
+              category: PLAYER_ACTION
+              type: PLAYER_PLAY_SOUND
+              target: SELECTED
+              arguments:
+                sound:
+                  type: TEXT
+                  value: block.note_block.bit
+                volume:
+                  type: NUMBER
+                  value: 0.5
+                pitch:
+                  type: NUMBER
+                  value: 1.0
+                category:
+                  type: TEXT
+                  value: master
+                location:
+                  type: EVENT_VALUE
+                  value:
+                    name: LOCATION
+                    target: DEFAULT
+              location:
+                x: 10
+          location:
+            x: 4
+    exec_block_1_4_16:
+      category: EVENT_PLAYER
+      type: PLAYER_CHANGE_SLOT
+      location:
+        x: 4
+        y: 1
+        z: 16
+      actions:
+        action_block2:
+          category: CONTROL_ACTION
+          type: CONTROL_WAIT
+          arguments:
+            time:
+              type: NUMBER
+              value: 1.0
+          location:
+            x: 4
+        condition_block3:
+          category: PLAYER_CONDITION
+          type: IF_PLAYER_HAS_ITEM_IN_HAND
+          target: SELECTED
+          arguments:
+            items:
+              type: LIST
+              value:
+                '1':
+                  type: ITEM
+                  value:
+                    DataVersion: 4903
+                    id: minecraft:emerald
+                    count: 1
+                    schema_version: 1
+            hand:
+              type: TEXT
+              value: main-hand
+            ignore-amount:
+              type: BOOLEAN
+              value: true
+            ignore-name:
+              type: BOOLEAN
+              value: true
+            ignore-lore:
+              type: BOOLEAN
+              value: true
+            ignore-enchantments:
+              type: BOOLEAN
+              value: true
+            ignore-flags:
+              type: BOOLEAN
+              value: true
+            ignore-material:
+              type: BOOLEAN
+              value: false
+            ignore-damage:
+              type: BOOLEAN
+              value: true
+          actions:
+            action_block2:
+              category: PLAYER_ACTION
+              type: PLAYER_SHOW_ACTIONBAR
+              target: SELECTED
+              arguments:
+                actionbar:
+                  type: LIST
+                  value:
+                    '1':
+                      type: TEXT
+                      value: §x§A§B§C§4§D§6[ПКМ] §7для конвертации
+                type:
+                  type: TEXT
+                  value: join
+              location:
+                x: 4
+          location:
+            x: 6
+    exec_block_1_4_20:
+      category: EVENT_PLAYER
+      type: PLAYER_CLICK_INVENTORY
+      location:
+        x: 4
+        y: 1
+        z: 20
+      actions:
+        condition_block2:
+          category: PLAYER_CONDITION
+          type: IF_PLAYER_IS_INVENTORY_OWN
+          opposed: true
+          arguments: {}
+          actions:
+            condition_block2:
+              category: VARIABLE_CONDITION
+              type: IF_VAR_EQUALS
+              target: RANDOM_PLAYER
+              arguments:
+                values:
+                  type: LIST
+                  value:
+                    '1':
+                      type: TEXT
+                      value: right
+                variable:
+                  type: EVENT_VALUE
+                  value:
+                    name: CLICK_TYPE
+              actions:
+                condition_block2:
+                  category: VARIABLE_CONDITION
+                  type: IF_VAR_ITEM_EQUALS
+                  target: RANDOM_PLAYER
+                  arguments:
+                    items:
+                      type: LIST
+                      value:
+                        '1':
+                          type: ITEM
+                          value:
+                            DataVersion: 4903
+                            id: minecraft:netherite_pickaxe
+                            count: 1
+                            components:
+                              minecraft:lore: '[{italic: 0b, text: "Стоимость: 300⏼",
+                                color: "#EFD73B"}, {italic: 0b, text: ""}, {italic:
+                                0b, text: "[ЛКМ] - купить", color: "#7A8085"}, {italic:
+                                0b, text: "[ПКМ] - содержимое", color: "#7A8085"}]'
+                              minecraft:custom_name: '{italic: 0b, extra: [{color:
+                                "red", text: "• "}, {color: "#EA7093", text: "Строитель
+                                "}, {color: "#4BE5A7", text: "☔"}], text: ""}'
+                              minecraft:tooltip_display: '{hidden_components: ["minecraft:attribute_modifiers",
+                                "minecraft:jukebox_playable", "minecraft:firework_explosion",
+                                "minecraft:painting/variant", "minecraft:instrument",
+                                "minecraft:bundle_contents", "minecraft:block_state",
+                                "minecraft:potion_contents", "minecraft:written_book_content",
+                                "minecraft:bees", "minecraft:pot_decorations", "minecraft:container",
+                                "minecraft:charged_projectiles", "minecraft:map_id",
+                                "minecraft:tropical_fish/pattern", "minecraft:container_loot",
+                                "minecraft:block_entity_data", "minecraft:banner_patterns",
+                                "minecraft:fireworks"]}'
+                            schema_version: 1
+                        '2':
+                          type: ITEM
+                          value:
+                            DataVersion: 4903
+                            id: minecraft:netherite_pickaxe
+                            count: 1
+                            components:
+                              minecraft:lore: '[{italic: 0b, text: "Куплен ✔", color:
+                                "#6AEA20"}, {italic: 0b, text: ""}, {italic: 0b, text:
+                                "[ЛКМ] - выбрать", color: "#7A8085"}, {italic: 0b,
+                                text: "[ПКМ] - содержимое", color: "#7A8085"}]'
+                              minecraft:tooltip_display: '{hidden_components: ["minecraft:attribute_modifiers",
+                                "minecraft:jukebox_playable", "minecraft:firework_explosion",
+                                "minecraft:painting/variant", "minecraft:instrument",
+                                "minecraft:bundle_contents", "minecraft:block_state",
+                                "minecraft:potion_contents", "minecraft:written_book_content",
+                                "minecraft:bees", "minecraft:pot_decorations", "minecraft:container",
+                                "minecraft:charged_projectiles", "minecraft:map_id",
+                                "minecraft:tropical_fish/pattern", "minecraft:container_loot",
+                                "minecraft:block_entity_data", "minecraft:banner_patterns",
+                                "minecraft:fireworks"]}'
+                              minecraft:custom_name: '{italic: 0b, extra: [{color:
+                                "green", text: "• "}, {color: "#EA7093", text: "Строитель
+                                "}, {color: "#4BE5A7", text: "☔"}], text: ""}'
+                            schema_version: 1
+                        '3':
+                          type: ITEM
+                          value:
+                            DataVersion: 4903
+                            id: minecraft:netherite_pickaxe
+                            count: 1
+                            components:
+                              minecraft:lore: '[{italic: 0b, text: "Выбран ⯪", color:
+                                "#1AED98"}, {italic: 0b, text: ""}, {italic: 0b, text:
+                                "[ПКМ] - содержимое", color: "#7A8085"}]'
+                              minecraft:enchantments: '{"minecraft:mending": 1}'
+                              minecraft:tooltip_display: '{hidden_components: ["minecraft:enchantments",
+                                "minecraft:charged_projectiles", "minecraft:map_id",
+                                "minecraft:potion_contents", "minecraft:tropical_fish/pattern",
+                                "minecraft:bundle_contents", "minecraft:block_state",
+                                "minecraft:bees", "minecraft:fireworks", "minecraft:block_entity_data",
+                                "minecraft:painting/variant", "minecraft:container",
+                                "minecraft:pot_decorations", "minecraft:written_book_content",
+                                "minecraft:instrument", "minecraft:firework_explosion",
+                                "minecraft:banner_patterns", "minecraft:container_loot",
+                                "minecraft:jukebox_playable", "minecraft:attribute_modifiers"]}'
+                              minecraft:custom_name: '{italic: 0b, extra: [{color:
+                                "green", text: "• "}, {color: "#EA7093", text: "Строитель
+                                "}, {color: "#4BE5A7", text: "☔"}], text: ""}'
+                            schema_version: 1
+                    item:
+                      type: EVENT_VALUE
+                      value:
+                        name: ITEM
+                    ignore-amount:
+                      type: BOOLEAN
+                      value: false
+                    ignore-name:
+                      type: BOOLEAN
+                      value: false
+                    ignore-lore:
+                      type: BOOLEAN
+                      value: false
+                    ignore-enchantments:
+                      type: BOOLEAN
+                      value: false
+                    ignore-flags:
+                      type: BOOLEAN
+                      value: false
+                    ignore-material:
+                      type: BOOLEAN
+                      value: false
+                    ignore-damage:
+                      type: BOOLEAN
+                      value: false
+                  actions:
+                    action_block2:
+                      category: PLAYER_ACTION
+                      type: PLAYER_OPEN_INVENTORY_VIEW
+                      target: SELECTED
+                      arguments:
+                        type:
+                          type: TEXT
+                          value: chest
+                        title:
+                          type: TEXT
+                          value: Содержимое
+                      location:
+                        x: 4
+                    action_block3:
+                      category: PLAYER_ACTION
+                      type: PLAYER_SET_INVENTORY_VIEW_ROW_ITEMS
+                      target: SELECTED
+                      arguments:
+                        items:
+                          type: LIST
+                          value:
+                            '1':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:leather_boots
+                                count: 1
+                                components:
+                                  minecraft:dyed_color: '6192150'
+                                  minecraft:repair_cost: '1'
+                                  minecraft:tooltip_display: '{hidden_components:
+                                    ["minecraft:attribute_modifiers", "minecraft:trim",
+                                    "minecraft:dyed_color"]}'
+                                  minecraft:enchantments: '{"minecraft:feather_falling":
+                                    2, "minecraft:unbreaking": 2}'
+                                  minecraft:custom_name: '{italic: 0b, underlined:
+                                    0b, bold: 0b, color: "green", obfuscated: 0b,
+                                    strikethrough: 0b, text: "Ботинки Строителя"}'
+                                  minecraft:trim: '{material: "minecraft:copper",
+                                    pattern: "minecraft:bolt"}'
+                                schema_version: 1
+                            '2':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:leather_leggings
+                                count: 1
+                                components:
+                                  minecraft:dyed_color: '6192150'
+                                  minecraft:repair_cost: '1'
+                                  minecraft:tooltip_display: '{hidden_components:
+                                    ["minecraft:attribute_modifiers", "minecraft:trim",
+                                    "minecraft:dyed_color"]}'
+                                  minecraft:enchantments: '{"minecraft:unbreaking":
+                                    2, "minecraft:fire_protection": 2}'
+                                  minecraft:custom_name: '{italic: 0b, underlined:
+                                    0b, bold: 0b, color: "green", obfuscated: 0b,
+                                    strikethrough: 0b, text: "Поножи Строителя"}'
+                                  minecraft:trim: '{material: "minecraft:copper",
+                                    pattern: "minecraft:bolt"}'
+                                schema_version: 1
+                            '3':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:golden_chestplate
+                                count: 1
+                                components:
+                                  minecraft:repair_cost: '1'
+                                  minecraft:custom_name: '{italic: 0b, underlined:
+                                    0b, bold: 0b, color: "green", obfuscated: 0b,
+                                    strikethrough: 0b, text: "Нагрудник Строителя"}'
+                                  minecraft:tooltip_display: '{hidden_components:
+                                    ["minecraft:attribute_modifiers", "minecraft:trim"]}'
+                                  minecraft:enchantments: '{"minecraft:unbreaking":
+                                    2, "minecraft:protection": 2}'
+                                  minecraft:trim: '{material: "minecraft:iron", pattern:
+                                    "minecraft:tide"}'
+                                schema_version: 1
+                            '4':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:netherite_pickaxe
+                                count: 1
+                                components:
+                                  minecraft:repair_cost: '3'
+                                  minecraft:custom_name: '{italic: 0b, underlined:
+                                    0b, bold: 0b, color: "light_purple", obfuscated:
+                                    0b, strikethrough: 0b, text: "Кирка Строителя"}'
+                                  minecraft:tooltip_display: '{hidden_components:
+                                    ["minecraft:attribute_modifiers"]}'
+                                  minecraft:enchantments: '{"minecraft:knockback":
+                                    2, "minecraft:efficiency": 3}'
+                                schema_version: 1
+                            '5':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:stone_axe
+                                count: 1
+                                components:
+                                  minecraft:repair_cost: '3'
+                                  minecraft:custom_name: '{italic: 0b, underlined:
+                                    0b, bold: 0b, color: "green", obfuscated: 0b,
+                                    strikethrough: 0b, text: "Топор"}'
+                                  minecraft:tooltip_display: '{hidden_components:
+                                    ["minecraft:attribute_modifiers"]}'
+                                  minecraft:enchantments: '{"minecraft:efficiency":
+                                    2}'
+                                schema_version: 1
+                            '6':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:stone_shovel
+                                count: 1
+                                components:
+                                  minecraft:repair_cost: '1'
+                                  minecraft:custom_name: '{italic: 0b, underlined:
+                                    0b, bold: 0b, color: "green", obfuscated: 0b,
+                                    strikethrough: 0b, text: "Лопата"}'
+                                  minecraft:tooltip_display: '{hidden_components:
+                                    ["minecraft:attribute_modifiers"]}'
+                                  minecraft:enchantments: '{"minecraft:efficiency":
+                                    2}'
+                                schema_version: 1
+                            '7':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:scaffolding
+                                count: 32
+                                schema_version: 1
+                            '8':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:oak_planks
+                                count: 16
+                                schema_version: 1
+                            '9':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:red_sandstone
+                                count: 64
+                                schema_version: 1
+                        row:
+                          type: NUMBER
+                          value: 1.0
+                        replace-with-air:
+                          type: BOOLEAN
+                          value: false
+                      location:
+                        x: 6
+                    action_block4:
+                      category: PLAYER_ACTION
+                      type: PLAYER_SET_INVENTORY_VIEW_ROW_ITEMS
+                      target: SELECTED
+                      arguments:
+                        items:
+                          type: LIST
+                          value:
+                            '1':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:smooth_stone_slab
+                                count: 16
+                                schema_version: 1
+                            '2':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:tnt
+                                count: 20
+                                schema_version: 1
+                            '3':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:carrot
+                                count: 10
+                                schema_version: 1
+                            '4':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:air
+                                count: 1
+                                schema_version: 1
+                            '5':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:air
+                                count: 1
+                                schema_version: 1
+                            '6':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:air
+                                count: 1
+                                schema_version: 1
+                            '7':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:air
+                                count: 1
+                                schema_version: 1
+                            '8':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:air
+                                count: 1
+                                schema_version: 1
+                            '9':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:air
+                                count: 1
+                                schema_version: 1
+                        row:
+                          type: NUMBER
+                          value: 2.0
+                        replace-with-air:
+                          type: BOOLEAN
+                          value: false
+                      location:
+                        x: 8
+                    action_block5:
+                      category: PLAYER_ACTION
+                      type: PLAYER_SET_INVENTORY_VIEW_ROW_ITEMS
+                      target: SELECTED
+                      arguments:
+                        items:
+                          type: LIST
+                          value:
+                            '1':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:gray_stained_glass_pane
+                                count: 1
+                                components:
+                                  minecraft:custom_name: '{italic: 0b, text: ""}'
+                                schema_version: 1
+                            '2':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:gray_stained_glass_pane
+                                count: 1
+                                components:
+                                  minecraft:custom_name: '{italic: 0b, text: ""}'
+                                schema_version: 1
+                            '3':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:gray_stained_glass_pane
+                                count: 1
+                                components:
+                                  minecraft:custom_name: '{italic: 0b, text: ""}'
+                                schema_version: 1
+                            '4':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:gray_stained_glass_pane
+                                count: 1
+                                components:
+                                  minecraft:custom_name: '{italic: 0b, text: ""}'
+                                schema_version: 1
+                            '5':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:ender_eye
+                                count: 1
+                                components:
+                                  minecraft:custom_name: '{italic: 0b, underlined:
+                                    0b, bold: 0b, color: "dark_aqua", obfuscated:
+                                    0b, strikethrough: 0b, text: "Назад"}'
+                                schema_version: 1
+                            '6':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:gray_stained_glass_pane
+                                count: 1
+                                components:
+                                  minecraft:custom_name: '{italic: 0b, text: ""}'
+                                schema_version: 1
+                            '7':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:gray_stained_glass_pane
+                                count: 1
+                                components:
+                                  minecraft:custom_name: '{italic: 0b, text: ""}'
+                                schema_version: 1
+                            '8':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:gray_stained_glass_pane
+                                count: 1
+                                components:
+                                  minecraft:custom_name: '{italic: 0b, text: ""}'
+                                schema_version: 1
+                            '9':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:gray_stained_glass_pane
+                                count: 1
+                                components:
+                                  minecraft:custom_name: '{italic: 0b, text: ""}'
+                                schema_version: 1
+                        row:
+                          type: NUMBER
+                          value: 3.0
+                        replace-with-air:
+                          type: BOOLEAN
+                          value: false
+                      location:
+                        x: 10
+                  location:
+                    x: 4
+                condition_block3:
+                  category: VARIABLE_CONDITION
+                  type: IF_VAR_ITEM_EQUALS
+                  target: RANDOM_PLAYER
+                  arguments:
+                    items:
+                      type: LIST
+                      value:
+                        '1':
+                          type: ITEM
+                          value:
+                            DataVersion: 4903
+                            id: minecraft:shulker_shell
+                            count: 1
+                            components:
+                              minecraft:lore: '[{italic: 0b, text: "Стоимость: 1100⏼",
+                                color: "#EFD73B"}, {italic: 0b, text: ""}, {italic:
+                                0b, text: "[ЛКМ] - купить", color: "#7A8085"}, {italic:
+                                0b, text: "[ПКМ] - содержимое", color: "#7A8085"}]'
+                              minecraft:custom_name: '{italic: 0b, extra: [{color:
+                                "red", text: "• "}, {color: "#CF9FEA", text: "Инженер
+                                "}, {color: "#9EBDD8", text: "⚅"}], text: ""}'
+                            schema_version: 1
+                        '2':
+                          type: ITEM
+                          value:
+                            DataVersion: 4903
+                            id: minecraft:shulker_shell
+                            count: 1
+                            components:
+                              minecraft:lore: '[{italic: 0b, text: "Куплен ✔", color:
+                                "#6AEA20"}, {italic: 0b, text: ""}, {italic: 0b, text:
+                                "[ЛКМ] - выбрать", color: "#7A8085"}, {italic: 0b,
+                                text: "[ПКМ] - содержимое", color: "#7A8085"}]'
+                              minecraft:custom_name: '{italic: 0b, extra: [{color:
+                                "green", text: "• "}, {color: "#CF9FEA", text: "Инженер
+                                "}, {color: "#9EBDD8", text: "⚅"}], text: ""}'
+                            schema_version: 1
+                        '3':
+                          type: ITEM
+                          value:
+                            DataVersion: 4903
+                            id: minecraft:shulker_shell
+                            count: 1
+                            components:
+                              minecraft:lore: '[{italic: 0b, text: "Выбран ⯪", color:
+                                "#1AED98"}, {italic: 0b, text: ""}, {italic: 0b, text:
+                                "[ПКМ] - содержимое", color: "#7A8085"}]'
+                              minecraft:tooltip_display: '{hidden_components: ["minecraft:enchantments",
+                                "minecraft:pot_decorations", "minecraft:container",
+                                "minecraft:firework_explosion", "minecraft:block_state",
+                                "minecraft:bees", "minecraft:banner_patterns", "minecraft:bundle_contents",
+                                "minecraft:map_id", "minecraft:container_loot", "minecraft:potion_contents",
+                                "minecraft:instrument", "minecraft:jukebox_playable",
+                                "minecraft:charged_projectiles", "minecraft:tropical_fish/pattern",
+                                "minecraft:painting/variant", "minecraft:fireworks",
+                                "minecraft:block_entity_data", "minecraft:written_book_content"]}'
+                              minecraft:enchantments: '{"minecraft:mending": 1}'
+                              minecraft:custom_name: '{italic: 0b, extra: [{color:
+                                "green", text: "• "}, {color: "#CF9FEA", text: "Инженер
+                                "}, {color: "#9EBDD8", text: "⚅"}], text: ""}'
+                            schema_version: 1
+                    item:
+                      type: EVENT_VALUE
+                      value:
+                        name: ITEM
+                    ignore-amount:
+                      type: BOOLEAN
+                      value: false
+                    ignore-name:
+                      type: BOOLEAN
+                      value: false
+                    ignore-lore:
+                      type: BOOLEAN
+                      value: false
+                    ignore-enchantments:
+                      type: BOOLEAN
+                      value: false
+                    ignore-flags:
+                      type: BOOLEAN
+                      value: false
+                    ignore-material:
+                      type: BOOLEAN
+                      value: false
+                    ignore-damage:
+                      type: BOOLEAN
+                      value: false
+                  actions:
+                    action_block2:
+                      category: PLAYER_ACTION
+                      type: PLAYER_OPEN_INVENTORY_VIEW
+                      target: SELECTED
+                      arguments:
+                        type:
+                          type: TEXT
+                          value: chest
+                        title:
+                          type: TEXT
+                          value: Содержимое
+                      location:
+                        x: 4
+                    action_block3:
+                      category: PLAYER_ACTION
+                      type: PLAYER_SET_INVENTORY_VIEW_ROW_ITEMS
+                      target: SELECTED
+                      arguments:
+                        items:
+                          type: LIST
+                          value:
+                            '1':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:leather_boots
+                                count: 1
+                                components:
+                                  minecraft:dyed_color: '1693398'
+                                  minecraft:custom_name: '{italic: 0b, underlined:
+                                    0b, bold: 0b, color: "green", obfuscated: 0b,
+                                    strikethrough: 0b, text: "Ботинки Инженера"}'
+                                  minecraft:tooltip_display: '{hidden_components:
+                                    ["minecraft:attribute_modifiers", "minecraft:trim",
+                                    "minecraft:dyed_color"]}'
+                                  minecraft:enchantments: '{"minecraft:feather_falling":
+                                    3}'
+                                  minecraft:trim: '{material: "minecraft:emerald",
+                                    pattern: "minecraft:bolt"}'
+                                schema_version: 1
+                            '2':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:leather_leggings
+                                count: 1
+                                components:
+                                  minecraft:dyed_color: '1693398'
+                                  minecraft:custom_name: '{italic: 0b, underlined:
+                                    0b, bold: 0b, color: "green", obfuscated: 0b,
+                                    strikethrough: 0b, text: "Поножи Инженера"}'
+                                  minecraft:tooltip_display: '{hidden_components:
+                                    ["minecraft:attribute_modifiers", "minecraft:trim",
+                                    "minecraft:dyed_color"]}'
+                                  minecraft:enchantments: '{"minecraft:projectile_protection":
+                                    3}'
+                                  minecraft:trim: '{material: "minecraft:emerald",
+                                    pattern: "minecraft:bolt"}'
+                                schema_version: 1
+                            '3':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:diamond_chestplate
+                                count: 1
+                                components:
+                                  minecraft:custom_name: '{italic: 0b, underlined:
+                                    0b, bold: 0b, color: "yellow", obfuscated: 0b,
+                                    strikethrough: 0b, text: "Нагрудник Инженера"}'
+                                  minecraft:tooltip_display: '{hidden_components:
+                                    ["minecraft:attribute_modifiers", "minecraft:trim"]}'
+                                  minecraft:enchantments: '{"minecraft:fire_protection":
+                                    3}'
+                                  minecraft:trim: '{material: "minecraft:emerald",
+                                    pattern: "minecraft:bolt"}'
+                                schema_version: 1
+                            '4':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:shield
+                                count: 1
+                                components:
+                                  minecraft:banner_patterns: '[{color: "white", pattern:
+                                    "minecraft:diagonal_left"}, {color: "black", pattern:
+                                    "minecraft:triangle_bottom"}, {color: "purple",
+                                    pattern: "minecraft:gradient_up"}, {color: "white",
+                                    pattern: "minecraft:triangle_top"}, {color: "blue",
+                                    pattern: "minecraft:border"}, {color: "purple",
+                                    pattern: "minecraft:gradient"}]'
+                                  minecraft:custom_name: '{italic: 0b, text: "Щит",
+                                    color: "green"}'
+                                  minecraft:tooltip_display: '{hidden_components:
+                                    ["minecraft:pot_decorations", "minecraft:container",
+                                    "minecraft:firework_explosion", "minecraft:block_state",
+                                    "minecraft:bees", "minecraft:banner_patterns",
+                                    "minecraft:bundle_contents", "minecraft:map_id",
+                                    "minecraft:container_loot", "minecraft:potion_contents",
+                                    "minecraft:instrument", "minecraft:jukebox_playable",
+                                    "minecraft:charged_projectiles", "minecraft:tropical_fish/pattern",
+                                    "minecraft:painting/variant", "minecraft:fireworks",
+                                    "minecraft:block_entity_data", "minecraft:written_book_content",
+                                    "minecraft:dyed_color"]}'
+                                  minecraft:base_color: '"magenta"'
+                                schema_version: 1
+                            '5':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:purple_shulker_box
+                                count: 1
+                                components:
+                                  minecraft:custom_name: '{italic: 0b, underlined:
+                                    0b, bold: 0b, color: "dark_purple", obfuscated:
+                                    0b, strikethrough: 0b, text: "Набор Инженера"}'
+                                  minecraft:container: '[{slot: 0, item: {id: "minecraft:redstone",
+                                    count: 64}}, {slot: 1, item: {id: "minecraft:redstone",
+                                    count: 64}}, {slot: 2, item: {id: "minecraft:repeater",
+                                    count: 32}}, {slot: 3, item: {id: "minecraft:comparator",
+                                    count: 32}}, {slot: 4, item: {id: "minecraft:observer",
+                                    count: 32}}, {slot: 5, item: {id: "minecraft:dispenser",
+                                    count: 8}}, {slot: 7, item: {id: "minecraft:pointed_dripstone",
+                                    count: 16}}, {slot: 8, item: {id: "minecraft:cobweb",
+                                    count: 16}}, {slot: 9, item: {id: "minecraft:sticky_piston",
+                                    count: 32}}, {slot: 10, item: {id: "minecraft:slime_block",
+                                    count: 32}}, {slot: 11, item: {id: "minecraft:hopper",
+                                    count: 16}}, {slot: 12, item: {id: "minecraft:lever",
+                                    count: 16}}, {slot: 13, item: {id: "minecraft:tripwire_hook",
+                                    count: 32}}, {slot: 14, item: {id: "minecraft:string",
+                                    count: 32}}, {slot: 16, item: {id: "minecraft:wither_rose",
+                                    count: 16}}, {slot: 17, item: {id: "minecraft:shulker_shell",
+                                    count: 8}}, {slot: 18, item: {id: "minecraft:piston",
+                                    count: 32}}, {slot: 19, item: {id: "minecraft:honey_block",
+                                    count: 32}}, {slot: 20, item: {id: "minecraft:sculk_sensor",
+                                    count: 8}}, {slot: 21, item: {id: "minecraft:stone_pressure_plate",
+                                    count: 16}}, {slot: 22, item: {id: "minecraft:note_block",
+                                    count: 16}}, {slot: 23, item: {id: "minecraft:magma_block",
+                                    count: 16}}, {slot: 25, item: {id: "minecraft:flint",
+                                    count: 4}}, {slot: 26, item: {id: "minecraft:iron_ingot",
+                                    count: 8}}]'
+                                schema_version: 1
+                            '6':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:iron_pickaxe
+                                count: 1
+                                components:
+                                  minecraft:tooltip_display: '{hidden_components:
+                                    ["minecraft:attribute_modifiers"]}'
+                                  minecraft:custom_name: '{italic: 0b, underlined:
+                                    0b, bold: 0b, color: "yellow", obfuscated: 0b,
+                                    strikethrough: 0b, text: "Кирка Инженера"}'
+                                  minecraft:enchantments: '{"minecraft:knockback":
+                                    1, "minecraft:efficiency": 2}'
+                                schema_version: 1
+                            '7':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:oak_planks
+                                count: 16
+                                schema_version: 1
+                            '8':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:cookie
+                                count: 8
+                                schema_version: 1
+                            '9':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:golden_apple
+                                count: 1
+                                schema_version: 1
+                        row:
+                          type: NUMBER
+                          value: 1.0
+                        replace-with-air:
+                          type: BOOLEAN
+                          value: false
+                      location:
+                        x: 6
+                    action_block4:
+                      category: PLAYER_ACTION
+                      type: PLAYER_SET_INVENTORY_VIEW_ROW_ITEMS
+                      target: SELECTED
+                      arguments:
+                        items:
+                          type: LIST
+                          value:
+                            '1':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:gray_stained_glass_pane
+                                count: 1
+                                components:
+                                  minecraft:custom_name: '{italic: 0b, text: ""}'
+                                schema_version: 1
+                            '2':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:gray_stained_glass_pane
+                                count: 1
+                                components:
+                                  minecraft:custom_name: '{italic: 0b, text: ""}'
+                                schema_version: 1
+                            '3':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:gray_stained_glass_pane
+                                count: 1
+                                components:
+                                  minecraft:custom_name: '{italic: 0b, text: ""}'
+                                schema_version: 1
+                            '4':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:gray_stained_glass_pane
+                                count: 1
+                                components:
+                                  minecraft:custom_name: '{italic: 0b, text: ""}'
+                                schema_version: 1
+                            '5':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:ender_eye
+                                count: 1
+                                components:
+                                  minecraft:custom_name: '{italic: 0b, underlined:
+                                    0b, bold: 0b, color: "dark_aqua", obfuscated:
+                                    0b, strikethrough: 0b, text: "Назад"}'
+                                schema_version: 1
+                            '6':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:gray_stained_glass_pane
+                                count: 1
+                                components:
+                                  minecraft:custom_name: '{italic: 0b, text: ""}'
+                                schema_version: 1
+                            '7':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:gray_stained_glass_pane
+                                count: 1
+                                components:
+                                  minecraft:custom_name: '{italic: 0b, text: ""}'
+                                schema_version: 1
+                            '8':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:gray_stained_glass_pane
+                                count: 1
+                                components:
+                                  minecraft:custom_name: '{italic: 0b, text: ""}'
+                                schema_version: 1
+                            '9':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:gray_stained_glass_pane
+                                count: 1
+                                components:
+                                  minecraft:custom_name: '{italic: 0b, text: ""}'
+                                schema_version: 1
+                        row:
+                          type: NUMBER
+                          value: 3.0
+                        replace-with-air:
+                          type: BOOLEAN
+                          value: false
+                      location:
+                        x: 8
+                  location:
+                    x: 6
+                condition_block4:
+                  category: VARIABLE_CONDITION
+                  type: IF_VAR_ITEM_EQUALS
+                  target: RANDOM_PLAYER
+                  arguments:
+                    items:
+                      type: LIST
+                      value:
+                        '1':
+                          type: ITEM
+                          value:
+                            DataVersion: 4903
+                            id: minecraft:spyglass
+                            count: 1
+                            components:
+                              minecraft:lore: '[{italic: 0b, text: "Стоимость: 2500⏼",
+                                color: "#EFD73B"}, {italic: 0b, text: ""}, {italic:
+                                0b, text: "[ЛКМ] - купить", color: "#7A8085"}, {italic:
+                                0b, text: "[ПКМ] - содержимое", color: "#7A8085"}]'
+                              minecraft:custom_name: '{italic: 0b, extra: [{color:
+                                "red", text: "• "}, {color: "#F49024", text: "Лидер
+                                "}, {color: "#A9E084", text: "☃"}], text: ""}'
+                            schema_version: 1
+                        '2':
+                          type: ITEM
+                          value:
+                            DataVersion: 4903
+                            id: minecraft:spyglass
+                            count: 1
+                            components:
+                              minecraft:lore: '[{italic: 0b, text: "Куплен ✔", color:
+                                "#6AEA20"}, {italic: 0b, text: ""}, {italic: 0b, text:
+                                "[ЛКМ] - выбрать", color: "#7A8085"}, {italic: 0b,
+                                text: "[ПКМ] - содержимое", color: "#7A8085"}]'
+                              minecraft:custom_name: '{italic: 0b, extra: [{color:
+                                "green", text: "• "}, {color: "#F49024", text: "Лидер
+                                "}, {color: "#A9E084", text: "☃"}], text: ""}'
+                            schema_version: 1
+                        '3':
+                          type: ITEM
+                          value:
+                            DataVersion: 4903
+                            id: minecraft:spyglass
+                            count: 1
+                            components:
+                              minecraft:lore: '[{italic: 0b, text: "Выбран ⯪", color:
+                                "#1AED98"}, {italic: 0b, text: ""}, {italic: 0b, text:
+                                "[ПКМ] - содержимое", color: "#7A8085"}]'
+                              minecraft:tooltip_display: '{hidden_components: ["minecraft:enchantments",
+                                "minecraft:pot_decorations", "minecraft:container",
+                                "minecraft:firework_explosion", "minecraft:block_state",
+                                "minecraft:bees", "minecraft:banner_patterns", "minecraft:bundle_contents",
+                                "minecraft:map_id", "minecraft:container_loot", "minecraft:potion_contents",
+                                "minecraft:instrument", "minecraft:jukebox_playable",
+                                "minecraft:charged_projectiles", "minecraft:tropical_fish/pattern",
+                                "minecraft:painting/variant", "minecraft:fireworks",
+                                "minecraft:block_entity_data", "minecraft:written_book_content"]}'
+                              minecraft:enchantments: '{"minecraft:mending": 1}'
+                              minecraft:custom_name: '{italic: 0b, extra: [{color:
+                                "green", text: "• "}, {color: "#F49024", text: "Лидер
+                                "}, {color: "#A9E084", text: "☃"}], text: ""}'
+                            schema_version: 1
+                    item:
+                      type: EVENT_VALUE
+                      value:
+                        name: ITEM
+                    ignore-amount:
+                      type: BOOLEAN
+                      value: false
+                    ignore-name:
+                      type: BOOLEAN
+                      value: false
+                    ignore-lore:
+                      type: BOOLEAN
+                      value: false
+                    ignore-enchantments:
+                      type: BOOLEAN
+                      value: false
+                    ignore-flags:
+                      type: BOOLEAN
+                      value: false
+                    ignore-material:
+                      type: BOOLEAN
+                      value: false
+                    ignore-damage:
+                      type: BOOLEAN
+                      value: false
+                  actions:
+                    action_block2:
+                      category: PLAYER_ACTION
+                      type: PLAYER_OPEN_INVENTORY_VIEW
+                      target: SELECTED
+                      arguments:
+                        type:
+                          type: TEXT
+                          value: chest
+                        title:
+                          type: TEXT
+                          value: Содержимое
+                      location:
+                        x: 4
+                    action_block3:
+                      category: PLAYER_ACTION
+                      type: PLAYER_SET_INVENTORY_VIEW_ROW_ITEMS
+                      target: SELECTED
+                      arguments:
+                        items:
+                          type: LIST
+                          value:
+                            '1':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:golden_boots
+                                count: 1
+                                components:
+                                  minecraft:custom_name: '{italic: 0b, underlined:
+                                    0b, bold: 0b, color: "yellow", obfuscated: 0b,
+                                    strikethrough: 0b, text: "Ботинки Лидера"}'
+                                  minecraft:tooltip_display: '{hidden_components:
+                                    ["minecraft:attribute_modifiers", "minecraft:trim"]}'
+                                  minecraft:enchantments: '{"minecraft:thorns": 3,
+                                    "minecraft:unbreaking": 3, "minecraft:fire_protection":
+                                    3}'
+                                  minecraft:trim: '{material: "minecraft:diamond",
+                                    pattern: "minecraft:wayfinder"}'
+                                schema_version: 1
+                            '2':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:golden_leggings
+                                count: 1
+                                components:
+                                  minecraft:custom_name: '{italic: 0b, underlined:
+                                    0b, bold: 0b, color: "yellow", obfuscated: 0b,
+                                    strikethrough: 0b, text: "Поножи Лидера"}'
+                                  minecraft:tooltip_display: '{hidden_components:
+                                    ["minecraft:attribute_modifiers", "minecraft:trim"]}'
+                                  minecraft:enchantments: '{"minecraft:thorns": 3,
+                                    "minecraft:blast_protection": 3, "minecraft:unbreaking":
+                                    3}'
+                                  minecraft:trim: '{material: "minecraft:diamond",
+                                    pattern: "minecraft:flow"}'
+                                schema_version: 1
+                            '3':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:golden_chestplate
+                                count: 1
+                                components:
+                                  minecraft:custom_name: '{italic: 0b, underlined:
+                                    0b, bold: 0b, color: "yellow", obfuscated: 0b,
+                                    strikethrough: 0b, text: "Нагрудник Лидера"}'
+                                  minecraft:tooltip_display: '{hidden_components:
+                                    ["minecraft:attribute_modifiers", "minecraft:trim"]}'
+                                  minecraft:enchantments: '{"minecraft:thorns": 3,
+                                    "minecraft:unbreaking": 3, "minecraft:protection":
+                                    3}'
+                                  minecraft:trim: '{material: "minecraft:diamond",
+                                    pattern: "minecraft:tide"}'
+                                schema_version: 1
+                            '4':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:spyglass
+                                count: 1
+                                schema_version: 1
+                            '5':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:golden_sword
+                                count: 1
+                                components:
+                                  minecraft:tooltip_display: '{hidden_components:
+                                    ["minecraft:attribute_modifiers"]}'
+                                  minecraft:custom_name: '{italic: 0b, underlined:
+                                    0b, bold: 0b, color: "light_purple", obfuscated:
+                                    0b, strikethrough: 0b, text: "Меч Лидера"}'
+                                  minecraft:enchantments: '{"minecraft:sharpness":
+                                    10}'
+                                schema_version: 1
+                            '6':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:crossbow
+                                count: 1
+                                components:
+                                  minecraft:custom_name: '{italic: 0b, underlined:
+                                    0b, bold: 0b, color: "green", obfuscated: 0b,
+                                    strikethrough: 0b, text: "Арбалет"}'
+                                  minecraft:enchantments: '{"minecraft:quick_charge":
+                                    2}'
+                                schema_version: 1
+                            '7':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:spectral_arrow
+                                count: 64
+                                schema_version: 1
+                            '8':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:cooked_salmon
+                                count: 6
+                                schema_version: 1
+                            '9':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:golden_apple
+                                count: 2
+                                schema_version: 1
+                        row:
+                          type: NUMBER
+                          value: 1.0
+                        replace-with-air:
+                          type: BOOLEAN
+                          value: false
+                      location:
+                        x: 6
+                    action_block4:
+                      category: PLAYER_ACTION
+                      type: PLAYER_SET_INVENTORY_VIEW_ROW_ITEMS
+                      target: SELECTED
+                      arguments:
+                        items:
+                          type: LIST
+                          value:
+                            '1':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:lingering_potion
+                                count: 1
+                                components:
+                                  minecraft:potion_contents: '{potion: "minecraft:awkward",
+                                    custom_color: 15023009, custom_effects: [{duration:
+                                    450, show_icon: 1b, id: "minecraft:regeneration",
+                                    ambient: 1b, amplifier: 1b}, {duration: 800, show_icon:
+                                    1b, id: "minecraft:absorption", ambient: 1b, amplifier:
+                                    1b}]}'
+                                  minecraft:custom_name: '{italic: 0b, underlined:
+                                    0b, bold: 0b, color: "light_purple", obfuscated:
+                                    0b, strikethrough: 0b, text: "Зелье Здоровья"}'
+                                schema_version: 1
+                            '2':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:lingering_potion
+                                count: 1
+                                components:
+                                  minecraft:potion_contents: '{potion: "minecraft:awkward",
+                                    custom_color: 4111837, custom_effects: [{duration:
+                                    800, show_icon: 1b, id: "minecraft:resistance",
+                                    ambient: 1b, amplifier: 1b}, {duration: 800, show_icon:
+                                    1b, id: "minecraft:haste", ambient: 1b, amplifier:
+                                    1b}]}'
+                                  minecraft:custom_name: '{italic: 0b, underlined:
+                                    0b, bold: 0b, color: "light_purple", obfuscated:
+                                    0b, strikethrough: 0b, text: "Зелье Веры"}'
+                                schema_version: 1
+                            '3':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:lingering_potion
+                                count: 1
+                                components:
+                                  minecraft:potion_contents: '{potion: "minecraft:awkward",
+                                    custom_color: 9290149, custom_effects: [{duration:
+                                    800, show_icon: 1b, id: "minecraft:levitation",
+                                    ambient: 1b, amplifier: 2b}, {duration: 1200,
+                                    show_icon: 1b, id: "minecraft:poison", ambient:
+                                    1b, amplifier: 2b}, {duration: 1200, show_icon:
+                                    1b, id: "minecraft:darkness", ambient: 1b}, {duration:
+                                    1200, show_icon: 1b, id: "minecraft:slow_falling",
+                                    ambient: 1b}, {duration: 1200, show_icon: 1b,
+                                    id: "minecraft:glowing", ambient: 1b}]}'
+                                  minecraft:custom_name: '{italic: 0b, underlined:
+                                    0b, bold: 0b, color: "light_purple", obfuscated:
+                                    0b, strikethrough: 0b, text: "Зелье Духа"}'
+                                schema_version: 1
+                            '4':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:goat_horn
+                                count: 1
+                                schema_version: 1
+                            '5':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:goat_horn
+                                count: 1
+                                components:
+                                  minecraft:instrument: '"minecraft:sing_goat_horn"'
+                                schema_version: 1
+                            '6':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:goat_horn
+                                count: 1
+                                components:
+                                  minecraft:instrument: '"minecraft:call_goat_horn"'
+                                schema_version: 1
+                            '7':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:goat_horn
+                                count: 1
+                                components:
+                                  minecraft:instrument: '"minecraft:yearn_goat_horn"'
+                                schema_version: 1
+                            '8':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:air
+                                count: 1
+                                schema_version: 1
+                            '9':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:air
+                                count: 1
+                                schema_version: 1
+                        row:
+                          type: NUMBER
+                          value: 2.0
+                        replace-with-air:
+                          type: BOOLEAN
+                          value: false
+                      location:
+                        x: 8
+                    action_block5:
+                      category: PLAYER_ACTION
+                      type: PLAYER_SET_INVENTORY_VIEW_ROW_ITEMS
+                      target: SELECTED
+                      arguments:
+                        items:
+                          type: LIST
+                          value:
+                            '1':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:gray_stained_glass_pane
+                                count: 1
+                                components:
+                                  minecraft:custom_name: '{italic: 0b, text: ""}'
+                                schema_version: 1
+                            '2':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:gray_stained_glass_pane
+                                count: 1
+                                components:
+                                  minecraft:custom_name: '{italic: 0b, text: ""}'
+                                schema_version: 1
+                            '3':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:gray_stained_glass_pane
+                                count: 1
+                                components:
+                                  minecraft:custom_name: '{italic: 0b, text: ""}'
+                                schema_version: 1
+                            '4':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:gray_stained_glass_pane
+                                count: 1
+                                components:
+                                  minecraft:custom_name: '{italic: 0b, text: ""}'
+                                schema_version: 1
+                            '5':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:ender_eye
+                                count: 1
+                                components:
+                                  minecraft:custom_name: '{italic: 0b, underlined:
+                                    0b, bold: 0b, color: "dark_aqua", obfuscated:
+                                    0b, strikethrough: 0b, text: "Назад"}'
+                                schema_version: 1
+                            '6':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:gray_stained_glass_pane
+                                count: 1
+                                components:
+                                  minecraft:custom_name: '{italic: 0b, text: ""}'
+                                schema_version: 1
+                            '7':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:gray_stained_glass_pane
+                                count: 1
+                                components:
+                                  minecraft:custom_name: '{italic: 0b, text: ""}'
+                                schema_version: 1
+                            '8':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:gray_stained_glass_pane
+                                count: 1
+                                components:
+                                  minecraft:custom_name: '{italic: 0b, text: ""}'
+                                schema_version: 1
+                            '9':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:gray_stained_glass_pane
+                                count: 1
+                                components:
+                                  minecraft:custom_name: '{italic: 0b, text: ""}'
+                                schema_version: 1
+                        row:
+                          type: NUMBER
+                          value: 3.0
+                        replace-with-air:
+                          type: BOOLEAN
+                          value: false
+                      location:
+                        x: 10
+                  location:
+                    x: 8
+              location:
+                x: 4
+          location:
+            x: 4
+    exec_block_1_4_24:
+      category: EVENT_PLAYER
+      type: PLAYER_RIGHT_CLICK
+      location:
+        x: 4
+        y: 1
+        z: 24
+      actions:
+        condition_block2:
+          category: PLAYER_CONDITION
+          type: IF_PLAYER_HAS_ITEM_IN_HAND
+          target: SELECTED
+          arguments:
+            items:
+              type: LIST
+              value:
+                '1':
+                  type: ITEM
+                  value:
+                    DataVersion: 4903
+                    id: minecraft:brown_mushroom
+                    count: 1
+                    schema_version: 1
+            hand:
+              type: TEXT
+              value: main-hand
+            ignore-amount:
+              type: BOOLEAN
+              value: true
+            ignore-name:
+              type: BOOLEAN
+              value: true
+            ignore-lore:
+              type: BOOLEAN
+              value: true
+            ignore-enchantments:
+              type: BOOLEAN
+              value: true
+            ignore-flags:
+              type: BOOLEAN
+              value: true
+            ignore-material:
+              type: BOOLEAN
+              value: false
+            ignore-damage:
+              type: BOOLEAN
+              value: true
+          actions:
+            condition_block2:
+              category: PLAYER_CONDITION
+              type: IF_PLAYER_HAS_ITEM_COOLDOWN
+              target: SELECTED
+              opposed: true
+              arguments:
+                items:
+                  type: LIST
+                  value:
+                    '1':
+                      type: ITEM
+                      value:
+                        DataVersion: 4903
+                        id: minecraft:brown_mushroom
+                        count: 1
+                        schema_version: 1
+              actions:
+                action_block2:
+                  category: PLAYER_ACTION
+                  type: PLAYER_GIVE_POTION_EFFECTS
+                  arguments:
+                    potions:
+                      type: LIST
+                      value:
+                        '1':
+                          type: POTION
+                          value:
+                            DataVersion: 4903
+                            id: minecraft:potion
+                            count: 1
+                            components:
+                              minecraft:potion_contents: '{custom_effects:[{amplifier:0b,duration:60,id:"minecraft:levitation"}]}'
+                            schema_version: 1
+                        '2':
+                          type: POTION
+                          value:
+                            DataVersion: 4903
+                            id: minecraft:potion
+                            count: 1
+                            components:
+                              minecraft:potion_contents: '{custom_effects:[{amplifier:0b,duration:200,id:"minecraft:night_vision"}]}'
+                            schema_version: 1
+                        '3':
+                          type: POTION
+                          value:
+                            DataVersion: 4903
+                            id: minecraft:potion
+                            count: 1
+                            components:
+                              minecraft:potion_contents: '{custom_effects:[{amplifier:0b,duration:100,id:"minecraft:blindness"}]}'
+                            schema_version: 1
+                        '4':
+                          type: POTION
+                          value:
+                            DataVersion: 4903
+                            id: minecraft:potion
+                            count: 1
+                            components:
+                              minecraft:potion_contents: '{custom_effects:[{amplifier:1b,duration:100,id:"minecraft:poison"}]}'
+                            schema_version: 1
+                    replace:
+                      type: BOOLEAN
+                      value: false
+                  location:
+                    x: 4
+                action_block3:
+                  category: PLAYER_ACTION
+                  type: PLAYER_SET_ITEM_COOLDOWN
+                  arguments:
+                    item:
+                      type: ITEM
+                      value:
+                        DataVersion: 4903
+                        id: minecraft:brown_mushroom
+                        count: 1
+                        schema_version: 1
+                    cooldown:
+                      type: NUMBER
+                      value: 200.0
+                  location:
+                    x: 6
+                action_block4:
+                  category: PLAYER_ACTION
+                  type: PLAYER_PLAY_SOUND
+                  arguments:
+                    sound:
+                      type: TEXT
+                      value: entity.player.burp
+                    volume:
+                      type: NUMBER
+                      value: 0.7
+                    pitch:
+                      type: NUMBER
+                      value: 1.0
+                    category:
+                      type: TEXT
+                      value: master
+                    location:
+                      type: EVENT_VALUE
+                      value:
+                        name: LOCATION
+                        target: DEFAULT
+                  location:
+                    x: 8
+                action_block5:
+                  category: PLAYER_ACTION
+                  type: PLAYER_REMOVE_ITEMS
+                  arguments:
+                    items:
+                      type: LIST
+                      value:
+                        '1':
+                          type: ITEM
+                          value:
+                            DataVersion: 4903
+                            id: minecraft:brown_mushroom
+                            count: 1
+                            schema_version: 1
+                  location:
+                    x: 10
+              location:
+                x: 4
+          location:
+            x: 4
+        condition_block3:
+          category: PLAYER_CONDITION
+          type: IF_PLAYER_HAS_ITEM_IN_HAND
+          target: SELECTED
+          arguments:
+            items:
+              type: LIST
+              value:
+                '1':
+                  type: ITEM
+                  value:
+                    DataVersion: 4903
+                    id: minecraft:red_mushroom
+                    count: 1
+                    schema_version: 1
+            hand:
+              type: TEXT
+              value: main-hand
+            ignore-amount:
+              type: BOOLEAN
+              value: true
+            ignore-name:
+              type: BOOLEAN
+              value: true
+            ignore-lore:
+              type: BOOLEAN
+              value: true
+            ignore-enchantments:
+              type: BOOLEAN
+              value: true
+            ignore-flags:
+              type: BOOLEAN
+              value: true
+            ignore-material:
+              type: BOOLEAN
+              value: false
+            ignore-damage:
+              type: BOOLEAN
+              value: true
+          actions:
+            condition_block2:
+              category: PLAYER_CONDITION
+              type: IF_PLAYER_HAS_ITEM_COOLDOWN
+              target: SELECTED
+              opposed: true
+              arguments:
+                items:
+                  type: LIST
+                  value:
+                    '1':
+                      type: ITEM
+                      value:
+                        DataVersion: 4903
+                        id: minecraft:red_mushroom
+                        count: 1
+                        schema_version: 1
+              actions:
+                action_block2:
+                  category: PLAYER_ACTION
+                  type: PLAYER_GIVE_POTION_EFFECTS
+                  arguments:
+                    potions:
+                      type: LIST
+                      value:
+                        '1':
+                          type: POTION
+                          value:
+                            DataVersion: 4903
+                            id: minecraft:potion
+                            count: 1
+                            components:
+                              minecraft:potion_contents: '{custom_effects:[{amplifier:0b,duration:200,id:"minecraft:nausea"}]}'
+                            schema_version: 1
+                        '2':
+                          type: POTION
+                          value:
+                            DataVersion: 4903
+                            id: minecraft:potion
+                            count: 1
+                            components:
+                              minecraft:potion_contents: '{custom_effects:[{amplifier:1b,duration:100,id:"minecraft:mining_fatigue"}]}'
+                            schema_version: 1
+                        '3':
+                          type: POTION
+                          value:
+                            DataVersion: 4903
+                            id: minecraft:potion
+                            count: 1
+                            components:
+                              minecraft:potion_contents: '{custom_effects:[{amplifier:2b,duration:100,id:"minecraft:slowness"}]}'
+                            schema_version: 1
+                        '4':
+                          type: POTION
+                          value:
+                            DataVersion: 4903
+                            id: minecraft:potion
+                            count: 1
+                            components:
+                              minecraft:potion_contents: '{custom_effects:[{amplifier:2b,duration:100,id:"minecraft:resistance"}]}'
+                            schema_version: 1
+                    replace:
+                      type: BOOLEAN
+                      value: false
+                  location:
+                    x: 4
+                action_block3:
+                  category: PLAYER_ACTION
+                  type: PLAYER_SET_ITEM_COOLDOWN
+                  arguments:
+                    item:
+                      type: ITEM
+                      value:
+                        DataVersion: 4903
+                        id: minecraft:red_mushroom
+                        count: 1
+                        schema_version: 1
+                    cooldown:
+                      type: NUMBER
+                      value: 200.0
+                  location:
+                    x: 6
+                action_block4:
+                  category: PLAYER_ACTION
+                  type: PLAYER_PLAY_SOUND
+                  arguments:
+                    sound:
+                      type: TEXT
+                      value: entity.player.burp
+                    volume:
+                      type: NUMBER
+                      value: 0.7
+                    pitch:
+                      type: NUMBER
+                      value: 1.0
+                    category:
+                      type: TEXT
+                      value: master
+                    location:
+                      type: EVENT_VALUE
+                      value:
+                        name: LOCATION
+                        target: DEFAULT
+                  location:
+                    x: 8
+                action_block5:
+                  category: PLAYER_ACTION
+                  type: PLAYER_REMOVE_ITEMS
+                  arguments:
+                    items:
+                      type: LIST
+                      value:
+                        '1':
+                          type: ITEM
+                          value:
+                            DataVersion: 4903
+                            id: minecraft:red_mushroom
+                            count: 1
+                            schema_version: 1
+                  location:
+                    x: 10
+              location:
+                x: 4
+          location:
+            x: 6
+    exec_block_1_4_28:
+      category: METHOD
+      type: METHOD
+      name: can_join_blue
+      location:
+        x: 4
+        y: 1
+        z: 28
+      actions:
+        action_block2:
+          category: VARIABLE_ACTION
+          type: VAR_SET_VALUE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: can_join_blue__allow
+                type: LOCAL
+            value:
+              type: NUMBER
+              value: 0.0
+          location:
+            x: 4
+        condition_block3:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_NUMBER_LESS
+          target: RANDOM_PLAYER
+          arguments:
+            first:
+              type: VARIABLE
+              value:
+                name: blue_player_count
+                type: GLOBAL
+            second:
+              type: VARIABLE
+              value:
+                name: red_player_count
+                type: GLOBAL
+            equals:
+              type: BOOLEAN
+              value: false
+          actions:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: can_join_blue__allow
+                    type: LOCAL
+                value:
+                  type: NUMBER
+                  value: 1.0
+              location:
+                x: 4
+          else:
+            action_block2:
+              category: LAUNCH_METHOD_ACTION
+              type: LAUNCH_METHOD
+              name: can_jn_blue_x1
+              arguments: {}
+              location:
+                x: 4
+          location:
+            x: 6
+    exec_block_1_4_32:
+      category: METHOD
+      type: METHOD
+      name: can_jn_blue_x1
+      location:
+        x: 4
+        y: 1
+        z: 32
+      actions:
+        action_block2:
+          category: VARIABLE_ACTION
+          type: VAR_SUM_NUMBERS
+          arguments:
+            numbers:
+              type: LIST
+              value:
+                '1':
+                  type: VARIABLE
+                  value:
+                    name: team_size_
+                    type: GLOBAL
+                '2':
+                  type: NUMBER
+                  value: 1.0
+            variable:
+              type: VARIABLE
+              value:
+                name: can_join_blue__new_team_size
+                type: LOCAL
+          location:
+            x: 4
+        action_block3:
+          category: VARIABLE_ACTION
+          type: VAR_MULTIPLY_NUMBER
+          arguments:
+            numbers:
+              type: LIST
+              value:
+                '1':
+                  type: VARIABLE
+                  value:
+                    name: blue_team_rating
+                    type: GLOBAL
+                '2':
+                  type: VARIABLE
+                  value:
+                    name: team_size_
+                    type: GLOBAL
+            variable:
+              type: VARIABLE
+              value:
+                name: can_join_blue__total_rating
+                type: LOCAL
+          location:
+            x: 6
+        action_block4:
+          category: VARIABLE_ACTION
+          type: VAR_SET_VALUE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: calc_rating__name
+                type: LOCAL
+            value:
+              type: VARIABLE
+              value:
+                name: can_join_blue__name
+                type: LOCAL
+          location:
+            x: 8
+        action_block5:
+          category: VARIABLE_ACTION
+          type: VAR_SET_VALUE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: calc_rating__rating
+                type: LOCAL
+            value:
+              type: VARIABLE
+              value:
+                name: can_join_blue__pl_rating
+                type: LOCAL
+          location:
+            x: 10
+        action_block6:
+          category: LAUNCH_METHOD_ACTION
+          type: LAUNCH_METHOD
+          name: calc_rating
+          arguments: {}
+          location:
+            x: 12
+        action_block7:
+          category: VARIABLE_ACTION
+          type: VAR_SET_VALUE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: can_join_blue__pl_rating
+                type: LOCAL
+            value:
+              type: VARIABLE
+              value:
+                name: calc_rating__rating
+                type: LOCAL
+          location:
+            x: 14
+        action_block8:
+          category: VARIABLE_ACTION
+          type: VAR_SUM_ASSIGN_NUMBER
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: can_join_blue__total_rating
+                type: LOCAL
+            number:
+              type: VARIABLE
+              value:
+                name: can_join_blue__pl_rating
+                type: LOCAL
+          location:
+            x: 16
+        action_block9:
+          category: VARIABLE_ACTION
+          type: VAR_DIVIDE_NUMBER
+          arguments:
+            numbers:
+              type: LIST
+              value:
+                '1':
+                  type: VARIABLE
+                  value:
+                    name: can_join_blue__total_rating
+                    type: LOCAL
+                '2':
+                  type: VARIABLE
+                  value:
+                    name: can_join_blue__new_team_size
+                    type: LOCAL
+            variable:
+              type: VARIABLE
+              value:
+                name: can_join_blue__new_rating
+                type: LOCAL
+          location:
+            x: 18
+        action_block10:
+          category: VARIABLE_ACTION
+          type: VAR_SUM_ASSIGN_NUMBER
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: can_join_blue__new_rating
+                type: LOCAL
+            number:
+              type: NUMBER
+              value: 0.5
+          location:
+            x: 20
+        action_block11:
+          category: VARIABLE_ACTION
+          type: VAR_ROUND_NUMBER
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: can_join_blue__new_rating
+                type: LOCAL
+            number:
+              type: VARIABLE
+              value:
+                name: can_join_blue__new_rating
+                type: LOCAL
+            type:
+              type: TEXT
+              value: floor
+            digits:
+              type: NUMBER
+              value: 0.0
+          location:
+            x: 22
+        action_block12:
+          category: VARIABLE_ACTION
+          type: VAR_SUBTRACT_NUMBERS
+          arguments:
+            numbers:
+              type: LIST
+              value:
+                '1':
+                  type: VARIABLE
+                  value:
+                    name: can_join_blue__new_rating
+                    type: LOCAL
+                '2':
+                  type: VARIABLE
+                  value:
+                    name: red_team_rating
+                    type: GLOBAL
+            variable:
+              type: VARIABLE
+              value:
+                name: can_join_blue__rt_diff
+                type: LOCAL
+          location:
+            x: 24
+        action_block13:
+          category: VARIABLE_ACTION
+          type: VAR_MODULE_NUMBER
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: can_join_blue__rt_diff
+                type: LOCAL
+            number:
+              type: VARIABLE
+              value:
+                name: can_join_blue__rt_diff
+                type: LOCAL
+          location:
+            x: 26
+        condition_block14:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_NUMBER_LESS
+          target: RANDOM_PLAYER
+          arguments:
+            first:
+              type: VARIABLE
+              value:
+                name: can_join_blue__rt_diff
+                type: LOCAL
+            second:
+              type: NUMBER
+              value: 300.0
+            equals:
+              type: BOOLEAN
+              value: true
+          actions:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: can_join_blue__allow
+                    type: LOCAL
+                value:
+                  type: NUMBER
+                  value: 1.0
+              location:
+                x: 4
+          else:
+            condition_block2:
+              category: VARIABLE_CONDITION
+              type: IF_VAR_NUMBER_LESS
+              target: RANDOM_PLAYER
+              arguments:
+                first:
+                  type: VARIABLE
+                  value:
+                    name: team_rating_diff
+                    type: GLOBAL
+                second:
+                  type: NUMBER
+                  value: 100.0
+                equals:
+                  type: BOOLEAN
+                  value: true
+              actions:
+                action_block2:
+                  category: VARIABLE_ACTION
+                  type: VAR_SET_VALUE
+                  arguments:
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: can_join_blue__allow
+                        type: LOCAL
+                    value:
+                      type: NUMBER
+                      value: 1.0
+                  location:
+                    x: 4
+              else:
+                action_block2:
+                  category: VARIABLE_ACTION
+                  type: VAR_SUM_NUMBERS
+                  arguments:
+                    numbers:
+                      type: LIST
+                      value:
+                        '1':
+                          type: VARIABLE
+                          value:
+                            name: blue_team_rating
+                            type: GLOBAL
+                        '2':
+                          type: VARIABLE
+                          value:
+                            name: red_team_rating
+                            type: GLOBAL
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: can_join_blue__avg_team_rating
+                        type: LOCAL
+                  location:
+                    x: 4
+                action_block3:
+                  category: VARIABLE_ACTION
+                  type: VAR_DIVIDE_ASSIGN_NUMBER
+                  arguments:
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: can_join_blue__avg_team_rating
+                        type: LOCAL
+                    number:
+                      type: NUMBER
+                      value: 2.0
+                  location:
+                    x: 6
+                condition_block4:
+                  category: VARIABLE_CONDITION
+                  type: IF_VAR_NUMBER_LESS
+                  target: RANDOM_PLAYER
+                  arguments:
+                    first:
+                      type: VARIABLE
+                      value:
+                        name: blue_team_rating
+                        type: GLOBAL
+                    second:
+                      type: VARIABLE
+                      value:
+                        name: can_join_blue__avg_team_rating
+                        type: LOCAL
+                    equals:
+                      type: BOOLEAN
+                      value: false
+                  actions:
+                    condition_block2:
+                      category: VARIABLE_CONDITION
+                      type: IF_VAR_NUMBER_LESS
+                      target: RANDOM_PLAYER
+                      arguments:
+                        first:
+                          type: VARIABLE
+                          value:
+                            name: can_join_blue__avg_team_rating
+                            type: LOCAL
+                        second:
+                          type: VARIABLE
+                          value:
+                            name: can_join_blue__pl_rating
+                            type: LOCAL
+                        equals:
+                          type: BOOLEAN
+                          value: true
+                      actions:
+                        action_block2:
+                          category: VARIABLE_ACTION
+                          type: VAR_SET_VALUE
+                          arguments:
+                            variable:
+                              type: VARIABLE
+                              value:
+                                name: can_join_blue__allow
+                                type: LOCAL
+                            value:
+                              type: NUMBER
+                              value: 1.0
+                          location:
+                            x: 4
+                      location:
+                        x: 4
+                  else:
+                    condition_block2:
+                      category: VARIABLE_CONDITION
+                      type: IF_VAR_NUMBER_GREATER
+                      target: RANDOM_PLAYER
+                      arguments:
+                        first:
+                          type: VARIABLE
+                          value:
+                            name: blue_team_rating
+                            type: GLOBAL
+                        second:
+                          type: VARIABLE
+                          value:
+                            name: can_join_blue__avg_team_rating
+                            type: LOCAL
+                        equals:
+                          type: BOOLEAN
+                          value: false
+                      actions:
+                        condition_block2:
+                          category: VARIABLE_CONDITION
+                          type: IF_VAR_NUMBER_GREATER
+                          target: RANDOM_PLAYER
+                          arguments:
+                            first:
+                              type: VARIABLE
+                              value:
+                                name: can_join_blue__avg_team_rating
+                                type: LOCAL
+                            second:
+                              type: VARIABLE
+                              value:
+                                name: can_join_blue__pl_rating
+                                type: LOCAL
+                            equals:
+                              type: BOOLEAN
+                              value: true
+                          actions:
+                            action_block2:
+                              category: VARIABLE_ACTION
+                              type: VAR_SET_VALUE
+                              arguments:
+                                variable:
+                                  type: VARIABLE
+                                  value:
+                                    name: can_join_blue__allow
+                                    type: LOCAL
+                                value:
+                                  type: NUMBER
+                                  value: 1.0
+                              location:
+                                x: 4
+                          location:
+                            x: 4
+                      location:
+                        x: 4
+                  location:
+                    x: 8
+              location:
+                x: 4
+          location:
+            x: 28
+        condition_block15:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_EQUALS
+          target: RANDOM_PLAYER
+          arguments:
+            values:
+              type: LIST
+              value:
+                '1':
+                  type: NUMBER
+                  value: 0.0
+            variable:
+              type: VARIABLE
+              value:
+                name: team_size_
+                type: GLOBAL
+          actions:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: can_join_blue__allow
+                    type: LOCAL
+                value:
+                  type: NUMBER
+                  value: 1.0
+              location:
+                x: 4
+            action_block3:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: team_size_
+                    type: GLOBAL
+                value:
+                  type: NUMBER
+                  value: 1.0
+              location:
+                x: 6
+          location:
+            x: 30
+    exec_block_1_4_36:
+      category: METHOD
+      type: METHOD
+      name: can_join_red
+      location:
+        x: 4
+        y: 1
+        z: 36
+      actions:
+        action_block2:
+          category: VARIABLE_ACTION
+          type: VAR_SET_VALUE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: can_join_red__allow
+                type: LOCAL
+            value:
+              type: NUMBER
+              value: 0.0
+          location:
+            x: 4
+        condition_block3:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_NUMBER_LESS
+          target: RANDOM_PLAYER
+          arguments:
+            first:
+              type: VARIABLE
+              value:
+                name: red_player_count
+                type: GLOBAL
+            second:
+              type: VARIABLE
+              value:
+                name: blue_player_count
+                type: GLOBAL
+            equals:
+              type: BOOLEAN
+              value: false
+          actions:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: can_join_red__allow
+                    type: LOCAL
+                value:
+                  type: NUMBER
+                  value: 1.0
+              location:
+                x: 4
+          else:
+            action_block2:
+              category: LAUNCH_METHOD_ACTION
+              type: LAUNCH_METHOD
+              name: can_jn_red_x1
+              arguments: {}
+              location:
+                x: 4
+          location:
+            x: 6
+    exec_block_1_4_40:
+      category: METHOD
+      type: METHOD
+      name: can_jn_red_x1
+      location:
+        x: 4
+        y: 1
+        z: 40
+      actions:
+        action_block2:
+          category: VARIABLE_ACTION
+          type: VAR_SUM_NUMBERS
+          arguments:
+            numbers:
+              type: LIST
+              value:
+                '1':
+                  type: VARIABLE
+                  value:
+                    name: team_size_
+                    type: GLOBAL
+                '2':
+                  type: NUMBER
+                  value: 1.0
+            variable:
+              type: VARIABLE
+              value:
+                name: can_join_red__new_team_size
+                type: LOCAL
+          location:
+            x: 4
+        action_block3:
+          category: VARIABLE_ACTION
+          type: VAR_MULTIPLY_NUMBER
+          arguments:
+            numbers:
+              type: LIST
+              value:
+                '1':
+                  type: VARIABLE
+                  value:
+                    name: red_team_rating
+                    type: GLOBAL
+                '2':
+                  type: VARIABLE
+                  value:
+                    name: team_size_
+                    type: GLOBAL
+            variable:
+              type: VARIABLE
+              value:
+                name: can_join_red__total_rating
+                type: LOCAL
+          location:
+            x: 6
+        action_block4:
+          category: VARIABLE_ACTION
+          type: VAR_SET_VALUE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: calc_rating__name
+                type: LOCAL
+            value:
+              type: VARIABLE
+              value:
+                name: can_join_red__name
+                type: LOCAL
+          location:
+            x: 8
+        action_block5:
+          category: VARIABLE_ACTION
+          type: VAR_SET_VALUE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: calc_rating__rating
+                type: LOCAL
+            value:
+              type: VARIABLE
+              value:
+                name: can_join_red__pl_rating
+                type: LOCAL
+          location:
+            x: 10
+        action_block6:
+          category: LAUNCH_METHOD_ACTION
+          type: LAUNCH_METHOD
+          name: calc_rating
+          arguments: {}
+          location:
+            x: 12
+        action_block7:
+          category: VARIABLE_ACTION
+          type: VAR_SET_VALUE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: can_join_red__pl_rating
+                type: LOCAL
+            value:
+              type: VARIABLE
+              value:
+                name: calc_rating__rating
+                type: LOCAL
+          location:
+            x: 14
+        action_block8:
+          category: VARIABLE_ACTION
+          type: VAR_SUM_ASSIGN_NUMBER
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: can_join_red__total_rating
+                type: LOCAL
+            number:
+              type: VARIABLE
+              value:
+                name: can_join_red__pl_rating
+                type: LOCAL
+          location:
+            x: 16
+        action_block9:
+          category: VARIABLE_ACTION
+          type: VAR_DIVIDE_NUMBER
+          arguments:
+            numbers:
+              type: LIST
+              value:
+                '1':
+                  type: VARIABLE
+                  value:
+                    name: can_join_red__total_rating
+                    type: LOCAL
+                '2':
+                  type: VARIABLE
+                  value:
+                    name: can_join_red__new_team_size
+                    type: LOCAL
+            variable:
+              type: VARIABLE
+              value:
+                name: can_join_red__new_rating
+                type: LOCAL
+          location:
+            x: 18
+        action_block10:
+          category: VARIABLE_ACTION
+          type: VAR_SUM_ASSIGN_NUMBER
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: can_join_red__new_rating
+                type: LOCAL
+            number:
+              type: NUMBER
+              value: 0.5
+          location:
+            x: 20
+        action_block11:
+          category: VARIABLE_ACTION
+          type: VAR_ROUND_NUMBER
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: can_join_red__new_rating
+                type: LOCAL
+            number:
+              type: VARIABLE
+              value:
+                name: can_join_red__new_rating
+                type: LOCAL
+            type:
+              type: TEXT
+              value: floor
+            digits:
+              type: NUMBER
+              value: 0.0
+          location:
+            x: 22
+        action_block12:
+          category: VARIABLE_ACTION
+          type: VAR_SUBTRACT_NUMBERS
+          arguments:
+            numbers:
+              type: LIST
+              value:
+                '1':
+                  type: VARIABLE
+                  value:
+                    name: can_join_red__new_rating
+                    type: LOCAL
+                '2':
+                  type: VARIABLE
+                  value:
+                    name: blue_team_rating
+                    type: GLOBAL
+            variable:
+              type: VARIABLE
+              value:
+                name: can_join_red__rt_diff
+                type: LOCAL
+          location:
+            x: 24
+        action_block13:
+          category: VARIABLE_ACTION
+          type: VAR_MODULE_NUMBER
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: can_join_red__rt_diff
+                type: LOCAL
+            number:
+              type: VARIABLE
+              value:
+                name: can_join_red__rt_diff
+                type: LOCAL
+          location:
+            x: 26
+        condition_block14:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_NUMBER_LESS
+          target: RANDOM_PLAYER
+          arguments:
+            first:
+              type: VARIABLE
+              value:
+                name: can_join_red__rt_diff
+                type: LOCAL
+            second:
+              type: NUMBER
+              value: 300.0
+            equals:
+              type: BOOLEAN
+              value: true
+          actions:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: can_join_red__allow
+                    type: LOCAL
+                value:
+                  type: NUMBER
+                  value: 1.0
+              location:
+                x: 4
+          else:
+            condition_block2:
+              category: VARIABLE_CONDITION
+              type: IF_VAR_NUMBER_LESS
+              target: RANDOM_PLAYER
+              arguments:
+                first:
+                  type: VARIABLE
+                  value:
+                    name: team_rating_diff
+                    type: GLOBAL
+                second:
+                  type: NUMBER
+                  value: 100.0
+                equals:
+                  type: BOOLEAN
+                  value: true
+              actions:
+                action_block2:
+                  category: VARIABLE_ACTION
+                  type: VAR_SET_VALUE
+                  arguments:
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: can_join_red__allow
+                        type: LOCAL
+                    value:
+                      type: NUMBER
+                      value: 1.0
+                  location:
+                    x: 4
+              else:
+                action_block2:
+                  category: VARIABLE_ACTION
+                  type: VAR_SUM_NUMBERS
+                  arguments:
+                    numbers:
+                      type: LIST
+                      value:
+                        '1':
+                          type: VARIABLE
+                          value:
+                            name: blue_team_rating
+                            type: GLOBAL
+                        '2':
+                          type: VARIABLE
+                          value:
+                            name: red_team_rating
+                            type: GLOBAL
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: can_join_red__avg_team_rating
+                        type: LOCAL
+                  location:
+                    x: 4
+                action_block3:
+                  category: VARIABLE_ACTION
+                  type: VAR_DIVIDE_ASSIGN_NUMBER
+                  arguments:
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: can_join_red__avg_team_rating
+                        type: LOCAL
+                    number:
+                      type: NUMBER
+                      value: 2.0
+                  location:
+                    x: 6
+                condition_block4:
+                  category: VARIABLE_CONDITION
+                  type: IF_VAR_NUMBER_LESS
+                  target: RANDOM_PLAYER
+                  arguments:
+                    first:
+                      type: VARIABLE
+                      value:
+                        name: red_team_rating
+                        type: GLOBAL
+                    second:
+                      type: VARIABLE
+                      value:
+                        name: can_join_red__avg_team_rating
+                        type: LOCAL
+                    equals:
+                      type: BOOLEAN
+                      value: false
+                  actions:
+                    condition_block2:
+                      category: VARIABLE_CONDITION
+                      type: IF_VAR_NUMBER_LESS
+                      target: RANDOM_PLAYER
+                      arguments:
+                        first:
+                          type: VARIABLE
+                          value:
+                            name: can_join_red__avg_team_rating
+                            type: LOCAL
+                        second:
+                          type: VARIABLE
+                          value:
+                            name: can_join_red__pl_rating
+                            type: LOCAL
+                        equals:
+                          type: BOOLEAN
+                          value: true
+                      actions:
+                        action_block2:
+                          category: VARIABLE_ACTION
+                          type: VAR_SET_VALUE
+                          arguments:
+                            variable:
+                              type: VARIABLE
+                              value:
+                                name: can_join_red__allow
+                                type: LOCAL
+                            value:
+                              type: NUMBER
+                              value: 1.0
+                          location:
+                            x: 4
+                      location:
+                        x: 4
+                  else:
+                    condition_block2:
+                      category: VARIABLE_CONDITION
+                      type: IF_VAR_NUMBER_GREATER
+                      target: RANDOM_PLAYER
+                      arguments:
+                        first:
+                          type: VARIABLE
+                          value:
+                            name: red_team_rating
+                            type: GLOBAL
+                        second:
+                          type: VARIABLE
+                          value:
+                            name: can_join_red__avg_team_rating
+                            type: LOCAL
+                        equals:
+                          type: BOOLEAN
+                          value: false
+                      actions:
+                        condition_block2:
+                          category: VARIABLE_CONDITION
+                          type: IF_VAR_NUMBER_GREATER
+                          target: RANDOM_PLAYER
+                          arguments:
+                            first:
+                              type: VARIABLE
+                              value:
+                                name: can_join_red__avg_team_rating
+                                type: LOCAL
+                            second:
+                              type: VARIABLE
+                              value:
+                                name: can_join_red__pl_rating
+                                type: LOCAL
+                            equals:
+                              type: BOOLEAN
+                              value: true
+                          actions:
+                            action_block2:
+                              category: VARIABLE_ACTION
+                              type: VAR_SET_VALUE
+                              arguments:
+                                variable:
+                                  type: VARIABLE
+                                  value:
+                                    name: can_join_red__allow
+                                    type: LOCAL
+                                value:
+                                  type: NUMBER
+                                  value: 1.0
+                              location:
+                                x: 4
+                          location:
+                            x: 4
+                      location:
+                        x: 4
+                  location:
+                    x: 8
+              location:
+                x: 4
+          location:
+            x: 28
+        condition_block15:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_EQUALS
+          target: RANDOM_PLAYER
+          arguments:
+            values:
+              type: LIST
+              value:
+                '1':
+                  type: NUMBER
+                  value: 0.0
+            variable:
+              type: VARIABLE
+              value:
+                name: team_size_
+                type: GLOBAL
+          actions:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: can_join_red__allow
+                    type: LOCAL
+                value:
+                  type: NUMBER
+                  value: 1.0
+              location:
+                x: 4
+            action_block3:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: team_size_
+                    type: GLOBAL
+                value:
+                  type: NUMBER
+                  value: 1.0
+              location:
+                x: 6
+          location:
+            x: 30
+    exec_block_1_4_44:
+      category: EVENT_PLAYER
+      type: PLAYER_CLICK_INVENTORY
+      location:
+        x: 4
+        y: 1
+        z: 44
+      actions:
+        condition_block2:
+          category: PLAYER_CONDITION
+          type: IF_PLAYER_IS_INVENTORY_OWN
+          opposed: true
+          arguments: {}
+          actions:
+            condition_block2:
+              category: VARIABLE_CONDITION
+              type: IF_VAR_ITEM_EQUALS
+              target: RANDOM_PLAYER
+              arguments:
+                items:
+                  type: LIST
+                  value:
+                    '1':
+                      type: ITEM
+                      value:
+                        DataVersion: 4903
+                        id: minecraft:player_head
+                        count: 1
+                        components:
+                          minecraft:profile: '{name: "HeadDatabase", properties: [{name:
+                            "textures", value: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjZlNjY0NWE0NDBmNzNiZmI4ZDI3NGY0YTFiMGNkMDI3MWY1MjIzM2FiZDA3YTQ3N2IxZTdkZDdlODRiNGJkIn19fQ=="}],
+                            id: [I; 67411088, -739686879, -1666252800, -1431762799]}'
+                          minecraft:lore: '[{italic: 0b, text: "◆ Любая", color: "white"},
+                            {italic: 0b, text: "◇ Classic", color: "gray"}, {italic:
+                            0b, text: "◇ Blitz", color: "gray"}]'
+                          minecraft:custom_name: '{italic: 0b, text: "Предпочитаемая
+                            карта", color: "yellow"}'
+                        schema_version: 1
+                item:
+                  type: EVENT_VALUE
+                  value:
+                    name: ITEM
+                ignore-amount:
+                  type: BOOLEAN
+                  value: true
+                ignore-name:
+                  type: BOOLEAN
+                  value: false
+                ignore-lore:
+                  type: BOOLEAN
+                  value: false
+                ignore-enchantments:
+                  type: BOOLEAN
+                  value: false
+                ignore-flags:
+                  type: BOOLEAN
+                  value: false
+                ignore-material:
+                  type: BOOLEAN
+                  value: false
+                ignore-damage:
+                  type: BOOLEAN
+                  value: true
+              actions:
+                action_block2:
+                  category: VARIABLE_ACTION
+                  type: VAR_SET_VALUE
+                  arguments:
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: '%player%_prefered_map'
+                        type: GLOBAL
+                    value:
+                      type: NUMBER
+                      value: 2.0
+                  location:
+                    x: 4
+              else:
+                condition_block2:
+                  category: VARIABLE_CONDITION
+                  type: IF_VAR_ITEM_EQUALS
+                  target: RANDOM_PLAYER
+                  arguments:
+                    items:
+                      type: LIST
+                      value:
+                        '1':
+                          type: ITEM
+                          value:
+                            DataVersion: 4903
+                            id: minecraft:player_head
+                            count: 1
+                            components:
+                              minecraft:profile: '{name: "HeadDatabase", properties:
+                                [{name: "textures", value: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDI1MWNiY2U3MDYxZTdkNTBlOGUwMzg1N2QzMDg5Mzc3MmMzY2E5MzFiYzg1OGJiOTI4ZTEwYWRjZGI4MGQyYSJ9fX0="}],
+                                id: [I; 67411088, -739686879, -1666252790, -1441774042]}'
+                              minecraft:lore: '[{italic: 0b, text: "◇ Любая", color:
+                                "gray"}, {italic: 0b, text: "◆ Classic", color: "white"},
+                                {italic: 0b, text: "◇ Blitz", color: "gray"}]'
+                              minecraft:custom_name: '{italic: 0b, text: "Предпочитаемая
+                                карта", color: "yellow"}'
+                            schema_version: 1
+                    item:
+                      type: EVENT_VALUE
+                      value:
+                        name: ITEM
+                    ignore-amount:
+                      type: BOOLEAN
+                      value: true
+                    ignore-name:
+                      type: BOOLEAN
+                      value: false
+                    ignore-lore:
+                      type: BOOLEAN
+                      value: false
+                    ignore-enchantments:
+                      type: BOOLEAN
+                      value: false
+                    ignore-flags:
+                      type: BOOLEAN
+                      value: false
+                    ignore-material:
+                      type: BOOLEAN
+                      value: false
+                    ignore-damage:
+                      type: BOOLEAN
+                      value: true
+                  actions:
+                    action_block2:
+                      category: VARIABLE_ACTION
+                      type: VAR_SET_VALUE
+                      arguments:
+                        variable:
+                          type: VARIABLE
+                          value:
+                            name: '%player%_prefered_map'
+                            type: GLOBAL
+                        value:
+                          type: NUMBER
+                          value: 1.0
+                      location:
+                        x: 4
+                  else:
+                    condition_block2:
+                      category: VARIABLE_CONDITION
+                      type: IF_VAR_ITEM_EQUALS
+                      target: RANDOM_PLAYER
+                      arguments:
+                        items:
+                          type: LIST
+                          value:
+                            '1':
+                              type: ITEM
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:player_head
+                                count: 1
+                                components:
+                                  minecraft:profile: '{name: "HeadDatabase", properties:
+                                    [{name: "textures", value: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjE4NjIzNGU0MWM3NmU5NGY5NWFkODE4YjFkYzAyYjE2Mjk3MWIzMjgyNmMyMDk3MDY5ODc5MDMyZDk2ZDcxMyJ9fX0="}],
+                                    id: [I; 67411088, -739686879, -1666252800, -1431738220]}'
+                                  minecraft:lore: '[{italic: 0b, text: "◇ Любая",
+                                    color: "gray"}, {italic: 0b, text: "◇ Classic",
+                                    color: "gray"}, {italic: 0b, text: "◆ Blitz",
+                                    color: "white"}]'
+                                  minecraft:custom_name: '{italic: 0b, text: "Предпочитаемая
+                                    карта", color: "yellow"}'
+                                schema_version: 1
+                        item:
+                          type: EVENT_VALUE
+                          value:
+                            name: ITEM
+                        ignore-amount:
+                          type: BOOLEAN
+                          value: true
+                        ignore-name:
+                          type: BOOLEAN
+                          value: false
+                        ignore-lore:
+                          type: BOOLEAN
+                          value: false
+                        ignore-enchantments:
+                          type: BOOLEAN
+                          value: false
+                        ignore-flags:
+                          type: BOOLEAN
+                          value: false
+                        ignore-material:
+                          type: BOOLEAN
+                          value: false
+                        ignore-damage:
+                          type: BOOLEAN
+                          value: true
+                      actions:
+                        action_block2:
+                          category: VARIABLE_ACTION
+                          type: VAR_SET_VALUE
+                          arguments:
+                            variable:
+                              type: VARIABLE
+                              value:
+                                name: '%player%_prefered_map'
+                                type: GLOBAL
+                            value:
+                              type: NUMBER
+                              value: 0.0
+                          location:
+                            x: 4
+                      location:
+                        x: 4
+                  location:
+                    x: 4
+              location:
+                x: 4
+            condition_block3:
+              category: VARIABLE_CONDITION
+              type: IF_VAR_ITEM_EQUALS
+              target: RANDOM_PLAYER
+              arguments:
+                items:
+                  type: LIST
+                  value:
+                    '1':
+                      type: ITEM
+                      value:
+                        DataVersion: 4903
+                        id: minecraft:player_head
+                        count: 1
+                        components:
+                          minecraft:profile: '{name: "HeadDatabase", properties: [{name:
+                            "textures", value: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjZlNjY0NWE0NDBmNzNiZmI4ZDI3NGY0YTFiMGNkMDI3MWY1MjIzM2FiZDA3YTQ3N2IxZTdkZDdlODRiNGJkIn19fQ=="}],
+                            id: [I; 67411088, -739686879, -1666252800, -1431762799]}'
+                          minecraft:lore: '[{italic: 0b, text: "◆ Любая", color: "white"},
+                            {italic: 0b, text: "◇ Classic", color: "gray"}, {italic:
+                            0b, text: "◇ Blitz", color: "gray"}]'
+                          minecraft:custom_name: '{italic: 0b, text: "Предпочитаемая
+                            карта", color: "yellow"}'
+                        schema_version: 1
+                    '2':
+                      type: ITEM
+                      value:
+                        DataVersion: 4903
+                        id: minecraft:player_head
+                        count: 1
+                        components:
+                          minecraft:profile: '{name: "HeadDatabase", properties: [{name:
+                            "textures", value: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDI1MWNiY2U3MDYxZTdkNTBlOGUwMzg1N2QzMDg5Mzc3MmMzY2E5MzFiYzg1OGJiOTI4ZTEwYWRjZGI4MGQyYSJ9fX0="}],
+                            id: [I; 67411088, -739686879, -1666252790, -1441774042]}'
+                          minecraft:lore: '[{italic: 0b, text: "◇ Любая", color: "gray"},
+                            {italic: 0b, text: "◆ Classic", color: "white"}, {italic:
+                            0b, text: "◇ Blitz", color: "gray"}]'
+                          minecraft:custom_name: '{italic: 0b, text: "Предпочитаемая
+                            карта", color: "yellow"}'
+                        schema_version: 1
+                    '3':
+                      type: ITEM
+                      value:
+                        DataVersion: 4903
+                        id: minecraft:player_head
+                        count: 1
+                        components:
+                          minecraft:profile: '{name: "HeadDatabase", properties: [{name:
+                            "textures", value: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjE4NjIzNGU0MWM3NmU5NGY5NWFkODE4YjFkYzAyYjE2Mjk3MWIzMjgyNmMyMDk3MDY5ODc5MDMyZDk2ZDcxMyJ9fX0="}],
+                            id: [I; 67411088, -739686879, -1666252800, -1431738220]}'
+                          minecraft:lore: '[{italic: 0b, text: "◇ Любая", color: "gray"},
+                            {italic: 0b, text: "◇ Classic", color: "gray"}, {italic:
+                            0b, text: "◆ Blitz", color: "white"}]'
+                          minecraft:custom_name: '{italic: 0b, text: "Предпочитаемая
+                            карта", color: "yellow"}'
+                        schema_version: 1
+                item:
+                  type: EVENT_VALUE
+                  value:
+                    name: ITEM
+                ignore-amount:
+                  type: BOOLEAN
+                  value: true
+                ignore-name:
+                  type: BOOLEAN
+                  value: false
+                ignore-lore:
+                  type: BOOLEAN
+                  value: false
+                ignore-enchantments:
+                  type: BOOLEAN
+                  value: false
+                ignore-flags:
+                  type: BOOLEAN
+                  value: false
+                ignore-material:
+                  type: BOOLEAN
+                  value: false
+                ignore-damage:
+                  type: BOOLEAN
+                  value: true
+              actions:
+                action_block2:
+                  category: CONTROL_ACTION
+                  type: CONTROL_CANCEL_EVENT
+                  arguments: {}
+                  location:
+                    x: 4
+                action_block3:
+                  category: PLAYER_ACTION
+                  type: PLAYER_PLAY_SOUND
+                  target: SELECTED
+                  arguments:
+                    sound:
+                      type: TEXT
+                      value: block.wooden_button.click_on
+                    volume:
+                      type: NUMBER
+                      value: 0.7
+                    pitch:
+                      type: NUMBER
+                      value: 1.1
+                    category:
+                      type: TEXT
+                      value: master
+                    location:
+                      type: EVENT_VALUE
+                      value:
+                        name: LOCATION
+                        target: DEFAULT
+                  location:
+                    x: 6
+                action_block4:
+                  category: LAUNCH_METHOD_ACTION
+                  type: LAUNCH_METHOD
+                  name: open_q_menu
+                  arguments: {}
+                  location:
+                    x: 8
+              location:
+                x: 6
+          location:
+            x: 4
+owner: 1a88f49a-cb4e-364f-a279-be86414f80a0
+name: §7Модуль Fayfi5
+description: §7Мой крутой модуль!
+icon: CHEST
+creation-time: 1795614157753
+planets:
+- 1
+- 10

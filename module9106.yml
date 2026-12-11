@@ -1,0 +1,4126 @@
+code:
+  blocks:
+    exec_block_1_4_4:
+      category: EVENT_PLAYER
+      type: PLAYER_JOIN
+      location:
+        x: 4
+        y: 1
+        z: 4
+      actions:
+        action_block2:
+          category: VARIABLE_ACTION
+          type: VAR_SET_VALUE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: '%player%_emeralds'
+                type: GLOBAL
+            value:
+              type: NUMBER
+              value: 0.0
+          location:
+            x: 4
+        action_block3:
+          category: VARIABLE_ACTION
+          type: VAR_SET_VALUE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: '%selected%_shop_page'
+                type: GLOBAL
+            value:
+              type: NUMBER
+              value: 0.0
+          target: SELECTED
+          location:
+            x: 6
+        condition_block4:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_EXISTS
+          target: RANDOM_PLAYER
+          opposed: true
+          arguments:
+            variables:
+              type: LIST
+              value:
+                '1':
+                  type: VARIABLE
+                  value:
+                    name: '%player%_kills'
+                    type: SAVED
+            all:
+              type: BOOLEAN
+              value: false
+          actions:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: '%player%_kills'
+                    type: SAVED
+                value:
+                  type: NUMBER
+                  value: 0.0
+              location:
+                x: 4
+            action_block3:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: '%player%_wins'
+                    type: SAVED
+                value:
+                  type: NUMBER
+                  value: 0.0
+              location:
+                x: 6
+            action_block4:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: '%player%_give_guidebook'
+                    type: SAVED
+                value:
+                  type: NUMBER
+                  value: 1.0
+              location:
+                x: 8
+            action_block5:
+              category: VARIABLE_ACTION
+              type: VAR_SUM_ASSIGN_NUMBER
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: new_players
+                    type: SAVED
+                number:
+                  type: NUMBER
+                  value: 1.0
+              location:
+                x: 10
+          location:
+            x: 8
+        action_block5:
+          category: VARIABLE_ACTION
+          type: VAR_SET_VALUE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: '%player%_feedback_next_use'
+                type: GLOBAL
+            value:
+              type: NUMBER
+              value: 1.0
+          location:
+            x: 10
+        action_block6:
+          category: VARIABLE_ACTION
+          type: VAR_SET_VALUE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: '%player%_feedback_times_used'
+                type: GLOBAL
+            value:
+              type: NUMBER
+              value: 1.0
+          location:
+            x: 12
+        action_block7:
+          category: VARIABLE_ACTION
+          type: VAR_SET_VALUE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: '%player%_is_in_queue'
+                type: GLOBAL
+            value:
+              type: NUMBER
+              value: 0.0
+          location:
+            x: 14
+        condition_block8:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_EXISTS
+          target: RANDOM_PLAYER
+          opposed: true
+          arguments:
+            variables:
+              type: LIST
+              value:
+                '1':
+                  type: VARIABLE
+                  value:
+                    name: '%player%_feedback_sent'
+                    type: SAVED
+            all:
+              type: BOOLEAN
+              value: false
+          actions:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: '%player%_feedback_sent'
+                    type: SAVED
+                value:
+                  type: NUMBER
+                  value: 0.0
+              location:
+                x: 4
+          location:
+            x: 16
+        condition_block9:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_EXISTS
+          target: RANDOM_PLAYER
+          opposed: true
+          arguments:
+            variables:
+              type: LIST
+              value:
+                '1':
+                  type: VARIABLE
+                  value:
+                    name: '%player%_money'
+                    type: SAVED
+            all:
+              type: BOOLEAN
+              value: false
+          actions:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: '%player%_money'
+                    type: SAVED
+                value:
+                  type: NUMBER
+                  value: 0.0
+              location:
+                x: 4
+          location:
+            x: 18
+        condition_block10:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_EXISTS
+          target: RANDOM_PLAYER
+          opposed: true
+          arguments:
+            variables:
+              type: LIST
+              value:
+                '1':
+                  type: VARIABLE
+                  value:
+                    name: '%player%_kits'
+                    type: SAVED
+            all:
+              type: BOOLEAN
+              value: false
+          actions:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_CREATE_LIST
+              arguments:
+                elements:
+                  type: LIST
+                  value:
+                    '1':
+                      type: NUMBER
+                      value: 1.0
+                    '2':
+                      type: NUMBER
+                      value: 1.0
+                    '3':
+                      type: NUMBER
+                      value: 0.0
+                    '4':
+                      type: NUMBER
+                      value: 0.0
+                    '5':
+                      type: NUMBER
+                      value: 0.0
+                    '6':
+                      type: NUMBER
+                      value: 0.0
+                    '7':
+                      type: NUMBER
+                      value: 0.0
+                    '8':
+                      type: NUMBER
+                      value: 0.0
+                    '9':
+                      type: NUMBER
+                      value: 0.0
+                    '10':
+                      type: NUMBER
+                      value: 0.0
+                    '11':
+                      type: NUMBER
+                      value: 0.0
+                    '12':
+                      type: NUMBER
+                      value: 0.0
+                    '13':
+                      type: NUMBER
+                      value: 0.0
+                    '14':
+                      type: NUMBER
+                      value: 0.0
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: '%player%_kits'
+                    type: SAVED
+              location:
+                x: 4
+          location:
+            x: 20
+        action_block11:
+          category: LAUNCH_METHOD_ACTION
+          type: LAUNCH_METHOD
+          name: create_sb
+          arguments: {}
+          location:
+            x: 22
+        action_block12:
+          category: VARIABLE_ACTION
+          type: VAR_SET_VALUE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: '%player%_ingame'
+                type: GLOBAL
+            value:
+              type: NUMBER
+              value: 0.0
+          location:
+            x: 24
+        condition_block13:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_EXISTS
+          target: RANDOM_PLAYER
+          opposed: true
+          arguments:
+            variables:
+              type: LIST
+              value:
+                '1':
+                  type: VARIABLE
+                  value:
+                    name: '%player%_selected_kit'
+                    type: SAVED
+            all:
+              type: BOOLEAN
+              value: false
+          actions:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: '%player%_selected_kit'
+                    type: SAVED
+                value:
+                  type: NUMBER
+                  value: 0.0
+              location:
+                x: 4
+          location:
+            x: 26
+        action_block14:
+          category: LAUNCH_METHOD_ACTION
+          type: LAUNCH_METHOD
+          name: update_sb
+          arguments: {}
+          location:
+            x: 28
+        action_block15:
+          category: LAUNCH_METHOD_ACTION
+          type: LAUNCH_METHOD
+          name: upd_q_items
+          arguments: {}
+          location:
+            x: 30
+        condition_block16:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_EQUALS
+          target: RANDOM_PLAYER
+          arguments:
+            values:
+              type: LIST
+              value:
+                '1':
+                  type: TEXT
+                  value: Fayfi5_just
+            variable:
+              type: TEXT
+              value: '%player%'
+          actions:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: '%player%_kills'
+                    type: SAVED
+                value:
+                  type: NUMBER
+                  value: 0.0
+              location:
+                x: 4
+            action_block3:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: '%player%_wins'
+                    type: SAVED
+                value:
+                  type: NUMBER
+                  value: 0.0
+              location:
+                x: 6
+          location:
+            x: 32
+        action_block17:
+          category: LAUNCH_METHOD_ACTION
+          type: LAUNCH_METHOD
+          name: tell_last_upd
+          arguments: {}
+          location:
+            x: 34
+        condition_block18:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_EXISTS
+          target: RANDOM_PLAYER
+          opposed: true
+          arguments:
+            variables:
+              type: LIST
+              value:
+                '1':
+                  type: VARIABLE
+                  value:
+                    name: '%player%_is_noob'
+                    type: SAVED
+            all:
+              type: BOOLEAN
+              value: false
+          actions:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: '%player%_is_noob'
+                    type: SAVED
+                value:
+                  type: NUMBER
+                  value: 1.0
+              location:
+                x: 4
+          location:
+            x: 36
+        action_block19:
+          category: VARIABLE_ACTION
+          type: VAR_SET_VALUE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: '%selected%_last_movement_time'
+                type: GLOBAL
+            value:
+              type: EVENT_VALUE
+              value:
+                name: WORLD_GAME_TIME
+          target: SELECTED
+          location:
+            x: 38
+        condition_block20:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_EQUALS
+          target: RANDOM_PLAYER
+          arguments:
+            values:
+              type: LIST
+              value:
+                '1':
+                  type: NUMBER
+                  value: 1.0
+            variable:
+              type: VARIABLE
+              value:
+                name: holos_dirty
+                type: GLOBAL
+          actions:
+            action_block2:
+              category: LAUNCH_METHOD_ACTION
+              type: LAUNCH_METHOD
+              name: dsp_win_top
+              arguments: {}
+              location:
+                x: 4
+            action_block3:
+              category: LAUNCH_METHOD_ACTION
+              type: LAUNCH_METHOD
+              name: dsp_kill_top
+              arguments: {}
+              location:
+                x: 6
+            action_block4:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: holos_dirty
+                    type: GLOBAL
+                value:
+                  type: NUMBER
+                  value: 0.0
+              location:
+                x: 8
+          location:
+            x: 40
+    exec_block_1_4_8:
+      category: METHOD
+      type: METHOD
+      name: create_sb
+      location:
+        x: 4
+        y: 1
+        z: 8
+      actions:
+        action_block2:
+          category: WORLD_ACTION
+          type: WORLD_CREATE_SCOREBOARD
+          arguments:
+            name:
+              type: TEXT
+              value: '%player%_scoreboard'
+            display-name:
+              type: TEXT
+              value: §x§5§4§b§a§f§f§lCastle§x§f§f§8§a§8§2§lWars
+          location:
+            x: 4
+        action_block3:
+          category: WORLD_ACTION
+          type: WORLD_SCOREBOARD_SET_NUMBER_STYLE
+          arguments:
+            scoreboards:
+              type: LIST
+              value:
+                '1':
+                  type: TEXT
+                  value: '%player%_scoreboard'
+          location:
+            x: 6
+        action_block4:
+          category: LAUNCH_METHOD_ACTION
+          type: LAUNCH_METHOD
+          name: update_sb
+          arguments: {}
+          location:
+            x: 8
+        action_block5:
+          category: PLAYER_ACTION
+          type: PLAYER_SHOW_SCOREBOARD
+          target: SELECTED
+          arguments:
+            scoreboard:
+              type: TEXT
+              value: '%player%_scoreboard'
+          location:
+            x: 10
+    exec_block_1_4_12:
+      category: EVENT_PLAYER
+      type: PLAYER_QUIT
+      location:
+        x: 4
+        y: 1
+        z: 12
+      actions:
+        action_block2:
+          category: LAUNCH_METHOD_ACTION
+          type: LAUNCH_METHOD
+          name: queue_pl_left
+          arguments: {}
+          location:
+            x: 4
+    exec_block_1_4_16:
+      category: EVENT_PLAYER
+      type: PLAYER_JOIN
+      location:
+        x: 4
+        y: 1
+        z: 16
+      actions:
+        action_block2:
+          category: PLAYER_ACTION
+          type: PLAYER_SET_FLY_SPEED
+          target: SELECTED
+          arguments:
+            speed:
+              type: NUMBER
+              value: 300.0
+            add:
+              type: BOOLEAN
+              value: false
+          location:
+            x: 4
+    exec_block_1_4_20:
+      category: METHOD
+      type: METHOD
+      name: player_left
+      location:
+        x: 4
+        y: 1
+        z: 20
+      actions:
+        action_block2:
+          category: LAUNCH_METHOD_ACTION
+          type: LAUNCH_METHOD
+          name: update_hp
+          arguments: {}
+          location:
+            x: 4
+        condition_block3:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_LIST_CONTAINS
+          target: RANDOM_PLAYER
+          opposed: true
+          arguments:
+            elements:
+              type: LIST
+              value:
+                '1':
+                  type: TEXT
+                  value: '%player%'
+            list:
+              type: VARIABLE
+              value:
+                name: players_who_left
+                type: GLOBAL
+            all:
+              type: BOOLEAN
+              value: false
+          actions:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_ADD_TO_LIST
+              arguments:
+                elements:
+                  type: LIST
+                  value:
+                    '1':
+                      type: TEXT
+                      value: '%player%'
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: players_who_left
+                    type: GLOBAL
+              location:
+                x: 4
+          location:
+            x: 6
+        condition_block4:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_EQUALS
+          target: RANDOM_PLAYER
+          arguments:
+            values:
+              type: LIST
+              value:
+                '1':
+                  type: NUMBER
+                  value: 0.0
+            variable:
+              type: VARIABLE
+              value:
+                name: '%player%_team'
+                type: GLOBAL
+          actions:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_REMOVE_BY_VALUE_FROM_LIST
+              arguments:
+                elements:
+                  type: LIST
+                  value:
+                    '1':
+                      type: EVENT_VALUE
+                      value:
+                        name: NICKNAME
+                        target: DEFAULT
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: team0
+                    type: GLOBAL
+                deletion:
+                  type: TEXT
+                  value: all
+              location:
+                x: 4
+            action_block3:
+              category: VARIABLE_ACTION
+              type: VAR_SUBTRACT_ASSIGN_NUMBER
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: blue_players
+                    type: GLOBAL
+                number:
+                  type: NUMBER
+                  value: 1.0
+              location:
+                x: 6
+          else:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_REMOVE_BY_VALUE_FROM_LIST
+              arguments:
+                elements:
+                  type: LIST
+                  value:
+                    '1':
+                      type: EVENT_VALUE
+                      value:
+                        name: NICKNAME
+                        target: DEFAULT
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: team1
+                    type: GLOBAL
+                deletion:
+                  type: TEXT
+                  value: all
+              location:
+                x: 4
+            action_block3:
+              category: VARIABLE_ACTION
+              type: VAR_SUBTRACT_ASSIGN_NUMBER
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: red_players
+                    type: GLOBAL
+                number:
+                  type: NUMBER
+                  value: 1.0
+              location:
+                x: 6
+          location:
+            x: 8
+        action_block5:
+          category: SELECTION_ACTION
+          type: SELECTION_SET
+          target: ALL_PLAYERS
+          arguments: {}
+          location:
+            x: 10
+        action_block6:
+          category: SELECTION_ACTION
+          type: SELECTION_REMOVE
+          condition:
+            category: PLAYER_CONDITION
+            type: IF_PLAYER_NAME_EQUALS
+            opposed: true
+          arguments:
+            names:
+              type: LIST
+              value:
+                '1':
+                  type: VARIABLE
+                  value:
+                    name: waiting_for_1_more
+                    type: GLOBAL
+            require-caps:
+              type: BOOLEAN
+              value: false
+          location:
+            x: 12
+        action_block7:
+          category: VARIABLE_ACTION
+          type: VAR_SET_VALUE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: waiting_for_1_more
+                type: GLOBAL
+            value:
+              type: NUMBER
+              value: 0.0
+          location:
+            x: 14
+        condition_block8:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_EQUALS
+          target: RANDOM_PLAYER
+          arguments:
+            values:
+              type: LIST
+              value:
+                '1':
+                  type: NUMBER
+                  value: 1.0
+            variable:
+              type: VARIABLE
+              value:
+                name: game_stage
+                type: GLOBAL
+          actions:
+            action_block2:
+              category: LAUNCH_METHOD_ACTION
+              type: LAUNCH_METHOD
+              name: try_to_join
+              arguments: {}
+              target: SELECTED
+              location:
+                x: 4
+          location:
+            x: 16
+        action_block9:
+          category: VARIABLE_ACTION
+          type: VAR_SET_VALUE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: sb_dirty
+                type: GLOBAL
+            value:
+              type: NUMBER
+              value: 1.0
+          location:
+            x: 18
+        action_block10:
+          category: VARIABLE_ACTION
+          type: VAR_SET_VALUE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: clc_tm_rtngs__blue_team
+                type: LOCAL
+            value:
+              type: VARIABLE
+              value:
+                name: team0
+                type: GLOBAL
+          location:
+            x: 20
+        action_block11:
+          category: VARIABLE_ACTION
+          type: VAR_SET_VALUE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: clc_tm_rtngs__red_team
+                type: LOCAL
+            value:
+              type: VARIABLE
+              value:
+                name: team1
+                type: GLOBAL
+          location:
+            x: 22
+        action_block12:
+          category: LAUNCH_METHOD_ACTION
+          type: LAUNCH_METHOD
+          name: clc_tm_rtngs
+          arguments: {}
+          target: SELECTED
+          location:
+            x: 24
+        action_block13:
+          category: LAUNCH_METHOD_ACTION
+          type: LAUNCH_METHOD
+          name: check_end_game
+          arguments: {}
+          target: SELECTED
+          location:
+            x: 26
+        action_block14:
+          category: SELECTION_ACTION
+          type: SELECTION_SET
+          target: DEFAULT
+          arguments: {}
+          location:
+            x: 28
+        action_block15:
+          category: CONTROL_ACTION
+          type: CONTROL_WAIT
+          arguments:
+            time:
+              type: NUMBER
+              value: 2.0
+          location:
+            x: 30
+        action_block16:
+          category: LAUNCH_METHOD_ACTION
+          type: LAUNCH_METHOD
+          name: upd_q_items
+          arguments: {}
+          target: SELECTED
+          location:
+            x: 32
+    exec_block_1_4_24:
+      category: METHOD
+      type: METHOD
+      name: player_died
+      location:
+        x: 4
+        y: 1
+        z: 24
+      actions:
+        condition_block2:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_EQUALS
+          target: RANDOM_PLAYER
+          arguments:
+            values:
+              type: LIST
+              value:
+                '1':
+                  type: NUMBER
+                  value: 0.0
+            variable:
+              type: VARIABLE
+              value:
+                name: '%player%_team'
+                type: GLOBAL
+          actions:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: infinite_respawn
+                    type: LOCAL
+                value:
+                  type: NUMBER
+                  value: 0.0
+              location:
+                x: 4
+            condition_block3:
+              category: VARIABLE_CONDITION
+              type: IF_VAR_NUMBER_LESS
+              target: RANDOM_PLAYER
+              arguments:
+                first:
+                  type: VARIABLE
+                  value:
+                    name: game_stage
+                    type: GLOBAL
+                second:
+                  type: NUMBER
+                  value: 4.0
+                equals:
+                  type: BOOLEAN
+                  value: false
+              actions:
+                condition_block2:
+                  category: VARIABLE_CONDITION
+                  type: IF_VAR_NUMBER_GREATER
+                  target: RANDOM_PLAYER
+                  arguments:
+                    first:
+                      type: VARIABLE
+                      value:
+                        name: blue_castle_health
+                        type: GLOBAL
+                    second:
+                      type: NUMBER
+                      value: 80.0
+                    equals:
+                      type: BOOLEAN
+                      value: false
+                  actions:
+                    action_block2:
+                      category: VARIABLE_ACTION
+                      type: VAR_SET_VALUE
+                      arguments:
+                        variable:
+                          type: VARIABLE
+                          value:
+                            name: infinite_respawn
+                            type: LOCAL
+                        value:
+                          type: NUMBER
+                          value: 1.0
+                      location:
+                        x: 4
+                  location:
+                    x: 4
+              location:
+                x: 6
+            condition_block4:
+              category: VARIABLE_CONDITION
+              type: IF_VAR_EQUALS
+              target: RANDOM_PLAYER
+              arguments:
+                values:
+                  type: LIST
+                  value:
+                    '1':
+                      type: NUMBER
+                      value: 0.0
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: infinite_respawn
+                    type: LOCAL
+              actions:
+                condition_block2:
+                  category: VARIABLE_CONDITION
+                  type: IF_VAR_NUMBER_GREATER
+                  target: RANDOM_PLAYER
+                  arguments:
+                    first:
+                      type: VARIABLE
+                      value:
+                        name: blue_respawns
+                        type: GLOBAL
+                    second:
+                      type: NUMBER
+                      value: 0.0
+                    equals:
+                      type: BOOLEAN
+                      value: false
+                  actions:
+                    action_block2:
+                      category: VARIABLE_ACTION
+                      type: VAR_SUBTRACT_ASSIGN_NUMBER
+                      arguments:
+                        variable:
+                          type: VARIABLE
+                          value:
+                            name: blue_respawns
+                            type: GLOBAL
+                        number:
+                          type: NUMBER
+                          value: 1.0
+                      location:
+                        x: 4
+                  else:
+                    action_block2:
+                      category: LAUNCH_METHOD_ACTION
+                      type: LAUNCH_METHOD
+                      name: you_died_stuff
+                      arguments: {}
+                      location:
+                        x: 4
+                    action_block3:
+                      category: PLAYER_ACTION
+                      type: PLAYER_PLAY_SOUND
+                      target: SELECTED
+                      arguments:
+                        sound:
+                          type: TEXT
+                          value: entity.ender_dragon.growl
+                        volume:
+                          type: NUMBER
+                          value: 1.0
+                        pitch:
+                          type: NUMBER
+                          value: 1.0
+                        category:
+                          type: TEXT
+                          value: master
+                        location:
+                          type: EVENT_VALUE
+                          value:
+                            name: LOCATION
+                            target: DEFAULT
+                      location:
+                        x: 6
+                    action_block4:
+                      category: PLAYER_ACTION
+                      type: PLAYER_SET_GAMEMODE
+                      target: SELECTED
+                      arguments:
+                        game-mode:
+                          type: TEXT
+                          value: spectator
+                      location:
+                        x: 8
+                    action_block5:
+                      category: VARIABLE_ACTION
+                      type: VAR_ADD_TO_LIST
+                      arguments:
+                        elements:
+                          type: LIST
+                          value:
+                            '1':
+                              type: EVENT_VALUE
+                              value:
+                                name: NICKNAME
+                                target: DEFAULT
+                        variable:
+                          type: VARIABLE
+                          value:
+                            name: team0_dead
+                            type: GLOBAL
+                      location:
+                        x: 10
+                    action_block6:
+                      category: VARIABLE_ACTION
+                      type: VAR_SET_VALUE
+                      arguments:
+                        variable:
+                          type: VARIABLE
+                          value:
+                            name: '%player%_ingame'
+                            type: GLOBAL
+                        value:
+                          type: NUMBER
+                          value: 0.0
+                      location:
+                        x: 12
+                    action_block7:
+                      category: LAUNCH_METHOD_ACTION
+                      type: LAUNCH_METHOD
+                      name: player_left
+                      arguments: {}
+                      location:
+                        x: 14
+                  location:
+                    x: 4
+              location:
+                x: 8
+          else:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: infinite_respawn
+                    type: LOCAL
+                value:
+                  type: NUMBER
+                  value: 0.0
+              location:
+                x: 4
+            condition_block3:
+              category: VARIABLE_CONDITION
+              type: IF_VAR_NUMBER_LESS
+              target: RANDOM_PLAYER
+              arguments:
+                first:
+                  type: VARIABLE
+                  value:
+                    name: game_stage
+                    type: GLOBAL
+                second:
+                  type: NUMBER
+                  value: 4.0
+                equals:
+                  type: BOOLEAN
+                  value: false
+              actions:
+                condition_block2:
+                  category: VARIABLE_CONDITION
+                  type: IF_VAR_NUMBER_GREATER
+                  target: RANDOM_PLAYER
+                  arguments:
+                    first:
+                      type: VARIABLE
+                      value:
+                        name: red_castle_health
+                        type: GLOBAL
+                    second:
+                      type: NUMBER
+                      value: 80.0
+                    equals:
+                      type: BOOLEAN
+                      value: false
+                  actions:
+                    action_block2:
+                      category: VARIABLE_ACTION
+                      type: VAR_SET_VALUE
+                      arguments:
+                        variable:
+                          type: VARIABLE
+                          value:
+                            name: infinite_respawn
+                            type: LOCAL
+                        value:
+                          type: NUMBER
+                          value: 1.0
+                      location:
+                        x: 4
+                  location:
+                    x: 4
+              location:
+                x: 6
+            condition_block4:
+              category: VARIABLE_CONDITION
+              type: IF_VAR_EQUALS
+              target: RANDOM_PLAYER
+              arguments:
+                values:
+                  type: LIST
+                  value:
+                    '1':
+                      type: NUMBER
+                      value: 0.0
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: infinite_respawn
+                    type: LOCAL
+              actions:
+                condition_block2:
+                  category: VARIABLE_CONDITION
+                  type: IF_VAR_NUMBER_GREATER
+                  target: RANDOM_PLAYER
+                  arguments:
+                    first:
+                      type: VARIABLE
+                      value:
+                        name: red_respawns
+                        type: GLOBAL
+                    second:
+                      type: NUMBER
+                      value: 0.0
+                    equals:
+                      type: BOOLEAN
+                      value: false
+                  actions:
+                    action_block2:
+                      category: VARIABLE_ACTION
+                      type: VAR_SUBTRACT_ASSIGN_NUMBER
+                      arguments:
+                        variable:
+                          type: VARIABLE
+                          value:
+                            name: red_respawns
+                            type: GLOBAL
+                        number:
+                          type: NUMBER
+                          value: 1.0
+                      location:
+                        x: 4
+                  else:
+                    action_block2:
+                      category: LAUNCH_METHOD_ACTION
+                      type: LAUNCH_METHOD
+                      name: you_died_stuff
+                      arguments: {}
+                      location:
+                        x: 4
+                    action_block3:
+                      category: PLAYER_ACTION
+                      type: PLAYER_PLAY_SOUND
+                      target: SELECTED
+                      arguments:
+                        sound:
+                          type: TEXT
+                          value: entity.ender_dragon.growl
+                        volume:
+                          type: NUMBER
+                          value: 1.0
+                        pitch:
+                          type: NUMBER
+                          value: 1.0
+                        category:
+                          type: TEXT
+                          value: master
+                        location:
+                          type: EVENT_VALUE
+                          value:
+                            name: LOCATION
+                            target: DEFAULT
+                      location:
+                        x: 6
+                    action_block4:
+                      category: PLAYER_ACTION
+                      type: PLAYER_SET_GAMEMODE
+                      target: SELECTED
+                      arguments:
+                        game-mode:
+                          type: TEXT
+                          value: spectator
+                      location:
+                        x: 8
+                    action_block5:
+                      category: VARIABLE_ACTION
+                      type: VAR_ADD_TO_LIST
+                      arguments:
+                        elements:
+                          type: LIST
+                          value:
+                            '1':
+                              type: EVENT_VALUE
+                              value:
+                                name: NICKNAME
+                                target: DEFAULT
+                        variable:
+                          type: VARIABLE
+                          value:
+                            name: team1_dead
+                            type: GLOBAL
+                      location:
+                        x: 10
+                    action_block6:
+                      category: VARIABLE_ACTION
+                      type: VAR_SET_VALUE
+                      arguments:
+                        variable:
+                          type: VARIABLE
+                          value:
+                            name: '%player%_ingame'
+                            type: GLOBAL
+                        value:
+                          type: NUMBER
+                          value: 0.0
+                      location:
+                        x: 12
+                    action_block7:
+                      category: LAUNCH_METHOD_ACTION
+                      type: LAUNCH_METHOD
+                      name: player_left
+                      arguments: {}
+                      location:
+                        x: 14
+                  location:
+                    x: 4
+              location:
+                x: 8
+          location:
+            x: 4
+    exec_block_1_4_28:
+      category: METHOD
+      type: METHOD
+      name: pl_respawns
+      location:
+        x: 4
+        y: 1
+        z: 28
+      actions:
+        action_block2:
+          category: PLAYER_ACTION
+          type: PLAYER_SET_NO_DAMAGE_TICKS
+          target: SELECTED
+          arguments:
+            ticks:
+              type: NUMBER
+              value: 120.0
+          location:
+            x: 4
+        action_block3:
+          category: PLAYER_ACTION
+          type: PLAYER_SET_GAMEMODE
+          target: SELECTED
+          arguments:
+            game-mode:
+              type: TEXT
+              value: survival
+          location:
+            x: 6
+        condition_block4:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_EQUALS
+          target: RANDOM_PLAYER
+          arguments:
+            values:
+              type: LIST
+              value:
+                '1':
+                  type: NUMBER
+                  value: 0.0
+            variable:
+              type: VARIABLE
+              value:
+                name: '%player%_team'
+                type: GLOBAL
+          actions:
+            condition_block2:
+              category: VARIABLE_CONDITION
+              type: IF_VAR_EQUALS
+              target: RANDOM_PLAYER
+              arguments:
+                values:
+                  type: LIST
+                  value:
+                    '1':
+                      type: NUMBER
+                      value: 1.0
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: map
+                    type: GLOBAL
+              actions:
+                action_block2:
+                  category: VARIABLE_ACTION
+                  type: VAR_CREATE_LIST
+                  arguments:
+                    elements:
+                      type: LIST
+                      value:
+                        '1':
+                          type: LOCATION
+                          value:
+                            x: 227.5
+                            y: 0.5
+                            z: 263.5
+                            yaw: 0.0
+                            pitch: 0.0
+                        '2':
+                          type: LOCATION
+                          value:
+                            x: 228.5
+                            y: 0.5
+                            z: 249.5
+                            yaw: 0.0
+                            pitch: 0.0
+                        '3':
+                          type: LOCATION
+                          value:
+                            x: 241.5
+                            y: 0.5
+                            z: 245.5
+                            yaw: 0.0
+                            pitch: 0.0
+                        '4':
+                          type: LOCATION
+                          value:
+                            x: 242.5
+                            y: 0.5
+                            z: 267.5
+                            yaw: 0.0
+                            pitch: 0.0
+                        '5':
+                          type: LOCATION
+                          value:
+                            x: 227.5
+                            y: 0.5
+                            z: 275.5
+                            yaw: 0.0
+                            pitch: 0.0
+                        '6':
+                          type: LOCATION
+                          value:
+                            x: 237.5
+                            y: 0.5
+                            z: 274.5
+                            yaw: 0.0
+                            pitch: 0.0
+                        '7':
+                          type: LOCATION
+                          value:
+                            x: 241.5
+                            y: 0.5
+                            z: 228.5
+                            yaw: 0.0
+                            pitch: 0.0
+                        '8':
+                          type: LOCATION
+                          value:
+                            x: 226.5
+                            y: 0.5
+                            z: 224.5
+                            yaw: 0.0
+                            pitch: 0.0
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: pl_respawns___ls1
+                        type: LOCAL
+                  location:
+                    x: 4
+                action_block3:
+                  category: VARIABLE_ACTION
+                  type: VAR_GET_RANDOM_FROM_LIST
+                  arguments:
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: pl_respawns___rt2
+                        type: LOCAL
+                    list:
+                      type: VARIABLE
+                      value:
+                        name: pl_respawns___ls1
+                        type: LOCAL
+                  location:
+                    x: 6
+                action_block4:
+                  category: PLAYER_ACTION
+                  type: PLAYER_TELEPORT
+                  target: SELECTED
+                  arguments:
+                    location:
+                      type: VARIABLE
+                      value:
+                        name: pl_respawns___rt2
+                        type: LOCAL
+                    consider:
+                      type: TEXT
+                      value: all
+                  location:
+                    x: 8
+              else:
+                condition_block2:
+                  category: VARIABLE_CONDITION
+                  type: IF_VAR_EQUALS
+                  target: RANDOM_PLAYER
+                  arguments:
+                    values:
+                      type: LIST
+                      value:
+                        '1':
+                          type: NUMBER
+                          value: 2.0
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: map
+                        type: GLOBAL
+                  actions:
+                    action_block2:
+                      category: VARIABLE_ACTION
+                      type: VAR_CREATE_LIST
+                      arguments:
+                        elements:
+                          type: LIST
+                          value:
+                            '1':
+                              type: LOCATION
+                              value:
+                                x: 224.48
+                                y: 2.0
+                                z: 249.54
+                                yaw: -89.66
+                                pitch: 1.53
+                            '2':
+                              type: LOCATION
+                              value:
+                                x: 237.48
+                                y: 1.0
+                                z: 263.56
+                                yaw: -149.08
+                                pitch: 2.29
+                            '3':
+                              type: LOCATION
+                              value:
+                                x: 237.46
+                                y: 1.0
+                                z: 236.55
+                                yaw: -16.37
+                                pitch: -1.69
+                            '4':
+                              type: LOCATION
+                              value:
+                                x: 225.44
+                                y: 1.0
+                                z: 219.48
+                                yaw: -1.76
+                                pitch: 0.77
+                            '5':
+                              type: LOCATION
+                              value:
+                                x: 237.49
+                                y: 1.0
+                                z: 279.52
+                                yaw: -175.28
+                                pitch: 6.27
+                            '6':
+                              type: LOCATION
+                              value:
+                                x: 225.55
+                                y: 1.0
+                                z: 279.53
+                                yaw: -179.64
+                                pitch: 1.34
+                            '7':
+                              type: LOCATION
+                              value:
+                                x: 216.52
+                                y: 1.0
+                                z: 269.46
+                                yaw: -89.47
+                                pitch: 2.1
+                            '8':
+                              type: LOCATION
+                              value:
+                                x: 237.5
+                                y: 1.0
+                                z: 252.58
+                                yaw: -108.83
+                                pitch: 0.96
+                        variable:
+                          type: VARIABLE
+                          value:
+                            name: pl_respawns___ls3
+                            type: LOCAL
+                      location:
+                        x: 4
+                    action_block3:
+                      category: VARIABLE_ACTION
+                      type: VAR_GET_RANDOM_FROM_LIST
+                      arguments:
+                        variable:
+                          type: VARIABLE
+                          value:
+                            name: pl_respawns___rt4
+                            type: LOCAL
+                        list:
+                          type: VARIABLE
+                          value:
+                            name: pl_respawns___ls3
+                            type: LOCAL
+                      location:
+                        x: 6
+                    action_block4:
+                      category: PLAYER_ACTION
+                      type: PLAYER_TELEPORT
+                      target: SELECTED
+                      arguments:
+                        location:
+                          type: VARIABLE
+                          value:
+                            name: pl_respawns___rt4
+                            type: LOCAL
+                        consider:
+                          type: TEXT
+                          value: all
+                      location:
+                        x: 8
+                  location:
+                    x: 4
+              location:
+                x: 4
+            action_block3:
+              category: PLAYER_ACTION
+              type: PLAYER_SET_ARMOR
+              target: SELECTED
+              arguments:
+                helmet:
+                  type: ITEM
+                  value:
+                    DataVersion: 4903
+                    id: minecraft:leather_helmet
+                    count: 1
+                    components:
+                      minecraft:attribute_modifiers: '[{type: "minecraft:explosion_knockback_resistance",
+                        amount: -1.0d, operation: "add_value", id: "minecraft:6d0ddfd6-7972-4ccb-8022-a285ed193f79",
+                        slot: "head"}]'
+                      minecraft:dyed_color: '3949738'
+                      minecraft:unbreakable: '{}'
+                      minecraft:enchantments: '{"minecraft:blast_protection": 4, "minecraft:vanishing_curse":
+                        1, "minecraft:binding_curse": 1}'
+                      minecraft:tooltip_display: '{hidden_components: ["minecraft:enchantments",
+                        "minecraft:unbreakable", "minecraft:pot_decorations", "minecraft:firework_explosion",
+                        "minecraft:container_loot", "minecraft:block_state", "minecraft:potion_contents",
+                        "minecraft:map_id", "minecraft:painting/variant", "minecraft:bees",
+                        "minecraft:charged_projectiles", "minecraft:instrument", "minecraft:written_book_content",
+                        "minecraft:banner_patterns", "minecraft:block_entity_data",
+                        "minecraft:tropical_fish/pattern", "minecraft:container",
+                        "minecraft:fireworks", "minecraft:bundle_contents", "minecraft:stored_enchantments",
+                        "minecraft:attribute_modifiers", "minecraft:dyed_color"]}'
+                    schema_version: 1
+              location:
+                x: 6
+            action_block4:
+              category: PLAYER_ACTION
+              type: PLAYER_SET_MAX_HEALTH
+              target: SELECTED
+              arguments:
+                health:
+                  type: VARIABLE
+                  value:
+                    name: blue_player_health
+                    type: GLOBAL
+              location:
+                x: 8
+            action_block5:
+              category: PLAYER_ACTION
+              type: PLAYER_SET_HEALTH
+              target: SELECTED
+              arguments:
+                health:
+                  type: VARIABLE
+                  value:
+                    name: blue_player_health
+                    type: GLOBAL
+              location:
+                x: 10
+          else:
+            condition_block2:
+              category: VARIABLE_CONDITION
+              type: IF_VAR_EQUALS
+              target: RANDOM_PLAYER
+              arguments:
+                values:
+                  type: LIST
+                  value:
+                    '1':
+                      type: NUMBER
+                      value: 1.0
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: map
+                    type: GLOBAL
+              actions:
+                action_block2:
+                  category: VARIABLE_ACTION
+                  type: VAR_CREATE_LIST
+                  arguments:
+                    elements:
+                      type: LIST
+                      value:
+                        '1':
+                          type: LOCATION
+                          value:
+                            x: 297.5
+                            y: 0.5
+                            z: 224.5
+                            yaw: 0.0
+                            pitch: 0.0
+                        '2':
+                          type: LOCATION
+                          value:
+                            x: 308.5
+                            y: 0.5
+                            z: 274.5
+                            yaw: 0.0
+                            pitch: 0.0
+                        '3':
+                          type: LOCATION
+                          value:
+                            x: 294.5
+                            y: 0.5
+                            z: 270.5
+                            yaw: 0.0
+                            pitch: 0.0
+                        '4':
+                          type: LOCATION
+                          value:
+                            x: 307.5
+                            y: 0.5
+                            z: 235.5
+                            yaw: 0.0
+                            pitch: 0.0
+                        '5':
+                          type: LOCATION
+                          value:
+                            x: 306.5
+                            y: 0.5
+                            z: 249.5
+                            yaw: 0.0
+                            pitch: 0.0
+                        '6':
+                          type: LOCATION
+                          value:
+                            x: 294.5
+                            y: 0.5
+                            z: 244.5
+                            yaw: 0.0
+                            pitch: 0.0
+                        '7':
+                          type: LOCATION
+                          value:
+                            x: 303.5
+                            y: 0.5
+                            z: 236.5
+                            yaw: 0.0
+                            pitch: 0.0
+                        '8':
+                          type: LOCATION
+                          value:
+                            x: 307.5
+                            y: 0.5
+                            z: 223.5
+                            yaw: 0.0
+                            pitch: 0.0
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: pl_respawns___ls5
+                        type: LOCAL
+                  location:
+                    x: 4
+                action_block3:
+                  category: VARIABLE_ACTION
+                  type: VAR_GET_RANDOM_FROM_LIST
+                  arguments:
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: pl_respawns___rt6
+                        type: LOCAL
+                    list:
+                      type: VARIABLE
+                      value:
+                        name: pl_respawns___ls5
+                        type: LOCAL
+                  location:
+                    x: 6
+                action_block4:
+                  category: PLAYER_ACTION
+                  type: PLAYER_TELEPORT
+                  target: SELECTED
+                  arguments:
+                    location:
+                      type: VARIABLE
+                      value:
+                        name: pl_respawns___rt6
+                        type: LOCAL
+                    consider:
+                      type: TEXT
+                      value: all
+                  location:
+                    x: 8
+              else:
+                condition_block2:
+                  category: VARIABLE_CONDITION
+                  type: IF_VAR_EQUALS
+                  target: RANDOM_PLAYER
+                  arguments:
+                    values:
+                      type: LIST
+                      value:
+                        '1':
+                          type: NUMBER
+                          value: 2.0
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: map
+                        type: GLOBAL
+                  actions:
+                    action_block2:
+                      category: VARIABLE_ACTION
+                      type: VAR_CREATE_LIST
+                      arguments:
+                        elements:
+                          type: LIST
+                          value:
+                            '1':
+                              type: LOCATION
+                              value:
+                                x: 310.56
+                                y: 2.0
+                                z: 249.47
+                                yaw: 89.74
+                                pitch: 1.53
+                            '2':
+                              type: LOCATION
+                              value:
+                                x: 306.6
+                                y: 1.0
+                                z: 262.49
+                                yaw: 131.88
+                                pitch: -1.5
+                            '3':
+                              type: LOCATION
+                              value:
+                                x: 309.54
+                                y: 1.0
+                                z: 279.48
+                                yaw: -179.7
+                                pitch: 2.86
+                            '4':
+                              type: LOCATION
+                              value:
+                                x: 297.49
+                                y: 1.0
+                                z: 246.43
+                                yaw: 72.46
+                                pitch: 2.48
+                            '5':
+                              type: LOCATION
+                              value:
+                                x: 297.46
+                                y: 1.0
+                                z: 219.52
+                                yaw: 1.22
+                                pitch: 0.58
+                            '6':
+                              type: LOCATION
+                              value:
+                                x: 309.45
+                                y: 1.0
+                                z: 219.47
+                                yaw: 1.6
+                                pitch: 2.48
+                            '7':
+                              type: LOCATION
+                              value:
+                                x: 318.46
+                                y: 1.0
+                                z: 229.56
+                                yaw: 90.07
+                                pitch: 1.15
+                            '8':
+                              type: LOCATION
+                              value:
+                                x: 303.44
+                                y: 1.0
+                                z: 239.47
+                                yaw: 52.29
+                                pitch: 0.2
+                        variable:
+                          type: VARIABLE
+                          value:
+                            name: pl_respawns___ls7
+                            type: LOCAL
+                      location:
+                        x: 4
+                    action_block3:
+                      category: VARIABLE_ACTION
+                      type: VAR_GET_RANDOM_FROM_LIST
+                      arguments:
+                        variable:
+                          type: VARIABLE
+                          value:
+                            name: pl_respawns___rt8
+                            type: LOCAL
+                        list:
+                          type: VARIABLE
+                          value:
+                            name: pl_respawns___ls7
+                            type: LOCAL
+                      location:
+                        x: 6
+                    action_block4:
+                      category: PLAYER_ACTION
+                      type: PLAYER_TELEPORT
+                      target: SELECTED
+                      arguments:
+                        location:
+                          type: VARIABLE
+                          value:
+                            name: pl_respawns___rt8
+                            type: LOCAL
+                        consider:
+                          type: TEXT
+                          value: all
+                      location:
+                        x: 8
+                  location:
+                    x: 4
+              location:
+                x: 4
+            action_block3:
+              category: PLAYER_ACTION
+              type: PLAYER_SET_ARMOR
+              target: SELECTED
+              arguments:
+                helmet:
+                  type: ITEM
+                  value:
+                    DataVersion: 4903
+                    id: minecraft:leather_helmet
+                    count: 1
+                    components:
+                      minecraft:attribute_modifiers: '[{type: "minecraft:explosion_knockback_resistance",
+                        amount: -1.0d, operation: "add_value", id: "minecraft:920d442a-176f-4cc6-af60-017b8d3ac3c1",
+                        slot: "head"}]'
+                      minecraft:dyed_color: '11546150'
+                      minecraft:unbreakable: '{}'
+                      minecraft:enchantments: '{"minecraft:blast_protection": 4, "minecraft:vanishing_curse":
+                        1, "minecraft:binding_curse": 1}'
+                      minecraft:tooltip_display: '{hidden_components: ["minecraft:enchantments",
+                        "minecraft:unbreakable", "minecraft:pot_decorations", "minecraft:firework_explosion",
+                        "minecraft:container_loot", "minecraft:block_state", "minecraft:potion_contents",
+                        "minecraft:map_id", "minecraft:painting/variant", "minecraft:bees",
+                        "minecraft:charged_projectiles", "minecraft:instrument", "minecraft:written_book_content",
+                        "minecraft:banner_patterns", "minecraft:block_entity_data",
+                        "minecraft:tropical_fish/pattern", "minecraft:container",
+                        "minecraft:fireworks", "minecraft:bundle_contents", "minecraft:stored_enchantments",
+                        "minecraft:attribute_modifiers", "minecraft:dyed_color"]}'
+                    schema_version: 1
+              location:
+                x: 6
+            action_block4:
+              category: PLAYER_ACTION
+              type: PLAYER_SET_MAX_HEALTH
+              target: SELECTED
+              arguments:
+                health:
+                  type: VARIABLE
+                  value:
+                    name: red_player_health
+                    type: GLOBAL
+              location:
+                x: 8
+            action_block5:
+              category: PLAYER_ACTION
+              type: PLAYER_SET_HEALTH
+              target: SELECTED
+              arguments:
+                health:
+                  type: VARIABLE
+                  value:
+                    name: red_player_health
+                    type: GLOBAL
+              location:
+                x: 10
+          location:
+            x: 8
+        action_block5:
+          category: VARIABLE_ACTION
+          type: VAR_SET_VALUE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: sb_dirty
+                type: GLOBAL
+            value:
+              type: NUMBER
+              value: 1.0
+          location:
+            x: 10
+    exec_block_1_4_32:
+      category: EVENT_PLAYER
+      type: PLAYER_DEATH
+      location:
+        x: 4
+        y: 1
+        z: 32
+      actions:
+        condition_block2:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_EQUALS
+          target: RANDOM_PLAYER
+          arguments:
+            values:
+              type: LIST
+              value:
+                '1':
+                  type: NUMBER
+                  value: 1.0
+            variable:
+              type: VARIABLE
+              value:
+                name: '%player%_ingame'
+                type: GLOBAL
+          actions:
+            condition_block2:
+              category: VARIABLE_CONDITION
+              type: IF_VAR_NUMBER_GREATER
+              target: RANDOM_PLAYER
+              arguments:
+                first:
+                  type: VARIABLE
+                  value:
+                    name: game_stage
+                    type: GLOBAL
+                second:
+                  type: NUMBER
+                  value: 3.0
+                equals:
+                  type: BOOLEAN
+                  value: true
+              actions:
+                action_block2:
+                  category: VARIABLE_ACTION
+                  type: VAR_SUM_ASSIGN_NUMBER
+                  arguments:
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: '%player%_death_count'
+                        type: GLOBAL
+                    number:
+                      type: NUMBER
+                      value: 1.0
+                  location:
+                    x: 4
+              location:
+                x: 4
+            action_block3:
+              category: LAUNCH_METHOD_ACTION
+              type: LAUNCH_METHOD
+              name: player_died
+              arguments: {}
+              location:
+                x: 6
+          location:
+            x: 4
+    exec_block_1_4_36:
+      category: EVENT_PLAYER
+      type: PLAYER_RESPAWN
+      location:
+        x: 4
+        y: 1
+        z: 36
+      actions:
+        action_block2:
+          category: CONTROL_ACTION
+          type: CONTROL_WAIT
+          arguments:
+            time:
+              type: NUMBER
+              value: 1.0
+          location:
+            x: 4
+        condition_block3:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_EQUALS
+          target: RANDOM_PLAYER
+          arguments:
+            values:
+              type: LIST
+              value:
+                '1':
+                  type: NUMBER
+                  value: 1.0
+            variable:
+              type: VARIABLE
+              value:
+                name: '%player%_ingame'
+                type: GLOBAL
+          actions:
+            action_block2:
+              category: LAUNCH_METHOD_ACTION
+              type: LAUNCH_METHOD
+              name: pl_respawns
+              arguments: {}
+              location:
+                x: 4
+          else:
+            condition_block2:
+              category: VARIABLE_CONDITION
+              type: IF_VAR_LIST_CONTAINS
+              target: RANDOM_PLAYER
+              arguments:
+                elements:
+                  type: LIST
+                  value:
+                    '1':
+                      type: TEXT
+                      value: '%player%'
+                list:
+                  type: VARIABLE
+                  value:
+                    name: players_who_died
+                    type: GLOBAL
+                all:
+                  type: BOOLEAN
+                  value: false
+              actions:
+                action_block2:
+                  category: CONTROL_ACTION
+                  type: CONTROL_WAIT
+                  arguments:
+                    time:
+                      type: NUMBER
+                      value: 1.0
+                  location:
+                    x: 4
+                condition_block3:
+                  category: VARIABLE_CONDITION
+                  type: IF_VAR_EQUALS
+                  target: RANDOM_PLAYER
+                  arguments:
+                    values:
+                      type: LIST
+                      value:
+                        '1':
+                          type: NUMBER
+                          value: 1.0
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: in_game
+                        type: GLOBAL
+                  actions:
+                    action_block2:
+                      category: PLAYER_ACTION
+                      type: PLAYER_SET_GAMEMODE
+                      target: SELECTED
+                      arguments:
+                        game-mode:
+                          type: TEXT
+                          value: spectator
+                      location:
+                        x: 4
+                    action_block3:
+                      category: PLAYER_ACTION
+                      type: PLAYER_TELEPORT
+                      target: SELECTED
+                      arguments:
+                        location:
+                          type: EVENT_VALUE
+                          value:
+                            name: LAST_DEATH_LOCATION
+                            target: DEFAULT
+                      location:
+                        x: 6
+                    action_block4:
+                      category: PLAYER_ACTION
+                      type: PLAYER_GIVE_POTION_EFFECTS
+                      target: SELECTED
+                      arguments:
+                        potions:
+                          type: LIST
+                          value:
+                            '1':
+                              type: POTION
+                              value:
+                                DataVersion: 4903
+                                id: minecraft:potion
+                                count: 1
+                                components:
+                                  minecraft:potion_contents: '{custom_effects:[{amplifier:0b,duration:40,id:"minecraft:darkness"}]}'
+                                schema_version: 1
+                        replace:
+                          type: BOOLEAN
+                          value: false
+                      location:
+                        x: 8
+                  location:
+                    x: 6
+              location:
+                x: 4
+          location:
+            x: 6
+    exec_block_1_4_40:
+      category: EVENT_PLAYER
+      type: PLAYER_QUIT
+      location:
+        x: 4
+        y: 1
+        z: 40
+      actions:
+        condition_block2:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_EQUALS
+          target: RANDOM_PLAYER
+          arguments:
+            values:
+              type: LIST
+              value:
+                '1':
+                  type: NUMBER
+                  value: 1.0
+            variable:
+              type: VARIABLE
+              value:
+                name: '%player%_ingame'
+                type: GLOBAL
+          actions:
+            action_block2:
+              category: LAUNCH_METHOD_ACTION
+              type: LAUNCH_METHOD
+              name: player_left
+              arguments: {}
+              location:
+                x: 4
+          else:
+            condition_block2:
+              category: VARIABLE_CONDITION
+              type: IF_VAR_EQUALS
+              target: RANDOM_PLAYER
+              arguments:
+                values:
+                  type: LIST
+                  value:
+                    '1':
+                      type: TEXT
+                      value: '%player%'
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: waiting_for_1_more
+                    type: GLOBAL
+              actions:
+                action_block2:
+                  category: VARIABLE_ACTION
+                  type: VAR_SET_VALUE
+                  arguments:
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: waiting_for_1_more
+                        type: GLOBAL
+                    value:
+                      type: NUMBER
+                      value: 0.0
+                  location:
+                    x: 4
+              location:
+                x: 4
+          location:
+            x: 4
+    exec_block_1_4_44:
+      category: METHOD
+      type: METHOD
+      name: check_end_game
+      location:
+        x: 4
+        y: 1
+        z: 44
+      actions:
+        condition_block2:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_EQUALS
+          target: RANDOM_PLAYER
+          arguments:
+            values:
+              type: LIST
+              value:
+                '1':
+                  type: NUMBER
+                  value: 1.0
+            variable:
+              type: VARIABLE
+              value:
+                name: in_game
+                type: GLOBAL
+          actions:
+            condition_block2:
+              category: VARIABLE_CONDITION
+              type: IF_VAR_EQUALS
+              target: RANDOM_PLAYER
+              arguments:
+                values:
+                  type: LIST
+                  value:
+                    '1':
+                      type: NUMBER
+                      value: 1.0
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: game_stage
+                    type: GLOBAL
+              actions:
+                condition_block2:
+                  category: VARIABLE_CONDITION
+                  type: IF_VAR_EQUALS
+                  target: RANDOM_PLAYER
+                  arguments:
+                    values:
+                      type: LIST
+                      value:
+                        '1':
+                          type: NUMBER
+                          value: 0.0
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: blue_players
+                        type: GLOBAL
+                  actions:
+                    action_block2:
+                      category: LAUNCH_METHOD_ACTION
+                      type: LAUNCH_METHOD
+                      name: gm_intrrptd
+                      arguments: {}
+                      location:
+                        x: 4
+                    action_block3:
+                      category: PLAYER_ACTION
+                      type: PLAYER_SEND_MESSAGE
+                      target: ALL_PLAYERS
+                      arguments:
+                        messages:
+                          type: LIST
+                          value:
+                            '1':
+                              type: TEXT
+                              value: §7Все синие вышли из игры...
+                        type:
+                          type: TEXT
+                          value: new-line
+                      location:
+                        x: 6
+                  else:
+                    condition_block2:
+                      category: VARIABLE_CONDITION
+                      type: IF_VAR_EQUALS
+                      target: RANDOM_PLAYER
+                      arguments:
+                        values:
+                          type: LIST
+                          value:
+                            '1':
+                              type: NUMBER
+                              value: 0.0
+                        variable:
+                          type: VARIABLE
+                          value:
+                            name: red_players
+                            type: GLOBAL
+                      actions:
+                        action_block2:
+                          category: LAUNCH_METHOD_ACTION
+                          type: LAUNCH_METHOD
+                          name: gm_intrrptd
+                          arguments: {}
+                          location:
+                            x: 4
+                        action_block3:
+                          category: PLAYER_ACTION
+                          type: PLAYER_SEND_MESSAGE
+                          target: ALL_PLAYERS
+                          arguments:
+                            messages:
+                              type: LIST
+                              value:
+                                '1':
+                                  type: TEXT
+                                  value: §7Все красные вышли из игры...
+                            type:
+                              type: TEXT
+                              value: new-line
+                          location:
+                            x: 6
+                      location:
+                        x: 4
+                  location:
+                    x: 4
+              else:
+                condition_block2:
+                  category: VARIABLE_CONDITION
+                  type: IF_VAR_EQUALS
+                  target: RANDOM_PLAYER
+                  arguments:
+                    values:
+                      type: LIST
+                      value:
+                        '1':
+                          type: NUMBER
+                          value: 0.0
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: blue_players
+                        type: GLOBAL
+                  actions:
+                    action_block2:
+                      category: LAUNCH_METHOD_ACTION
+                      type: LAUNCH_METHOD
+                      name: red_wins
+                      arguments: {}
+                      target: SELECTED
+                      location:
+                        x: 4
+                  else:
+                    condition_block2:
+                      category: VARIABLE_CONDITION
+                      type: IF_VAR_EQUALS
+                      target: RANDOM_PLAYER
+                      arguments:
+                        values:
+                          type: LIST
+                          value:
+                            '1':
+                              type: NUMBER
+                              value: 0.0
+                        variable:
+                          type: VARIABLE
+                          value:
+                            name: red_players
+                            type: GLOBAL
+                      actions:
+                        action_block2:
+                          category: LAUNCH_METHOD_ACTION
+                          type: LAUNCH_METHOD
+                          name: blue_wins
+                          arguments: {}
+                          target: SELECTED
+                          location:
+                            x: 4
+                      location:
+                        x: 4
+                  location:
+                    x: 4
+              location:
+                x: 4
+          location:
+            x: 4
+    exec_block_1_4_48:
+      category: EVENT_PLAYER
+      type: PLAYER_KILLED_PLAYER
+      location:
+        x: 4
+        y: 1
+        z: 48
+      actions:
+        action_block2:
+          category: SELECTION_ACTION
+          type: SELECTION_SET
+          condition:
+            category: PLAYER_CONDITION
+            type: IF_PLAYER_NAME_EQUALS
+          arguments:
+            names:
+              type: LIST
+              value:
+                '1':
+                  type: TEXT
+                  value: '%killer%'
+            require-caps:
+              type: BOOLEAN
+              value: false
+          location:
+            x: 4
+        condition_block3:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_EQUALS
+          target: RANDOM_PLAYER
+          arguments:
+            values:
+              type: LIST
+              value:
+                '1':
+                  type: NUMBER
+                  value: 1.0
+            variable:
+              type: VARIABLE
+              value:
+                name: '%killer%_ingame'
+                type: GLOBAL
+          actions:
+            condition_block2:
+              category: VARIABLE_CONDITION
+              type: IF_VAR_EQUALS
+              target: RANDOM_PLAYER
+              opposed: true
+              arguments:
+                values:
+                  type: LIST
+                  value:
+                    '1':
+                      type: VARIABLE
+                      value:
+                        name: '%victim%_team'
+                        type: GLOBAL
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: '%killer%_team'
+                    type: GLOBAL
+              actions:
+                condition_block2:
+                  category: VARIABLE_CONDITION
+                  type: IF_VAR_EQUALS
+                  target: RANDOM_PLAYER
+                  opposed: true
+                  arguments:
+                    values:
+                      type: LIST
+                      value:
+                        '1':
+                          type: TEXT
+                          value: '%victim%'
+                    variable:
+                      type: TEXT
+                      value: '%killer%'
+                  actions:
+                    action_block2:
+                      category: PLAYER_ACTION
+                      type: PLAYER_SHOW_ACTIONBAR
+                      target: SELECTED
+                      arguments:
+                        actionbar:
+                          type: LIST
+                          value:
+                            '1':
+                              type: TEXT
+                              value: §x§a§6§f§f§6§e+5♦
+                        type:
+                          type: TEXT
+                          value: join
+                      location:
+                        x: 4
+                    action_block3:
+                      category: VARIABLE_ACTION
+                      type: VAR_SUM_ASSIGN_NUMBER
+                      arguments:
+                        variable:
+                          type: VARIABLE
+                          value:
+                            name: '%selected%_emeralds'
+                            type: GLOBAL
+                        number:
+                          type: NUMBER
+                          value: 5.0
+                      target: SELECTED
+                      location:
+                        x: 6
+                    action_block4:
+                      category: VARIABLE_ACTION
+                      type: VAR_SUM_ASSIGN_NUMBER
+                      arguments:
+                        variable:
+                          type: VARIABLE
+                          value:
+                            name: '%selected%_kills'
+                            type: SAVED
+                        number:
+                          type: NUMBER
+                          value: 1.0
+                      target: SELECTED
+                      location:
+                        x: 8
+                    action_block5:
+                      category: LAUNCH_METHOD_ACTION
+                      type: LAUNCH_METHOD
+                      name: update_sb
+                      arguments: {}
+                      target: SELECTED
+                      location:
+                        x: 10
+                  location:
+                    x: 4
+              location:
+                x: 4
+          location:
+            x: 6
+        action_block4:
+          category: LAUNCH_METHOD_ACTION
+          type: LAUNCH_METHOD
+          name: upd_kill_top
+          arguments: {}
+          target: SELECTED
+          location:
+            x: 8
+        action_block5:
+          category: LAUNCH_METHOD_ACTION
+          type: LAUNCH_METHOD
+          name: dsp_kill_top
+          arguments: {}
+          target: SELECTED
+          location:
+            x: 10
+    exec_block_1_4_52:
+      category: METHOD
+      type: METHOD
+      name: upd_kill_top
+      location:
+        x: 4
+        y: 1
+        z: 52
+      actions:
+        action_block2:
+          category: VARIABLE_ACTION
+          type: VAR_GET_KEYS_SET
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: upd_kill_top___ks1
+                type: LOCAL
+            map:
+              type: VARIABLE
+              value:
+                name: top_kills
+                type: SAVED
+          location:
+            x: 4
+        condition_block3:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_LIST_CONTAINS
+          target: SELECTED
+          arguments:
+            elements:
+              type: LIST
+              value:
+                '1':
+                  type: TEXT
+                  value: '%selected%'
+            list:
+              type: VARIABLE
+              value:
+                name: upd_kill_top___ks1
+                type: LOCAL
+            all:
+              type: BOOLEAN
+              value: false
+          actions:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_PUT_INTO_MAP
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: top_kills
+                    type: SAVED
+                key:
+                  type: TEXT
+                  value: '%selected%'
+                value:
+                  type: VARIABLE
+                  value:
+                    name: '%selected%_kills'
+                    type: SAVED
+              target: SELECTED
+              location:
+                x: 4
+            action_block3:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: sort_map_desc__map
+                    type: LOCAL
+                value:
+                  type: VARIABLE
+                  value:
+                    name: top_kills
+                    type: SAVED
+              location:
+                x: 6
+            action_block4:
+              category: LAUNCH_METHOD_ACTION
+              type: LAUNCH_METHOD
+              name: sort_map_desc
+              arguments: {}
+              location:
+                x: 8
+            action_block5:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: top_kills
+                    type: SAVED
+                value:
+                  type: VARIABLE
+                  value:
+                    name: sort_map_desc__map
+                    type: LOCAL
+              location:
+                x: 10
+          else:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: last_in_top_name
+                    type: LOCAL
+                value:
+                  type: NUMBER
+                  value: 0.0
+              location:
+                x: 4
+            action_block3:
+              category: VARIABLE_ACTION
+              type: VAR_GET_KEYS_SET
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: upd_kill_top___ml2
+                    type: LOCAL
+                map:
+                  type: VARIABLE
+                  value:
+                    name: top_kills
+                    type: SAVED
+              location:
+                x: 6
+            action_block4:
+              category: VARIABLE_ACTION
+              type: VAR_GET_LIST_SIZE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: upd_kill_top___mn3
+                    type: LOCAL
+                list:
+                  type: VARIABLE
+                  value:
+                    name: upd_kill_top___ml2
+                    type: LOCAL
+              location:
+                x: 8
+            condition_block5:
+              category: VARIABLE_CONDITION
+              type: IF_VAR_NUMBER_GREATER
+              target: RANDOM_PLAYER
+              arguments:
+                first:
+                  type: VARIABLE
+                  value:
+                    name: upd_kill_top___mn3
+                    type: LOCAL
+                second:
+                  type: NUMBER
+                  value: 10.0
+                equals:
+                  type: BOOLEAN
+                  value: true
+              actions:
+                action_block2:
+                  category: VARIABLE_ACTION
+                  type: VAR_GET_BY_ID_FROM_LIST
+                  arguments:
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: last_in_top_name
+                        type: LOCAL
+                    list:
+                      type: VARIABLE
+                      value:
+                        name: upd_kill_top___ml2
+                        type: LOCAL
+                    index:
+                      type: NUMBER
+                      value: 10.0
+                  location:
+                    x: 4
+              location:
+                x: 10
+            action_block6:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: last_in_top_value
+                    type: LOCAL
+                value:
+                  type: NUMBER
+                  value: 0.0
+              location:
+                x: 12
+            action_block7:
+              category: VARIABLE_ACTION
+              type: VAR_GET_VALUES_SET
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: upd_kill_top___ml4
+                    type: LOCAL
+                map:
+                  type: VARIABLE
+                  value:
+                    name: top_kills
+                    type: SAVED
+              location:
+                x: 14
+            action_block8:
+              category: VARIABLE_ACTION
+              type: VAR_GET_LIST_SIZE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: upd_kill_top___mn5
+                    type: LOCAL
+                list:
+                  type: VARIABLE
+                  value:
+                    name: upd_kill_top___ml4
+                    type: LOCAL
+              location:
+                x: 16
+            condition_block9:
+              category: VARIABLE_CONDITION
+              type: IF_VAR_NUMBER_GREATER
+              target: RANDOM_PLAYER
+              arguments:
+                first:
+                  type: VARIABLE
+                  value:
+                    name: upd_kill_top___mn5
+                    type: LOCAL
+                second:
+                  type: NUMBER
+                  value: 10.0
+                equals:
+                  type: BOOLEAN
+                  value: true
+              actions:
+                action_block2:
+                  category: VARIABLE_ACTION
+                  type: VAR_GET_BY_ID_FROM_LIST
+                  arguments:
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: last_in_top_value
+                        type: LOCAL
+                    list:
+                      type: VARIABLE
+                      value:
+                        name: upd_kill_top___ml4
+                        type: LOCAL
+                    index:
+                      type: NUMBER
+                      value: 10.0
+                  location:
+                    x: 4
+              location:
+                x: 18
+            condition_block10:
+              category: VARIABLE_CONDITION
+              type: IF_VAR_NUMBER_GREATER
+              target: SELECTED
+              arguments:
+                first:
+                  type: VARIABLE
+                  value:
+                    name: '%selected%_kills'
+                    type: SAVED
+                second:
+                  type: VARIABLE
+                  value:
+                    name: last_in_top_value
+                    type: LOCAL
+                equals:
+                  type: BOOLEAN
+                  value: false
+              actions:
+                action_block2:
+                  category: VARIABLE_ACTION
+                  type: VAR_REMOVE_FROM_MAP_BY_KEY
+                  arguments:
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: top_kills
+                        type: SAVED
+                    key:
+                      type: VARIABLE
+                      value:
+                        name: last_in_top_name
+                        type: LOCAL
+                  location:
+                    x: 4
+                action_block3:
+                  category: VARIABLE_ACTION
+                  type: VAR_PUT_INTO_MAP
+                  arguments:
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: top_kills
+                        type: SAVED
+                    key:
+                      type: TEXT
+                      value: '%selected%'
+                    value:
+                      type: VARIABLE
+                      value:
+                        name: '%selected%_kills'
+                        type: SAVED
+                  target: SELECTED
+                  location:
+                    x: 6
+                action_block4:
+                  category: VARIABLE_ACTION
+                  type: VAR_SET_VALUE
+                  arguments:
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: sort_map_desc__map
+                        type: LOCAL
+                    value:
+                      type: VARIABLE
+                      value:
+                        name: top_kills
+                        type: SAVED
+                  location:
+                    x: 8
+                action_block5:
+                  category: LAUNCH_METHOD_ACTION
+                  type: LAUNCH_METHOD
+                  name: sort_map_desc
+                  arguments: {}
+                  location:
+                    x: 10
+                action_block6:
+                  category: VARIABLE_ACTION
+                  type: VAR_SET_VALUE
+                  arguments:
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: top_kills
+                        type: SAVED
+                    value:
+                      type: VARIABLE
+                      value:
+                        name: sort_map_desc__map
+                        type: LOCAL
+                  location:
+                    x: 12
+              location:
+                x: 20
+          location:
+            x: 6
+    exec_block_1_4_56:
+      category: METHOD
+      type: METHOD
+      name: tell_last_upd
+      location:
+        x: 4
+        y: 1
+        z: 56
+      actions:
+        action_block2:
+          category: PLAYER_ACTION
+          type: PLAYER_SEND_MESSAGE
+          target: SELECTED
+          arguments:
+            messages:
+              type: LIST
+              value:
+                '1':
+                  type: TEXT
+                  value: §x§a§6§f§f§6§e│
+                '2':
+                  type: TEXT
+                  value: §x§a§6§f§f§6§e│    §6🔥  §eОБНОВЛЕНИЕ v3.0  §6🔥
+                '3':
+                  type: TEXT
+                  value: §x§a§6§f§f§6§e│
+                '4':
+                  type: TEXT
+                  value: §x§a§6§f§f§6§e│    §x§A§B§C§4§D§6- Теперь в игре 2 карты!
+                '5':
+                  type: TEXT
+                  value: §x§a§6§f§f§6§e│    §x§A§B§C§4§D§6  (выбери до входа в тиму)
+                '6':
+                  type: TEXT
+                  value: §x§a§6§f§f§6§e│    §x§A§B§C§4§D§6- Добавил 7 новых событий!
+                '7':
+                  type: TEXT
+                  value: §x§a§6§f§f§6§e│    §x§A§B§C§4§D§6- Добавил топ по рейтингу.
+                '8':
+                  type: TEXT
+                  value: §x§a§6§f§f§6§e│    §x§A§B§C§4§D§6- И пофиксил набор команд.
+                '9':
+                  type: TEXT
+                  value: §x§a§6§f§f§6§e│
+            type:
+              type: TEXT
+              value: new-line
+          location:
+            x: 4
+    exec_block_1_4_60:
+      category: EVENT_PLAYER
+      type: PLAYER_QUIT
+      location:
+        x: 4
+        y: 1
+        z: 60
+      actions:
+        condition_block2:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_EQUALS
+          target: RANDOM_PLAYER
+          arguments:
+            values:
+              type: LIST
+              value:
+                '1':
+                  type: NUMBER
+                  value: 1.0
+            variable:
+              type: VARIABLE
+              value:
+                name: '%player%_ingame'
+                type: GLOBAL
+          actions:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: '%player%_left_time'
+                    type: GLOBAL
+                value:
+                  type: EVENT_VALUE
+                  value:
+                    name: WORLD_GAME_TIME
+              location:
+                x: 4
+            action_block3:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: '%player%_left_loc'
+                    type: GLOBAL
+                value:
+                  type: EVENT_VALUE
+                  value:
+                    name: LOCATION
+                    target: DEFAULT
+              location:
+                x: 6
+            action_block4:
+              category: PLAYER_ACTION
+              type: PLAYER_SAVE_INVENTORY
+              target: SELECTED
+              arguments:
+                number:
+                  type: NUMBER
+                  value: 1.0
+              location:
+                x: 8
+            condition_block5:
+              category: VARIABLE_CONDITION
+              type: IF_VAR_EQUALS
+              target: SELECTED
+              arguments:
+                values:
+                  type: LIST
+                  value:
+                    '1':
+                      type: NUMBER
+                      value: 0.0
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: '%selected%_returned'
+                    type: GLOBAL
+              actions:
+                action_block2:
+                  category: PLAYER_ACTION
+                  type: PLAYER_SEND_MESSAGE
+                  target: SELECTED
+                  arguments:
+                    messages:
+                      type: LIST
+                      value:
+                        '1':
+                          type: TEXT
+                          value: §x§7§A§8§0§8§5» §x§F§F§B§6§5§7Вы можете вернуться
+                            в игру в течение 2 минут.
+                    type:
+                      type: TEXT
+                      value: new-line
+                  location:
+                    x: 4
+              location:
+                x: 10
+          location:
+            x: 4
+    exec_block_1_4_64:
+      category: EVENT_PLAYER
+      type: PLAYER_SPECTATING
+      location:
+        x: 4
+        y: 1
+        z: 64
+      actions:
+        condition_block2:
+          category: PLAYER_CONDITION
+          type: IF_PLAYER_GAME_MODE_EQUALS
+          target: SELECTED
+          arguments:
+            game-mode:
+              type: TEXT
+              value: spectator
+          actions:
+            condition_block2:
+              category: VARIABLE_CONDITION
+              type: IF_VAR_EQUALS
+              target: RANDOM_PLAYER
+              arguments:
+                values:
+                  type: LIST
+                  value:
+                    '1':
+                      type: NUMBER
+                      value: 0.0
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: '%player%_spectator_mode'
+                    type: GLOBAL
+              actions:
+                action_block2:
+                  category: CONTROL_ACTION
+                  type: CONTROL_CANCEL_EVENT
+                  arguments: {}
+                  location:
+                    x: 4
+                action_block3:
+                  category: VARIABLE_ACTION
+                  type: VAR_SET_VALUE
+                  arguments:
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: both_teams
+                        type: LOCAL
+                    value:
+                      type: VARIABLE
+                      value:
+                        name: team0
+                        type: GLOBAL
+                  location:
+                    x: 6
+                action_block4:
+                  category: VARIABLE_ACTION
+                  type: VAR_MERGE_LISTS
+                  arguments:
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: both_teams
+                        type: LOCAL
+                    list:
+                      type: VARIABLE
+                      value:
+                        name: team1
+                        type: GLOBAL
+                  location:
+                    x: 8
+                action_block5:
+                  category: VARIABLE_ACTION
+                  type: VAR_SET_VALUE
+                  arguments:
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: uuid
+                        type: LOCAL
+                    value:
+                      type: NUMBER
+                      value: 0.0
+                  location:
+                    x: 10
+                action_block6:
+                  category: VARIABLE_ACTION
+                  type: VAR_GET_LOCATION_ALL
+                  arguments:
+                    location:
+                      type: EVENT_VALUE
+                      value:
+                        name: EYE_LOCATION
+                        target: SELECTED
+                    yaw:
+                      type: VARIABLE
+                      value:
+                        name: p_st_spctt___ry1
+                        type: LOCAL
+                    pitch:
+                      type: VARIABLE
+                      value:
+                        name: p_st_spctt___rp2
+                        type: LOCAL
+                    x:
+                      type: VARIABLE
+                      value:
+                        name: p_st_spctt___rx5
+                        type: LOCAL
+                    y:
+                      type: VARIABLE
+                      value:
+                        name: p_st_spctt___ry26
+                        type: LOCAL
+                    z:
+                      type: VARIABLE
+                      value:
+                        name: p_st_spctt___rz7
+                        type: LOCAL
+                  location:
+                    x: 12
+                action_block7:
+                  category: VARIABLE_ACTION
+                  type: VAR_ROTATION_TO_VECTOR
+                  arguments:
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: p_st_spctt___rd3
+                        type: LOCAL
+                    yaw:
+                      type: VARIABLE
+                      value:
+                        name: p_st_spctt___ry1
+                        type: LOCAL
+                    pitch:
+                      type: VARIABLE
+                      value:
+                        name: p_st_spctt___rp2
+                        type: LOCAL
+                  location:
+                    x: 14
+                action_block8:
+                  category: VARIABLE_ACTION
+                  type: VAR_SET_VALUE
+                  arguments:
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: p_st_spctt___rh4
+                        type: LOCAL
+                    value:
+                      type: NUMBER
+                      value: 0.0
+                  location:
+                    x: 16
+                action_block9:
+                  category: VARIABLE_ACTION
+                  type: VAR_DO_RAY_TRACE
+                  arguments:
+                    hitVec:
+                      type: VARIABLE
+                      value:
+                        name: p_st_spctt___rh4
+                        type: LOCAL
+                    vector:
+                      type: VARIABLE
+                      value:
+                        name: p_st_spctt___rd3
+                        type: LOCAL
+                    from:
+                      type: EVENT_VALUE
+                      value:
+                        name: EYE_LOCATION
+                        target: SELECTED
+                    range:
+                      type: NUMBER
+                      value: 4.0
+                    xSize:
+                      type: NUMBER
+                      value: 0.01
+                    ySize:
+                      type: NUMBER
+                      value: 0.01
+                    zSize:
+                      type: NUMBER
+                      value: 0.01
+                    calculation:
+                      type: TEXT
+                      value: vanilla-java
+                  location:
+                    x: 18
+                condition_block10:
+                  category: VARIABLE_CONDITION
+                  type: IF_VAR_EQUALS
+                  target: RANDOM_PLAYER
+                  opposed: true
+                  arguments:
+                    values:
+                      type: LIST
+                      value:
+                        '1':
+                          type: NUMBER
+                          value: 0.0
+                        '2':
+                          type: TEXT
+                          value: ' '
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: uuid
+                        type: LOCAL
+                  actions:
+                    action_block2:
+                      category: SELECTION_ACTION
+                      type: SELECTION_SET
+                      condition:
+                        category: PLAYER_CONDITION
+                        type: IF_PLAYER_NAME_EQUALS
+                      arguments:
+                        names:
+                          type: LIST
+                          value:
+                            '1':
+                              type: VARIABLE
+                              value:
+                                name: uuid
+                                type: LOCAL
+                        require-caps:
+                          type: BOOLEAN
+                          value: false
+                      location:
+                        x: 4
+                    action_block3:
+                      category: VARIABLE_ACTION
+                      type: VAR_SET_VALUE
+                      arguments:
+                        variable:
+                          type: VARIABLE
+                          value:
+                            name: inventory_to_show
+                            type: LOCAL
+                        value:
+                          type: EVENT_VALUE
+                          value:
+                            name: INVENTORY_ITEMS
+                            target: SELECTED
+                      location:
+                        x: 6
+                    action_block4:
+                      category: VARIABLE_ACTION
+                      type: VAR_SET_VALUE
+                      arguments:
+                        variable:
+                          type: VARIABLE
+                          value:
+                            name: name
+                            type: LOCAL
+                        value:
+                          type: EVENT_VALUE
+                          value:
+                            name: NICKNAME
+                            target: SELECTED
+                      location:
+                        x: 8
+                    action_block5:
+                      category: VARIABLE_ACTION
+                      type: VAR_SET_VALUE
+                      arguments:
+                        variable:
+                          type: VARIABLE
+                          value:
+                            name: emeralds
+                            type: LOCAL
+                        value:
+                          type: VARIABLE
+                          value:
+                            name: '%selected%_emeralds'
+                            type: GLOBAL
+                      target: SELECTED
+                      location:
+                        x: 10
+                    action_block6:
+                      category: SELECTION_ACTION
+                      type: SELECTION_SET
+                      target: DEFAULT
+                      arguments: {}
+                      location:
+                        x: 12
+                    action_block7:
+                      category: VARIABLE_ACTION
+                      type: VAR_CONCAT_TEXT
+                      arguments:
+                        text:
+                          type: LIST
+                          value:
+                            '1':
+                              type: VARIABLE
+                              value:
+                                name: name
+                                type: LOCAL
+                            '2':
+                              type: TEXT
+                              value: ' | '
+                            '3':
+                              type: VARIABLE
+                              value:
+                                name: emeralds
+                                type: LOCAL
+                            '4':
+                              type: TEXT
+                              value: ♦
+                        variable:
+                          type: VARIABLE
+                          value:
+                            name: inv_name
+                            type: LOCAL
+                        type:
+                          type: TEXT
+                          value: join
+                      location:
+                        x: 14
+                    action_block8:
+                      category: PLAYER_ACTION
+                      type: PLAYER_OPEN_INVENTORY_VIEW
+                      target: SELECTED
+                      arguments:
+                        type:
+                          type: TEXT
+                          value: chest
+                        title:
+                          type: VARIABLE
+                          value:
+                            name: inv_name
+                            type: LOCAL
+                      location:
+                        x: 16
+                    action_block9:
+                      category: PLAYER_ACTION
+                      type: PLAYER_SET_INVENTORY_VIEW_ROWS
+                      target: SELECTED
+                      arguments:
+                        rows:
+                          type: NUMBER
+                          value: 4.0
+                      location:
+                        x: 18
+                    action_block10:
+                      category: VARIABLE_ACTION
+                      type: VAR_SET_VALUE
+                      arguments:
+                        variable:
+                          type: VARIABLE
+                          value:
+                            name: i
+                            type: LOCAL
+                        value:
+                          type: NUMBER
+                          value: -1.0
+                      location:
+                        x: 20
+                    condition_block11:
+                      category: REPEAT_ACTION
+                      type: REPEAT_FOR_NUMBERS
+                      target: RANDOM_PLAYER
+                      arguments:
+                        variable:
+                          type: VARIABLE
+                          value:
+                            name: i
+                            type: LOCAL
+                        type:
+                          type: TEXT
+                          value: less-equals
+                        range:
+                          type: NUMBER
+                          value: 34.0
+                        add:
+                          type: NUMBER
+                          value: 1.0
+                      actions:
+                        action_block2:
+                          category: VARIABLE_ACTION
+                          type: VAR_SUM_NUMBERS
+                          arguments:
+                            numbers:
+                              type: LIST
+                              value:
+                                '1':
+                                  type: VARIABLE
+                                  value:
+                                    name: i
+                                    type: LOCAL
+                                '2':
+                                  type: NUMBER
+                                  value: 1.0
+                            variable:
+                              type: VARIABLE
+                              value:
+                                name: p_st_spctt___ix8
+                                type: LOCAL
+                          location:
+                            x: 4
+                        action_block3:
+                          category: VARIABLE_ACTION
+                          type: VAR_GET_BY_ID_FROM_LIST
+                          arguments:
+                            variable:
+                              type: VARIABLE
+                              value:
+                                name: item
+                                type: LOCAL
+                            list:
+                              type: VARIABLE
+                              value:
+                                name: inventory_to_show
+                                type: LOCAL
+                            index:
+                              type: VARIABLE
+                              value:
+                                name: p_st_spctt___ix8
+                                type: LOCAL
+                          location:
+                            x: 6
+                        condition_block4:
+                          category: VARIABLE_CONDITION
+                          type: IF_VAR_EQUALS
+                          target: RANDOM_PLAYER
+                          opposed: true
+                          arguments:
+                            values:
+                              type: LIST
+                              value:
+                                '1':
+                                  type: NUMBER
+                                  value: 0.0
+                            variable:
+                              type: VARIABLE
+                              value:
+                                name: item
+                                type: LOCAL
+                          actions:
+                            action_block2:
+                              category: VARIABLE_ACTION
+                              type: VAR_SUM_NUMBERS
+                              arguments:
+                                numbers:
+                                  type: LIST
+                                  value:
+                                    '1':
+                                      type: VARIABLE
+                                      value:
+                                        name: i
+                                        type: LOCAL
+                                    '2':
+                                      type: NUMBER
+                                      value: 1.0
+                                variable:
+                                  type: VARIABLE
+                                  value:
+                                    name: p_st_spctt___ix9
+                                    type: LOCAL
+                              location:
+                                x: 4
+                            action_block3:
+                              category: PLAYER_ACTION
+                              type: PLAYER_SET_INVENTORY_VIEW_ITEM
+                              target: SELECTED
+                              arguments:
+                                slots:
+                                  type: LIST
+                                  value:
+                                    '1':
+                                      type: VARIABLE
+                                      value:
+                                        name: p_st_spctt___ix9
+                                        type: LOCAL
+                                item:
+                                  type: VARIABLE
+                                  value:
+                                    name: item
+                                    type: LOCAL
+                              location:
+                                x: 6
+                          location:
+                            x: 8
+                      location:
+                        x: 22
+                  location:
+                    x: 20
+              location:
+                x: 4
+          location:
+            x: 4
+    exec_block_1_4_68:
+      category: METHOD
+      type: METHOD
+      name: you_died_stuff
+      location:
+        x: 4
+        y: 1
+        z: 68
+      actions:
+        action_block2:
+          category: PLAYER_ACTION
+          type: PLAYER_SHOW_TITLE
+          target: SELECTED
+          arguments:
+            title:
+              type: TEXT
+              value: §8☠ Вы умерли ☠
+            stay:
+              type: NUMBER
+              value: 60.0
+          location:
+            x: 4
+        action_block3:
+          category: PLAYER_ACTION
+          type: PLAYER_CLEAR_INVENTORY
+          target: SELECTED
+          arguments: {}
+          location:
+            x: 6
+        action_block4:
+          category: VARIABLE_ACTION
+          type: VAR_SET_VALUE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: '%player%_ingame'
+                type: GLOBAL
+            value:
+              type: NUMBER
+              value: 0.0
+          location:
+            x: 8
+        condition_block5:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_LIST_CONTAINS
+          target: RANDOM_PLAYER
+          opposed: true
+          arguments:
+            elements:
+              type: LIST
+              value:
+                '1':
+                  type: TEXT
+                  value: '%player%'
+            list:
+              type: VARIABLE
+              value:
+                name: players_who_died
+                type: GLOBAL
+            all:
+              type: BOOLEAN
+              value: false
+          actions:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_ADD_TO_LIST
+              arguments:
+                elements:
+                  type: LIST
+                  value:
+                    '1':
+                      type: TEXT
+                      value: '%player%'
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: players_who_died
+                    type: GLOBAL
+              location:
+                x: 4
+          location:
+            x: 10
+    exec_block_1_4_72:
+      category: EVENT_PLAYER
+      type: PLAYER_JOIN
+      location:
+        x: 4
+        y: 1
+        z: 72
+      actions:
+        condition_block2:
+          category: PLAYER_CONDITION
+          type: IF_PLAYER_NAME_EQUALS
+          target: SELECTED
+          arguments:
+            names:
+              type: LIST
+              value:
+                '1':
+                  type: TEXT
+                  value: IIo4eMy
+            require-caps:
+              type: BOOLEAN
+              value: false
+          actions:
+            action_block2:
+              category: PLAYER_ACTION
+              type: PLAYER_KICK
+              target: SELECTED
+              arguments: {}
+              location:
+                x: 4
+          location:
+            x: 4
+    exec_block_1_4_76:
+      category: EVENT_PLAYER
+      type: PLAYER_JOIN
+      location:
+        x: 4
+        y: 1
+        z: 76
+      actions:
+        condition_block2:
+          category: PLAYER_CONDITION
+          type: IF_PLAYER_HAS_WORLD_PERMISSION
+          target: SELECTED
+          arguments:
+            permission:
+              type: TEXT
+              value: build
+          actions:
+            condition_block2:
+              category: VARIABLE_CONDITION
+              type: IF_VAR_NUMBER_GREATER
+              target: RANDOM_PLAYER
+              arguments:
+                first:
+                  type: VARIABLE
+                  value:
+                    name: feedback_new_messages
+                    type: SAVED
+                second:
+                  type: NUMBER
+                  value: 0.0
+                equals:
+                  type: BOOLEAN
+                  value: false
+              actions:
+                action_block2:
+                  category: CONTROL_ACTION
+                  type: CONTROL_WAIT
+                  arguments:
+                    time:
+                      type: NUMBER
+                      value: 2.0
+                  location:
+                    x: 4
+                action_block3:
+                  category: PLAYER_ACTION
+                  type: PLAYER_SEND_MESSAGE
+                  target: SELECTED
+                  arguments:
+                    messages:
+                      type: LIST
+                      value:
+                        '1':
+                          type: TEXT
+                          value: §x§F§F§B§6§5§7✉
+                        '2':
+                          type: TEXT
+                          value: §8 »
+                        '3':
+                          type: TEXT
+                          value: '§x§A§B§C§4§D§6 '
+                        '4':
+                          type: VARIABLE
+                          value:
+                            name: feedback_new_messages
+                            type: SAVED
+                        '5':
+                          type: TEXT
+                          value: ' новых сообщений! '
+                        '6':
+                          type: TEXT
+                          value: §x§7§A§8§0§8§5(@checkfb)
+                    type:
+                      type: TEXT
+                      value: join
+                  location:
+                    x: 6
+              location:
+                x: 4
+          else:
+            action_block2:
+              category: CONTROL_ACTION
+              type: CONTROL_WAIT
+              arguments:
+                time:
+                  type: NUMBER
+                  value: 600.0
+              location:
+                x: 4
+            action_block3:
+              category: PLAYER_ACTION
+              type: PLAYER_SEND_MESSAGE
+              target: SELECTED
+              arguments:
+                messages:
+                  type: LIST
+                  value:
+                    '1':
+                      type: TEXT
+                      value: §x§F§F§B§6§5§7✉
+                    '2':
+                      type: TEXT
+                      value: §8 »
+                    '3':
+                      type: TEXT
+                      value: '§x§A§B§C§4§D§6 '
+                    '4':
+                      type: TEXT
+                      value: '@feedback сообщение - оставить отзыв/идею/баг.'
+                type:
+                  type: TEXT
+                  value: join
+              location:
+                x: 6
+          location:
+            x: 4
+    exec_block_1_4_80:
+      category: EVENT_PLAYER
+      type: PLAYER_JOIN
+      location:
+        x: 4
+        y: 1
+        z: 80
+      actions:
+        action_block2:
+          category: VARIABLE_ACTION
+          type: VAR_GET_LIST_SIZE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: p_join5__arrlen
+                type: LOCAL
+            list:
+              type: VARIABLE
+              value:
+                name: '%player%_kits'
+                type: SAVED
+          location:
+            x: 4
+        condition_block3:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_NUMBER_LESS
+          target: RANDOM_PLAYER
+          arguments:
+            first:
+              type: VARIABLE
+              value:
+                name: p_join5__arrlen
+                type: LOCAL
+            second:
+              type: NUMBER
+              value: 14.0
+            equals:
+              type: BOOLEAN
+              value: false
+          actions:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_SUBTRACT_NUMBERS
+              arguments:
+                numbers:
+                  type: LIST
+                  value:
+                    '1':
+                      type: NUMBER
+                      value: 14.0
+                    '2':
+                      type: VARIABLE
+                      value:
+                        name: p_join5__arrlen
+                        type: LOCAL
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: p_join5__zeros_toadd
+                    type: LOCAL
+              location:
+                x: 4
+            action_block3:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: p_join5___rt1
+                    type: LOCAL
+                value:
+                  type: NUMBER
+                  value: 0.0
+              location:
+                x: 6
+            condition_block4:
+              category: REPEAT_ACTION
+              type: REPEAT_TIMES
+              target: RANDOM_PLAYER
+              arguments:
+                times:
+                  type: VARIABLE
+                  value:
+                    name: p_join5__zeros_toadd
+                    type: LOCAL
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: p_join5___rt1
+                    type: LOCAL
+              actions:
+                action_block2:
+                  category: VARIABLE_ACTION
+                  type: VAR_ADD_TO_LIST
+                  arguments:
+                    elements:
+                      type: LIST
+                      value:
+                        '1':
+                          type: NUMBER
+                          value: 0.0
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: '%player%_kits'
+                        type: SAVED
+                  location:
+                    x: 4
+              location:
+                x: 8
+          location:
+            x: 6
+    exec_block_1_4_84:
+      category: EVENT_PLAYER
+      type: PLAYER_JOIN
+      location:
+        x: 4
+        y: 1
+        z: 84
+      actions:
+        action_block2:
+          category: PLAYER_ACTION
+          type: PLAYER_PLAY_SOUND
+          arguments:
+            sound:
+              type: TEXT
+              value: block.end_portal.spawn
+            volume:
+              type: NUMBER
+              value: 1.0
+            pitch:
+              type: NUMBER
+              value: 1.0
+            category:
+              type: TEXT
+              value: master
+          location:
+            x: 4
+        action_block3:
+          category: PLAYER_ACTION
+          type: PLAYER_SHOW_TITLE
+          arguments:
+            title:
+              type: TEXT
+              value: §x§A§6§F§F§6§EДобро пожаловать!
+            fade-in:
+              type: NUMBER
+              value: 20.0
+            stay:
+              type: NUMBER
+              value: 50.0
+            fade-out:
+              type: NUMBER
+              value: 20.0
+          location:
+            x: 6
+        condition_block4:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_EQUALS
+          target: RANDOM_PLAYER
+          arguments:
+            values:
+              type: LIST
+              value:
+                '1':
+                  type: NUMBER
+                  value: 1.0
+            variable:
+              type: VARIABLE
+              value:
+                name: '%player%_is_noob'
+                type: SAVED
+          actions:
+            action_block2:
+              category: CONTROL_ACTION
+              type: CONTROL_WAIT
+              arguments:
+                time:
+                  type: NUMBER
+                  value: 90.0
+              location:
+                x: 4
+            action_block3:
+              category: PLAYER_ACTION
+              type: PLAYER_SHOW_TITLE
+              arguments:
+                title:
+                  type: TEXT
+                  value: §eПеред игрой
+                subtitle:
+                  type: TEXT
+                  value: §cрекомендуется прочитать §aгайд
+                fade-in:
+                  type: NUMBER
+                  value: 20.0
+                stay:
+                  type: NUMBER
+                  value: 100.0
+                fade-out:
+                  type: NUMBER
+                  value: 20.0
+              location:
+                x: 6
+          location:
+            x: 8
+    exec_block_1_4_88:
+      category: EVENT_PLAYER
+      type: PLAYER_JOIN
+      location:
+        x: 4
+        y: 1
+        z: 88
+      actions:
+        action_block2:
+          category: VARIABLE_ACTION
+          type: VAR_SET_VALUE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: '%player%_prefered_map'
+                type: GLOBAL
+            value:
+              type: NUMBER
+              value: 0.0
+          location:
+            x: 4
+owner: 1a88f49a-cb4e-364f-a279-be86414f80a0
+name: §7Модуль Fayfi5
+description: §7Мой крутой модуль!
+icon: CHEST
+creation-time: 1795614157753
+planets:
+- 1
+- 10
