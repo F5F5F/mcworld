@@ -1,0 +1,3062 @@
+owner: 1a88f49a-cb4e-364f-a279-be86414f80a0
+name: §6Фидбек (@feedback/@checkfb)
+description: '§7Система отзывов и сообщений об ошибках. Команды: @feedback сообщение,
+  @checkfb (админам).'
+icon: CHEST
+creation-time: 1797230233966
+planets:
+- 19
+code:
+  blocks:
+    exec_block_1_4_4:
+      category: EVENT_WORLD
+      type: WORLD_PLAY_MODE
+      location:
+        x: 4
+        y: 1
+        z: 4
+      actions:
+        condition_block2:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_EXISTS
+          target: RANDOM_PLAYER
+          opposed: true
+          arguments:
+            variables:
+              type: LIST
+              value:
+                '1':
+                  type: VARIABLE
+                  value:
+                    name: feedback_storage
+                    type: SAVED
+            all:
+              type: BOOLEAN
+              value: false
+          location:
+            x: 4
+          actions:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_CREATE_LIST
+              arguments:
+                elements:
+                  type: LIST
+                  value: {}
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: feedback_storage
+                    type: SAVED
+              location:
+                x: 4
+        condition_block3:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_EXISTS
+          target: RANDOM_PLAYER
+          opposed: true
+          arguments:
+            variables:
+              type: LIST
+              value:
+                '1':
+                  type: VARIABLE
+                  value:
+                    name: feedback_storage_size
+                    type: SAVED
+            all:
+              type: BOOLEAN
+              value: false
+          location:
+            x: 4
+          actions:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: feedback_storage_size
+                    type: SAVED
+                value:
+                  type: NUMBER
+                  value: 450.0
+              location:
+                x: 4
+        condition_block4:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_EXISTS
+          target: RANDOM_PLAYER
+          opposed: true
+          arguments:
+            variables:
+              type: LIST
+              value:
+                '1':
+                  type: VARIABLE
+                  value:
+                    name: feedback_command_cooldown_in_ms
+                    type: SAVED
+            all:
+              type: BOOLEAN
+              value: false
+          location:
+            x: 4
+          actions:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: feedback_command_cooldown_in_ms
+                    type: SAVED
+                value:
+                  type: NUMBER
+                  value: 10000.0
+              location:
+                x: 4
+        condition_block5:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_EXISTS
+          target: RANDOM_PLAYER
+          opposed: true
+          arguments:
+            variables:
+              type: LIST
+              value:
+                '1':
+                  type: VARIABLE
+                  value:
+                    name: feedback_max_stored_messages_per_player
+                    type: SAVED
+            all:
+              type: BOOLEAN
+              value: false
+          location:
+            x: 4
+          actions:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: feedback_max_stored_messages_per_player
+                    type: SAVED
+                value:
+                  type: NUMBER
+                  value: 10.0
+              location:
+                x: 4
+        condition_block6:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_EXISTS
+          target: RANDOM_PLAYER
+          opposed: true
+          arguments:
+            variables:
+              type: LIST
+              value:
+                '1':
+                  type: VARIABLE
+                  value:
+                    name: feedback_new_messages
+                    type: SAVED
+            all:
+              type: BOOLEAN
+              value: false
+          location:
+            x: 4
+          actions:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: feedback_new_messages
+                    type: SAVED
+                value:
+                  type: NUMBER
+                  value: 0.0
+              location:
+                x: 4
+    exec_block_1_4_8:
+      category: EVENT_PLAYER
+      type: PLAYER_CHAT
+      location:
+        x: 4
+        y: 1
+        z: 8
+      actions:
+        condition_block2:
+          category: PLAYER_CONDITION
+          type: IF_PLAYER_MESSAGE_EQUALS
+          target: SELECTED
+          arguments:
+            messages:
+              type: LIST
+              value:
+                '1':
+                  type: TEXT
+                  value: '@checkfb'
+            require-caps:
+              type: BOOLEAN
+              value: false
+          actions:
+            condition_block2:
+              category: PLAYER_CONDITION
+              type: IF_PLAYER_HAS_WORLD_PERMISSION
+              target: SELECTED
+              arguments:
+                permission:
+                  type: TEXT
+                  value: build
+              actions:
+                action_block2:
+                  category: VARIABLE_ACTION
+                  type: VAR_SET_VALUE
+                  arguments:
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: '%selected%_feedback_page'
+                        type: GLOBAL
+                    value:
+                      type: NUMBER
+                      value: 1.0
+                  target: SELECTED
+                  location:
+                    x: 4
+                action_block3:
+                  category: PLAYER_ACTION
+                  type: PLAYER_PLAY_SOUND
+                  target: SELECTED
+                  arguments:
+                    sound:
+                      type: TEXT
+                      value: block.note_block.pling
+                    volume:
+                      type: NUMBER
+                      value: 0.6
+                    pitch:
+                      type: NUMBER
+                      value: 1.0
+                    category:
+                      type: TEXT
+                      value: master
+                    location:
+                      type: EVENT_VALUE
+                      value:
+                        name: LOCATION
+                        target: DEFAULT
+                  location:
+                    x: 6
+                action_block4:
+                  category: VARIABLE_ACTION
+                  type: VAR_SET_VALUE
+                  arguments:
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: check_feedback__page
+                        type: LOCAL
+                    value:
+                      type: VARIABLE
+                      value:
+                        name: '%selected%_feedback_page'
+                        type: GLOBAL
+                  target: SELECTED
+                  location:
+                    x: 8
+                action_block5:
+                  category: LAUNCH_METHOD_ACTION
+                  type: LAUNCH_METHOD
+                  name: check_feedback
+                  arguments: {}
+                  location:
+                    x: 10
+              else:
+                action_block2:
+                  category: PLAYER_ACTION
+                  type: PLAYER_SEND_MESSAGE
+                  target: SELECTED
+                  arguments:
+                    messages:
+                      type: LIST
+                      value:
+                        '1':
+                          type: TEXT
+                          value: §c❌ Недостаточно прав.
+                    type:
+                      type: TEXT
+                      value: new-line
+                  location:
+                    x: 4
+                action_block3:
+                  category: PLAYER_ACTION
+                  type: PLAYER_PLAY_SOUND
+                  target: SELECTED
+                  arguments:
+                    sound:
+                      type: TEXT
+                      value: entity.villager.no
+                    volume:
+                      type: NUMBER
+                      value: 0.8
+                    pitch:
+                      type: NUMBER
+                      value: 1.0
+                    category:
+                      type: TEXT
+                      value: master
+                    location:
+                      type: EVENT_VALUE
+                      value:
+                        name: LOCATION
+                        target: DEFAULT
+                  location:
+                    x: 6
+              location:
+                x: 4
+            action_block3:
+              category: CONTROL_ACTION
+              type: CONTROL_CANCEL_EVENT
+              arguments: {}
+              location:
+                x: 6
+          location:
+            x: 6
+        condition_block3:
+          category: PLAYER_CONDITION
+          type: IF_PLAYER_MESSAGE_EQUALS
+          target: SELECTED
+          arguments:
+            messages:
+              type: LIST
+              value:
+                '1':
+                  type: TEXT
+                  value: '@feedback'
+                '2':
+                  type: TEXT
+                  value: '@feedback '
+            require-caps:
+              type: BOOLEAN
+              value: false
+          actions:
+            action_block2:
+              category: PLAYER_ACTION
+              type: PLAYER_SEND_MESSAGE
+              target: SELECTED
+              arguments:
+                messages:
+                  type: LIST
+                  value:
+                    '1':
+                      type: TEXT
+                      value: '§e☞ Использование: @feedback сообщение'
+                type:
+                  type: TEXT
+                  value: new-line
+              location:
+                x: 4
+            action_block3:
+              category: PLAYER_ACTION
+              type: PLAYER_PLAY_SOUND
+              target: SELECTED
+              arguments:
+                sound:
+                  type: TEXT
+                  value: entity.villager.no
+                volume:
+                  type: NUMBER
+                  value: 0.8
+                pitch:
+                  type: NUMBER
+                  value: 1.0
+                category:
+                  type: TEXT
+                  value: master
+                location:
+                  type: EVENT_VALUE
+                  value:
+                    name: LOCATION
+                    target: DEFAULT
+              location:
+                x: 6
+            action_block4:
+              category: CONTROL_ACTION
+              type: CONTROL_CANCEL_EVENT
+              arguments: {}
+              location:
+                x: 8
+          location:
+            x: 8
+        condition_block4:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_TEXT_STARTS_WITH
+          target: RANDOM_PLAYER
+          arguments:
+            start:
+              type: LIST
+              value:
+                '1':
+                  type: TEXT
+                  value: '@feedback '
+            text:
+              type: EVENT_VALUE
+              value:
+                name: MESSAGE
+            ignore-caps:
+              type: BOOLEAN
+              value: false
+            ignore-colors:
+              type: BOOLEAN
+              value: false
+          actions:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_REPLACE_TEXT
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: p_chat10__feedback_message
+                    type: LOCAL
+                text:
+                  type: EVENT_VALUE
+                  value:
+                    name: MESSAGE
+                target:
+                  type: TEXT
+                  value: '@feedback '
+              location:
+                x: 4
+            action_block3:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: p_chat10__feedback_message
+                    type: LOCAL
+                value:
+                  type: VARIABLE
+                  value:
+                    name: p_chat10__feedback_message
+                    type: LOCAL
+              location:
+                x: 6
+            action_block4:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: p_chat10__ne_vlezlo
+                    type: LOCAL
+                value:
+                  type: VARIABLE
+                  value:
+                    name: feedback_new_messages
+                    type: SAVED
+              location:
+                x: 8
+            action_block5:
+              category: VARIABLE_ACTION
+              type: VAR_SET_VALUE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: record_fb__message
+                    type: LOCAL
+                value:
+                  type: VARIABLE
+                  value:
+                    name: p_chat10__feedback_message
+                    type: LOCAL
+              location:
+                x: 10
+            action_block6:
+              category: LAUNCH_METHOD_ACTION
+              type: LAUNCH_METHOD
+              name: record_fb
+              arguments: {}
+              location:
+                x: 12
+            action_block7:
+              category: CONTROL_ACTION
+              type: CONTROL_CANCEL_EVENT
+              arguments: {}
+              location:
+                x: 14
+            condition_block8:
+              category: VARIABLE_CONDITION
+              type: IF_VAR_NUMBER_GREATER
+              target: RANDOM_PLAYER
+              arguments:
+                first:
+                  type: VARIABLE
+                  value:
+                    name: feedback_new_messages
+                    type: SAVED
+                second:
+                  type: VARIABLE
+                  value:
+                    name: p_chat10__ne_vlezlo
+                    type: LOCAL
+                equals:
+                  type: BOOLEAN
+                  value: false
+              actions:
+                action_block2:
+                  category: SELECTION_ACTION
+                  type: SELECTION_SET
+                  condition:
+                    category: PLAYER_CONDITION
+                    type: IF_PLAYER_HAS_WORLD_PERMISSION
+                  arguments:
+                    permission:
+                      type: TEXT
+                      value: build
+                  location:
+                    x: 4
+                action_block3:
+                  category: VARIABLE_ACTION
+                  type: VAR_REPLACE_TEXT
+                  arguments:
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: fb_new_txt
+                        type: LOCAL
+                    text:
+                      type: VARIABLE
+                      value:
+                        name: feedback_new_messages
+                        type: SAVED
+                    target:
+                      type: TEXT
+                      value: '.0'
+                  location:
+                    x: 6
+                action_block4:
+                  category: PLAYER_ACTION
+                  type: PLAYER_SEND_MESSAGE
+                  arguments:
+                    messages:
+                      type: LIST
+                      value:
+                        '1':
+                          type: TEXT
+                          value: §x§F§F§B§6§5§7✉§8 »§x§A§B§C§4§D§6 %var_local(fb_new_txt)
+                            новых сообщений! §x§7§A§8§0§8§5(@checkfb)
+                    type:
+                      type: TEXT
+                      value: join
+                  location:
+                    x: 8
+              location:
+                x: 16
+          location:
+            x: 10
+    exec_block_1_4_12:
+      category: EVENT_PLAYER
+      type: PLAYER_JOIN
+      location:
+        x: 4
+        y: 1
+        z: 12
+      actions:
+        condition_block2:
+          category: PLAYER_CONDITION
+          type: IF_PLAYER_HAS_WORLD_PERMISSION
+          target: SELECTED
+          arguments:
+            permission:
+              type: TEXT
+              value: build
+          actions:
+            condition_block2:
+              category: VARIABLE_CONDITION
+              type: IF_VAR_NUMBER_GREATER
+              target: RANDOM_PLAYER
+              arguments:
+                first:
+                  type: VARIABLE
+                  value:
+                    name: feedback_new_messages
+                    type: SAVED
+                second:
+                  type: NUMBER
+                  value: 0.0
+                equals:
+                  type: BOOLEAN
+                  value: false
+              actions:
+                action_block2:
+                  category: CONTROL_ACTION
+                  type: CONTROL_WAIT
+                  arguments:
+                    time:
+                      type: NUMBER
+                      value: 2.0
+                  location:
+                    x: 4
+                action_block3:
+                  category: VARIABLE_ACTION
+                  type: VAR_REPLACE_TEXT
+                  arguments:
+                    variable:
+                      type: VARIABLE
+                      value:
+                        name: fb_new_txt
+                        type: LOCAL
+                    text:
+                      type: VARIABLE
+                      value:
+                        name: feedback_new_messages
+                        type: SAVED
+                    target:
+                      type: TEXT
+                      value: '.0'
+                  location:
+                    x: 6
+                action_block4:
+                  category: PLAYER_ACTION
+                  type: PLAYER_SEND_MESSAGE
+                  arguments:
+                    messages:
+                      type: LIST
+                      value:
+                        '1':
+                          type: TEXT
+                          value: §x§F§F§B§6§5§7✉§8 »§x§A§B§C§4§D§6 %var_local(fb_new_txt)
+                            новых сообщений! §x§7§A§8§0§8§5(@checkfb)
+                    type:
+                      type: TEXT
+                      value: join
+                  target: SELECTED
+                  location:
+                    x: 8
+              location:
+                x: 4
+          else:
+            action_block2:
+              category: CONTROL_ACTION
+              type: CONTROL_WAIT
+              arguments:
+                time:
+                  type: NUMBER
+                  value: 600.0
+              location:
+                x: 4
+            action_block3:
+              category: PLAYER_ACTION
+              type: PLAYER_SEND_MESSAGE
+              target: SELECTED
+              arguments:
+                messages:
+                  type: LIST
+                  value:
+                    '1':
+                      type: TEXT
+                      value: §x§F§F§B§6§5§7✉
+                    '2':
+                      type: TEXT
+                      value: §8 »
+                    '3':
+                      type: TEXT
+                      value: '§x§A§B§C§4§D§6 '
+                    '4':
+                      type: TEXT
+                      value: '@feedback сообщение - оставить отзыв/идею/баг.'
+                type:
+                  type: TEXT
+                  value: join
+              location:
+                x: 6
+          location:
+            x: 6
+    exec_block_1_4_16:
+      category: EVENT_PLAYER
+      type: PLAYER_CLICK_INVENTORY
+      location:
+        x: 4
+        y: 1
+        z: 16
+      actions:
+        condition_block2:
+          category: PLAYER_CONDITION
+          type: IF_PLAYER_IS_INVENTORY_OWN
+          opposed: true
+          arguments: {}
+          actions:
+            condition_block2:
+              category: PLAYER_CONDITION
+              type: IF_PLAYER_INVENTORY_NAME_EQUALS
+              target: SELECTED
+              arguments:
+                names:
+                  type: LIST
+                  value:
+                    '1':
+                      type: TEXT
+                      value: Обратная связь
+                require-color:
+                  type: BOOLEAN
+                  value: true
+                require-caps:
+                  type: BOOLEAN
+                  value: true
+              actions:
+                condition_block2:
+                  category: VARIABLE_CONDITION
+                  type: IF_VAR_ITEM_EQUALS
+                  target: RANDOM_PLAYER
+                  arguments:
+                    items:
+                      type: LIST
+                      value:
+                        '1':
+                          type: ITEM
+                          value:
+                            DataVersion: 4903
+                            id: minecraft:spectral_arrow
+                            count: 1
+                            components:
+                              minecraft:custom_name: '{italic: 0b, underlined: 0b,
+                                bold: 0b, color: "#FFB657", obfuscated: 0b, strikethrough:
+                                0b, text: "Предыдущая страница"}'
+                            schema_version: 1
+                    item:
+                      type: EVENT_VALUE
+                      value:
+                        name: ITEM
+                    ignore-amount:
+                      type: BOOLEAN
+                      value: true
+                    ignore-name:
+                      type: BOOLEAN
+                      value: false
+                    ignore-lore:
+                      type: BOOLEAN
+                      value: false
+                    ignore-enchantments:
+                      type: BOOLEAN
+                      value: false
+                    ignore-flags:
+                      type: BOOLEAN
+                      value: false
+                    ignore-material:
+                      type: BOOLEAN
+                      value: false
+                    ignore-damage:
+                      type: BOOLEAN
+                      value: true
+                  actions:
+                    action_block2:
+                      category: VARIABLE_ACTION
+                      type: VAR_SUBTRACT_ASSIGN_NUMBER
+                      arguments:
+                        variable:
+                          type: VARIABLE
+                          value:
+                            name: '%selected%_feedback_page'
+                            type: GLOBAL
+                        number:
+                          type: NUMBER
+                          value: 1.0
+                      target: SELECTED
+                      location:
+                        x: 4
+                    action_block3:
+                      category: VARIABLE_ACTION
+                      type: VAR_SET_VALUE
+                      arguments:
+                        variable:
+                          type: VARIABLE
+                          value:
+                            name: check_feedback__page
+                            type: LOCAL
+                        value:
+                          type: VARIABLE
+                          value:
+                            name: '%selected%_feedback_page'
+                            type: GLOBAL
+                      target: SELECTED
+                      location:
+                        x: 6
+                    action_block4:
+                      category: LAUNCH_METHOD_ACTION
+                      type: LAUNCH_METHOD
+                      name: check_feedback
+                      arguments: {}
+                      location:
+                        x: 8
+                    action_block5:
+                      category: PLAYER_ACTION
+                      type: PLAYER_PLAY_SOUND
+                      target: SELECTED
+                      arguments:
+                        sound:
+                          type: TEXT
+                          value: block.lever.click
+                        volume:
+                          type: NUMBER
+                          value: 0.6
+                        pitch:
+                          type: NUMBER
+                          value: 1.0
+                        category:
+                          type: TEXT
+                          value: master
+                        location:
+                          type: EVENT_VALUE
+                          value:
+                            name: LOCATION
+                            target: DEFAULT
+                      location:
+                        x: 10
+                  location:
+                    x: 4
+                condition_block3:
+                  category: VARIABLE_CONDITION
+                  type: IF_VAR_ITEM_EQUALS
+                  target: RANDOM_PLAYER
+                  arguments:
+                    items:
+                      type: LIST
+                      value:
+                        '1':
+                          type: ITEM
+                          value:
+                            DataVersion: 4903
+                            id: minecraft:spectral_arrow
+                            count: 1
+                            components:
+                              minecraft:custom_name: '{italic: 0b, underlined: 0b,
+                                bold: 0b, color: "#FFB657", obfuscated: 0b, strikethrough:
+                                0b, text: "Следующая страница"}'
+                            schema_version: 1
+                    item:
+                      type: EVENT_VALUE
+                      value:
+                        name: ITEM
+                    ignore-amount:
+                      type: BOOLEAN
+                      value: true
+                    ignore-name:
+                      type: BOOLEAN
+                      value: false
+                    ignore-lore:
+                      type: BOOLEAN
+                      value: false
+                    ignore-enchantments:
+                      type: BOOLEAN
+                      value: false
+                    ignore-flags:
+                      type: BOOLEAN
+                      value: false
+                    ignore-material:
+                      type: BOOLEAN
+                      value: false
+                    ignore-damage:
+                      type: BOOLEAN
+                      value: true
+                  actions:
+                    action_block2:
+                      category: VARIABLE_ACTION
+                      type: VAR_SUM_ASSIGN_NUMBER
+                      arguments:
+                        variable:
+                          type: VARIABLE
+                          value:
+                            name: '%selected%_feedback_page'
+                            type: GLOBAL
+                        number:
+                          type: NUMBER
+                          value: 1.0
+                      target: SELECTED
+                      location:
+                        x: 4
+                    action_block3:
+                      category: VARIABLE_ACTION
+                      type: VAR_SET_VALUE
+                      arguments:
+                        variable:
+                          type: VARIABLE
+                          value:
+                            name: check_feedback__page
+                            type: LOCAL
+                        value:
+                          type: VARIABLE
+                          value:
+                            name: '%selected%_feedback_page'
+                            type: GLOBAL
+                      target: SELECTED
+                      location:
+                        x: 6
+                    action_block4:
+                      category: LAUNCH_METHOD_ACTION
+                      type: LAUNCH_METHOD
+                      name: check_feedback
+                      arguments: {}
+                      location:
+                        x: 8
+                    action_block5:
+                      category: PLAYER_ACTION
+                      type: PLAYER_PLAY_SOUND
+                      target: SELECTED
+                      arguments:
+                        sound:
+                          type: TEXT
+                          value: block.lever.click
+                        volume:
+                          type: NUMBER
+                          value: 0.6
+                        pitch:
+                          type: NUMBER
+                          value: 1.0
+                        category:
+                          type: TEXT
+                          value: master
+                        location:
+                          type: EVENT_VALUE
+                          value:
+                            name: LOCATION
+                            target: DEFAULT
+                      location:
+                        x: 10
+                  location:
+                    x: 6
+                condition_block4:
+                  category: VARIABLE_CONDITION
+                  type: IF_VAR_ITEM_EQUALS
+                  target: RANDOM_PLAYER
+                  arguments:
+                    items:
+                      type: LIST
+                      value:
+                        '1':
+                          type: ITEM
+                          value:
+                            DataVersion: 4903
+                            id: minecraft:player_head
+                            count: 1
+                            schema_version: 1
+                    item:
+                      type: EVENT_VALUE
+                      value:
+                        name: ITEM
+                    ignore-amount:
+                      type: BOOLEAN
+                      value: true
+                    ignore-name:
+                      type: BOOLEAN
+                      value: true
+                    ignore-lore:
+                      type: BOOLEAN
+                      value: true
+                    ignore-enchantments:
+                      type: BOOLEAN
+                      value: true
+                    ignore-flags:
+                      type: BOOLEAN
+                      value: true
+                    ignore-material:
+                      type: BOOLEAN
+                      value: false
+                    ignore-damage:
+                      type: BOOLEAN
+                      value: true
+                  actions:
+                    condition_block2:
+                      category: VARIABLE_CONDITION
+                      type: IF_VAR_EQUALS
+                      target: RANDOM_PLAYER
+                      arguments:
+                        values:
+                          type: LIST
+                          value:
+                            '1':
+                              type: TEXT
+                              value: right
+                        variable:
+                          type: EVENT_VALUE
+                          value:
+                            name: CLICK_TYPE
+                      actions:
+                        action_block2:
+                          category: VARIABLE_ACTION
+                          type: VAR_GET_CUSTOM_DATA_FROM_ITEM
+                          arguments:
+                            variable:
+                              type: VARIABLE
+                              value:
+                                name: p_clck_inv__author
+                                type: LOCAL
+                            item:
+                              type: EVENT_VALUE
+                              value:
+                                name: ITEM
+                            key:
+                              type: TEXT
+                              value: author
+                          location:
+                            x: 4
+                        action_block3:
+                          category: VARIABLE_ACTION
+                          type: VAR_SUBTRACT_NUMBERS
+                          arguments:
+                            variable:
+                              type: VARIABLE
+                              value:
+                                name: p_clck_inv___pgb
+                                type: LOCAL
+                            numbers:
+                              type: LIST
+                              value:
+                                '1':
+                                  type: VARIABLE
+                                  value:
+                                    name: '%selected%_feedback_page'
+                                    type: GLOBAL
+                                '2':
+                                  type: NUMBER
+                                  value: 1.0
+                        action_block4:
+                          category: VARIABLE_ACTION
+                          type: VAR_MULTIPLY_NUMBER
+                          arguments:
+                            variable:
+                              type: VARIABLE
+                              value:
+                                name: p_clck_inv___pgb
+                                type: LOCAL
+                            numbers:
+                              type: LIST
+                              value:
+                                '1':
+                                  type: VARIABLE
+                                  value:
+                                    name: p_clck_inv___pgb
+                                    type: LOCAL
+                                '2':
+                                  type: NUMBER
+                                  value: 25.0
+                        action_block5:
+                          category: VARIABLE_ACTION
+                          type: VAR_SUM_NUMBERS
+                          arguments:
+                            variable:
+                              type: VARIABLE
+                              value:
+                                name: p_clck_inv___ix1
+                                type: LOCAL
+                            numbers:
+                              type: LIST
+                              value:
+                                '1':
+                                  type: VARIABLE
+                                  value:
+                                    name: p_clck_inv___pgb
+                                    type: LOCAL
+                                '2':
+                                  type: EVENT_VALUE
+                                  value:
+                                    name: CLICKED_SLOT
+                                '3':
+                                  type: NUMBER
+                                  value: 1.0
+                        action_block6:
+                          category: VARIABLE_ACTION
+                          type: VAR_GET_LIST_SIZE
+                          arguments:
+                            variable:
+                              type: VARIABLE
+                              value:
+                                name: p_clck_inv___fbs
+                                type: LOCAL
+                            list:
+                              type: VARIABLE
+                              value:
+                                name: feedback_storage
+                                type: SAVED
+                        condition_block7:
+                          category: VARIABLE_CONDITION
+                          type: IF_VAR_NUMBER_LESS
+                          target: RANDOM_PLAYER
+                          arguments:
+                            first:
+                              type: VARIABLE
+                              value:
+                                name: p_clck_inv___ix1
+                                type: LOCAL
+                            second:
+                              type: VARIABLE
+                              value:
+                                name: p_clck_inv___fbs
+                                type: LOCAL
+                            equals:
+                              type: BOOLEAN
+                              value: true
+                          actions:
+                            action_block2:
+                              category: VARIABLE_ACTION
+                              type: VAR_REMOVE_BY_ID_FROM_LIST
+                              arguments:
+                                variable:
+                                  type: VARIABLE
+                                  value:
+                                    name: feedback_storage
+                                    type: SAVED
+                                index:
+                                  type: VARIABLE
+                                  value:
+                                    name: p_clck_inv___ix1
+                                    type: LOCAL
+                              location:
+                                x: 4
+                            action_block3:
+                              category: VARIABLE_ACTION
+                              type: VAR_SUBTRACT_ASSIGN_NUMBER
+                              arguments:
+                                variable:
+                                  type: VARIABLE
+                                  value:
+                                    name: '%var_local(p_clck_inv__author)_feedback_stored_items_amount'
+                                    type: SAVED
+                                number:
+                                  type: NUMBER
+                                  value: 1.0
+                              location:
+                                x: 6
+                            action_block4:
+                              category: PLAYER_ACTION
+                              type: PLAYER_PLAY_SOUND
+                              target: SELECTED
+                              arguments:
+                                sound:
+                                  type: TEXT
+                                  value: entity.player.hurt_sweet_berry_bush
+                                volume:
+                                  type: NUMBER
+                                  value: 0.3
+                                pitch:
+                                  type: NUMBER
+                                  value: 1.25
+                                category:
+                                  type: TEXT
+                                  value: master
+                                location:
+                                  type: EVENT_VALUE
+                                  value:
+                                    name: LOCATION
+                                    target: DEFAULT
+                              location:
+                                x: 8
+                            action_block5:
+                              category: VARIABLE_ACTION
+                              type: VAR_SET_VALUE
+                              arguments:
+                                variable:
+                                  type: VARIABLE
+                                  value:
+                                    name: check_feedback__page
+                                    type: LOCAL
+                                value:
+                                  type: VARIABLE
+                                  value:
+                                    name: '%selected%_feedback_page'
+                                    type: GLOBAL
+                              target: SELECTED
+                              location:
+                                x: 10
+                            action_block6:
+                              category: LAUNCH_METHOD_ACTION
+                              type: LAUNCH_METHOD
+                              name: check_feedback
+                              arguments: {}
+                              location:
+                                x: 12
+                      location:
+                        x: 4
+                  location:
+                    x: 8
+                action_block5:
+                  category: CONTROL_ACTION
+                  type: CONTROL_CANCEL_EVENT
+                  arguments: {}
+                  location:
+                    x: 10
+              location:
+                x: 4
+          location:
+            x: 4
+    exec_block_1_4_20:
+      category: METHOD
+      type: METHOD
+      name: check_feedback
+      location:
+        x: 4
+        y: 1
+        z: 20
+      actions:
+        action_block2:
+          category: VARIABLE_ACTION
+          type: VAR_SUBTRACT_NUMBERS
+          arguments:
+            numbers:
+              type: LIST
+              value:
+                '1':
+                  type: VARIABLE
+                  value:
+                    name: check_feedback__page
+                    type: LOCAL
+                '2':
+                  type: NUMBER
+                  value: 1.0
+            variable:
+              type: VARIABLE
+              value:
+                name: check_feedback__first_i
+                type: LOCAL
+          location:
+            x: 4
+        action_block3:
+          category: VARIABLE_ACTION
+          type: VAR_MULTIPLY_NUMBER
+          arguments:
+            numbers:
+              type: LIST
+              value:
+                '1':
+                  type: VARIABLE
+                  value:
+                    name: check_feedback__first_i
+                    type: LOCAL
+                '2':
+                  type: NUMBER
+                  value: 25.0
+            variable:
+              type: VARIABLE
+              value:
+                name: check_feedback__first_i
+                type: LOCAL
+          location:
+            x: 6
+        action_block4:
+          category: VARIABLE_ACTION
+          type: VAR_GET_LIST_SIZE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: check_feedback__last_storage_i
+                type: LOCAL
+            list:
+              type: VARIABLE
+              value:
+                name: feedback_storage
+                type: SAVED
+          location:
+            x: 8
+        action_block5:
+          category: VARIABLE_ACTION
+          type: VAR_SUBTRACT_ASSIGN_NUMBER
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: check_feedback__last_storage_i
+                type: LOCAL
+            number:
+              type: NUMBER
+              value: 1.0
+          location:
+            x: 10
+        action_block6:
+          category: VARIABLE_ACTION
+          type: VAR_SUM_NUMBERS
+          arguments:
+            numbers:
+              type: LIST
+              value:
+                '1':
+                  type: VARIABLE
+                  value:
+                    name: check_feedback__first_i
+                    type: LOCAL
+                '2':
+                  type: NUMBER
+                  value: 44.0
+            variable:
+              type: VARIABLE
+              value:
+                name: check_feedback__last_i
+                type: LOCAL
+          location:
+            x: 12
+        action_block7:
+          category: VARIABLE_ACTION
+          type: VAR_MIN_NUMBER
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: check_feedback__last_i
+                type: LOCAL
+            first:
+              type: VARIABLE
+              value:
+                name: check_feedback__last_i
+                type: LOCAL
+            second:
+              type: VARIABLE
+              value:
+                name: check_feedback__last_storage_i
+                type: LOCAL
+          location:
+            x: 14
+        action_block8:
+          category: VARIABLE_ACTION
+          type: VAR_CONCAT_TEXT
+          arguments:
+            text:
+              type: LIST
+              value:
+                '1':
+                  type: TEXT
+                  value: '§x§2§C§9§E§D§3Страница: '
+                '2':
+                  type: VARIABLE
+                  value:
+                    name: check_feedback__page
+                    type: LOCAL
+            variable:
+              type: VARIABLE
+              value:
+                name: check_feedback__page_item_name
+                type: LOCAL
+            type:
+              type: TEXT
+              value: join
+          location:
+            x: 16
+        action_block9:
+          category: VARIABLE_ACTION
+          type: VAR_REPLACE_TEXT
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: check_feedback__page_item_name
+                type: LOCAL
+            text:
+              type: TEXT
+              value: '%var_local(check_feedback__page_item_name)'
+            target:
+              type: TEXT
+              value: '.0'
+          location:
+            x: 18
+        action_block10:
+          category: VARIABLE_ACTION
+          type: VAR_CLONE_ITEM
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: check_feedback__page_item
+                type: LOCAL
+            item:
+              type: ITEM
+              value:
+                DataVersion: 4903
+                id: minecraft:heart_of_the_sea
+                count: 1
+                schema_version: 1
+        action_block11:
+          category: VARIABLE_ACTION
+          type: VAR_SET_ITEM_DISPLAY_NAME
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: check_feedback__page_item
+                type: LOCAL
+            item:
+              type: ITEM
+              value:
+                DataVersion: 4903
+                id: minecraft:heart_of_the_sea
+                count: 1
+                schema_version: 1
+            name:
+              type: VARIABLE
+              value:
+                name: check_feedback__page_item_name
+                type: LOCAL
+          location:
+            x: 22
+        action_block12:
+          category: PLAYER_ACTION
+          type: PLAYER_OPEN_INVENTORY_VIEW
+          target: SELECTED
+          arguments:
+            type:
+              type: TEXT
+              value: chest
+            title:
+              type: TEXT
+              value: Обратная связь
+          location:
+            x: 24
+        action_block13:
+          category: PLAYER_ACTION
+          type: PLAYER_SET_INVENTORY_VIEW_ROWS
+          target: SELECTED
+          arguments:
+            rows:
+              type: NUMBER
+              value: 6.0
+          location:
+            x: 26
+        action_block14:
+          category: PLAYER_ACTION
+          type: PLAYER_SET_INVENTORY_VIEW_ROW_ITEMS
+          target: SELECTED
+          arguments:
+            items:
+              type: LIST
+              value:
+                '1':
+                  type: ITEM
+                  value:
+                    DataVersion: 4903
+                    id: minecraft:gray_stained_glass_pane
+                    count: 1
+                    components:
+                      minecraft:custom_name: '{italic: 0b, text: ""}'
+                    schema_version: 1
+                '2':
+                  type: ITEM
+                  value:
+                    DataVersion: 4903
+                    id: minecraft:gray_stained_glass_pane
+                    count: 1
+                    components:
+                      minecraft:custom_name: '{italic: 0b, text: ""}'
+                    schema_version: 1
+                '3':
+                  type: ITEM
+                  value:
+                    DataVersion: 4903
+                    id: minecraft:gray_stained_glass_pane
+                    count: 1
+                    components:
+                      minecraft:custom_name: '{italic: 0b, text: ""}'
+                    schema_version: 1
+                '4':
+                  type: ITEM
+                  value:
+                    DataVersion: 4903
+                    id: minecraft:gray_stained_glass_pane
+                    count: 1
+                    components:
+                      minecraft:custom_name: '{italic: 0b, text: ""}'
+                    schema_version: 1
+                '5':
+                  type: VARIABLE
+                  value:
+                    name: check_feedback__page_item
+                    type: LOCAL
+                '6':
+                  type: ITEM
+                  value:
+                    DataVersion: 4903
+                    id: minecraft:gray_stained_glass_pane
+                    count: 1
+                    components:
+                      minecraft:custom_name: '{italic: 0b, text: ""}'
+                    schema_version: 1
+                '7':
+                  type: ITEM
+                  value:
+                    DataVersion: 4903
+                    id: minecraft:gray_stained_glass_pane
+                    count: 1
+                    components:
+                      minecraft:custom_name: '{italic: 0b, text: ""}'
+                    schema_version: 1
+                '8':
+                  type: ITEM
+                  value:
+                    DataVersion: 4903
+                    id: minecraft:gray_stained_glass_pane
+                    count: 1
+                    components:
+                      minecraft:custom_name: '{italic: 0b, text: ""}'
+                    schema_version: 1
+                '9':
+                  type: ITEM
+                  value:
+                    DataVersion: 4903
+                    id: minecraft:gray_stained_glass_pane
+                    count: 1
+                    components:
+                      minecraft:custom_name: '{italic: 0b, text: ""}'
+                    schema_version: 1
+            row:
+              type: NUMBER
+              value: 6.0
+            replace-with-air:
+              type: BOOLEAN
+              value: false
+          location:
+            x: 28
+        condition_block15:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_NUMBER_GREATER
+          target: RANDOM_PLAYER
+          arguments:
+            first:
+              type: VARIABLE
+              value:
+                name: check_feedback__first_i
+                type: LOCAL
+            second:
+              type: NUMBER
+              value: 0.0
+            equals:
+              type: BOOLEAN
+              value: false
+          actions:
+            action_block2:
+              category: PLAYER_ACTION
+              type: PLAYER_SET_INVENTORY_VIEW_ITEM
+              target: SELECTED
+              arguments:
+                slots:
+                  type: LIST
+                  value:
+                    '1':
+                      type: NUMBER
+                      value: 46.0
+                item:
+                  type: ITEM
+                  value:
+                    DataVersion: 4903
+                    id: minecraft:spectral_arrow
+                    count: 1
+                    components:
+                      minecraft:custom_name: '{italic: 0b, underlined: 0b, bold: 0b,
+                        color: "#FFB657", obfuscated: 0b, strikethrough: 0b, text:
+                        "Предыдущая страница"}'
+                    schema_version: 1
+              location:
+                x: 4
+          location:
+            x: 30
+        condition_block16:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_NUMBER_LESS
+          target: RANDOM_PLAYER
+          arguments:
+            first:
+              type: VARIABLE
+              value:
+                name: check_feedback__last_i
+                type: LOCAL
+            second:
+              type: VARIABLE
+              value:
+                name: check_feedback__last_storage_i
+                type: LOCAL
+            equals:
+              type: BOOLEAN
+              value: false
+          actions:
+            action_block2:
+              category: PLAYER_ACTION
+              type: PLAYER_SET_INVENTORY_VIEW_ITEM
+              target: SELECTED
+              arguments:
+                slots:
+                  type: LIST
+                  value:
+                    '1':
+                      type: NUMBER
+                      value: 54.0
+                item:
+                  type: ITEM
+                  value:
+                    DataVersion: 4903
+                    id: minecraft:spectral_arrow
+                    count: 1
+                    components:
+                      minecraft:custom_name: '{italic: 0b, underlined: 0b, bold: 0b,
+                        color: "#FFB657", obfuscated: 0b, strikethrough: 0b, text:
+                        "Следующая страница"}'
+                    schema_version: 1
+              location:
+                x: 4
+          location:
+            x: 32
+        action_block17:
+          category: VARIABLE_ACTION
+          type: VAR_SUBTRACT_NUMBERS
+          arguments:
+            numbers:
+              type: LIST
+              value:
+                '1':
+                  type: VARIABLE
+                  value:
+                    name: check_feedback__first_i
+                    type: LOCAL
+                '2':
+                  type: NUMBER
+                  value: 1.0
+            variable:
+              type: VARIABLE
+              value:
+                name: check_feedback___rg1
+                type: LOCAL
+          location:
+            x: 34
+        action_block18:
+          category: VARIABLE_ACTION
+          type: VAR_SUBTRACT_NUMBERS
+          arguments:
+            numbers:
+              type: LIST
+              value:
+                '1':
+                  type: VARIABLE
+                  value:
+                    name: check_feedback__last_i
+                    type: LOCAL
+                '2':
+                  type: NUMBER
+                  value: 1.0
+            variable:
+              type: VARIABLE
+              value:
+                name: check_feedback___rg2
+                type: LOCAL
+          location:
+            x: 36
+        action_block19:
+          category: VARIABLE_ACTION
+          type: VAR_SET_VALUE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: check_feedback__i
+                type: LOCAL
+            value:
+              type: VARIABLE
+              value:
+                name: check_feedback___rg1
+                type: LOCAL
+          location:
+            x: 38
+        condition_block20:
+          category: REPEAT_ACTION
+          type: REPEAT_FOR_NUMBERS
+          target: RANDOM_PLAYER
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: check_feedback__i
+                type: LOCAL
+            type:
+              type: TEXT
+              value: less-equals
+            range:
+              type: VARIABLE
+              value:
+                name: check_feedback___rg2
+                type: LOCAL
+            add:
+              type: NUMBER
+              value: 1.0
+          actions:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_MODULAR_DIVIDE_NUMBERS
+              arguments:
+                numbers:
+                  type: LIST
+                  value:
+                    '1':
+                      type: VARIABLE
+                      value:
+                        name: check_feedback__i
+                        type: LOCAL
+                    '2':
+                      type: NUMBER
+                      value: 25.0
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: check_feedback__slot
+                    type: LOCAL
+              location:
+                x: 4
+            action_block3:
+              category: VARIABLE_ACTION
+              type: VAR_SUM_NUMBERS
+              arguments:
+                numbers:
+                  type: LIST
+                  value:
+                    '1':
+                      type: VARIABLE
+                      value:
+                        name: check_feedback__i
+                        type: LOCAL
+                    '2':
+                      type: NUMBER
+                      value: 1.0
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: check_feedback___ix3
+                    type: LOCAL
+              location:
+                x: 6
+            action_block4:
+              category: VARIABLE_ACTION
+              type: VAR_GET_BY_ID_FROM_LIST
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: check_feedback__e
+                    type: LOCAL
+                list:
+                  type: VARIABLE
+                  value:
+                    name: feedback_storage
+                    type: SAVED
+                index:
+                  type: VARIABLE
+                  value:
+                    name: check_feedback___ix3
+                    type: LOCAL
+              location:
+                x: 8
+            action_block5:
+              category: VARIABLE_ACTION
+              type: VAR_SUM_NUMBERS
+              arguments:
+                numbers:
+                  type: LIST
+                  value:
+                    '1':
+                      type: VARIABLE
+                      value:
+                        name: check_feedback__slot
+                        type: LOCAL
+                    '2':
+                      type: NUMBER
+                      value: 1.0
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: check_feedback___ix4
+                    type: LOCAL
+              location:
+                x: 10
+            action_block6:
+              category: PLAYER_ACTION
+              type: PLAYER_SET_INVENTORY_VIEW_ITEM
+              target: SELECTED
+              arguments:
+                slots:
+                  type: LIST
+                  value:
+                    '1':
+                      type: VARIABLE
+                      value:
+                        name: check_feedback___ix4
+                        type: LOCAL
+                item:
+                  type: VARIABLE
+                  value:
+                    name: check_feedback__e
+                    type: LOCAL
+              location:
+                x: 12
+          location:
+            x: 40
+        action_block21:
+          category: VARIABLE_ACTION
+          type: VAR_SET_VALUE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: feedback_new_messages
+                type: SAVED
+            value:
+              type: NUMBER
+              value: 0.0
+          location:
+            x: 42
+    exec_block_1_4_24:
+      category: METHOD
+      type: METHOD
+      name: record_fb
+      location:
+        x: 4
+        y: 1
+        z: 24
+      actions:
+        action_block2:
+          category: VARIABLE_ACTION
+          type: VAR_GET_LIST_SIZE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: record_fb__feedback_storage__cb5
+                type: LOCAL
+            list:
+              type: VARIABLE
+              value:
+                name: feedback_storage
+                type: SAVED
+          location:
+            x: 6
+        condition_block3:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_NUMBER_GREATER
+          target: RANDOM_PLAYER
+          arguments:
+            first:
+              type: VARIABLE
+              value:
+                name: record_fb__feedback_storage__cb5
+                type: LOCAL
+            second:
+              type: VARIABLE
+              value:
+                name: feedback_storage_size
+                type: SAVED
+            equals:
+              type: BOOLEAN
+              value: true
+          actions:
+            action_block2:
+              category: PLAYER_ACTION
+              type: PLAYER_SEND_MESSAGE
+              target: SELECTED
+              arguments:
+                messages:
+                  type: LIST
+                  value:
+                    '1':
+                      type: TEXT
+                      value: §c⚠ Хранилище переполнено.
+                type:
+                  type: TEXT
+                  value: new-line
+              location:
+                x: 4
+            action_block3:
+              category: PLAYER_ACTION
+              type: PLAYER_PLAY_SOUND
+              target: SELECTED
+              arguments:
+                sound:
+                  type: TEXT
+                  value: entity.villager.no
+                volume:
+                  type: NUMBER
+                  value: 0.8
+                pitch:
+                  type: NUMBER
+                  value: 1.0
+                category:
+                  type: TEXT
+                  value: master
+                location:
+                  type: EVENT_VALUE
+                  value:
+                    name: LOCATION
+                    target: DEFAULT
+              location:
+                x: 6
+          else:
+            action_block2:
+              category: LAUNCH_METHOD_ACTION
+              type: LAUNCH_METHOD
+              name: record_fb_x3
+              arguments: {}
+              location:
+                x: 4
+          location:
+            x: 8
+    exec_block_1_4_28:
+      category: METHOD
+      type: METHOD
+      name: record_fb_x1
+      location:
+        x: 4
+        y: 1
+        z: 28
+      actions:
+        action_block2:
+          category: VARIABLE_ACTION
+          type: VAR_SET_VALUE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: record_fb__feedback_item
+                type: LOCAL
+            value:
+              type: ITEM
+              value:
+                DataVersion: 4903
+                id: minecraft:player_head
+                count: 1
+                schema_version: 1
+          location:
+            x: 4
+        action_block3:
+          category: VARIABLE_ACTION
+          type: VAR_CLONE_ITEM
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: record_fb__feedback_item
+                type: LOCAL
+            item:
+              type: VARIABLE
+              value:
+                name: record_fb__feedback_item
+                type: LOCAL
+        action_block4:
+          category: VARIABLE_ACTION
+          type: VAR_SET_ITEM_SKULL_OWNER
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: record_fb__feedback_item
+                type: LOCAL
+            item:
+              type: VARIABLE
+              value:
+                name: record_fb__feedback_item
+                type: LOCAL
+            owner:
+              type: EVENT_VALUE
+              value:
+                name: NICKNAME
+                target: DEFAULT
+          location:
+            x: 8
+        action_block5:
+          category: VARIABLE_ACTION
+          type: VAR_CONCAT_TEXT
+          arguments:
+            text:
+              type: LIST
+              value:
+                '1':
+                  type: TEXT
+                  value: §x§F§F§B§6§5§7✉ §x§A§B§C§4§D§6Сообщение от %player%
+            variable:
+              type: VARIABLE
+              value:
+                name: record_fb__feedback_item_name
+                type: LOCAL
+            type:
+              type: TEXT
+              value: join-spaces
+          location:
+            x: 10
+        action_block6:
+          category: VARIABLE_ACTION
+          type: VAR_SET_ITEM_DISPLAY_NAME
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: record_fb__feedback_item
+                type: LOCAL
+            item:
+              type: VARIABLE
+              value:
+                name: record_fb__feedback_item
+                type: LOCAL
+            name:
+              type: VARIABLE
+              value:
+                name: record_fb__feedback_item_name
+                type: LOCAL
+          location:
+            x: 12
+        action_block7:
+          category: VARIABLE_ACTION
+          type: VAR_TEXT_LENGTH
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: record_fb___ln3
+                type: LOCAL
+            text:
+              type: VARIABLE
+              value:
+                name: record_fb__message
+                type: LOCAL
+          location:
+            x: 14
+        action_block8:
+          category: VARIABLE_ACTION
+          type: VAR_DIVIDE_NUMBER
+          arguments:
+            numbers:
+              type: LIST
+              value:
+                '1':
+                  type: VARIABLE
+                  value:
+                    name: record_fb___ln3
+                    type: LOCAL
+                '2':
+                  type: NUMBER
+                  value: 40.0
+            variable:
+              type: VARIABLE
+              value:
+                name: record_fb___q4
+                type: LOCAL
+          location:
+            x: 16
+        action_block9:
+          category: VARIABLE_ACTION
+          type: VAR_ROUND_NUMBER
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: record_fb___q4
+                type: LOCAL
+            number:
+              type: VARIABLE
+              value:
+                name: record_fb___q4
+                type: LOCAL
+            type:
+              type: TEXT
+              value: ceil
+            digits:
+              type: NUMBER
+              value: 0.0
+          location:
+            x: 18
+        action_block10:
+          category: VARIABLE_ACTION
+          type: VAR_CREATE_LIST
+          arguments:
+            elements:
+              type: LIST
+              value: {}
+            variable:
+              type: VARIABLE
+              value:
+                name: record_fb___ch11
+                type: LOCAL
+          location:
+            x: 20
+        action_block11:
+          category: VARIABLE_ACTION
+          type: VAR_SET_VALUE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: record_fb___c5
+                type: LOCAL
+            value:
+              type: NUMBER
+              value: 0.0
+          location:
+            x: 22
+        condition_block12:
+          category: REPEAT_ACTION
+          type: REPEAT_TIMES
+          target: RANDOM_PLAYER
+          arguments:
+            times:
+              type: VARIABLE
+              value:
+                name: record_fb___q4
+                type: LOCAL
+            variable:
+              type: VARIABLE
+              value:
+                name: record_fb___c5
+                type: LOCAL
+          actions:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_SUBTRACT_NUMBERS
+              arguments:
+                numbers:
+                  type: LIST
+                  value:
+                    '1':
+                      type: VARIABLE
+                      value:
+                        name: record_fb___c5
+                        type: LOCAL
+                    '2':
+                      type: NUMBER
+                      value: 1.0
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: record_fb___cm6
+                    type: LOCAL
+              location:
+                x: 4
+            action_block3:
+              category: VARIABLE_ACTION
+              type: VAR_MULTIPLY_NUMBER
+              arguments:
+                numbers:
+                  type: LIST
+                  value:
+                    '1':
+                      type: VARIABLE
+                      value:
+                        name: record_fb___cm6
+                        type: LOCAL
+                    '2':
+                      type: NUMBER
+                      value: 40.0
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: record_fb___of7
+                    type: LOCAL
+              location:
+                x: 6
+            action_block4:
+              category: VARIABLE_ACTION
+              type: VAR_SUM_NUMBERS
+              arguments:
+                numbers:
+                  type: LIST
+                  value:
+                    '1':
+                      type: VARIABLE
+                      value:
+                        name: record_fb___of7
+                        type: LOCAL
+                    '2':
+                      type: NUMBER
+                      value: 1.0
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: record_fb___fr8
+                    type: LOCAL
+              location:
+                x: 8
+            action_block5:
+              category: VARIABLE_ACTION
+              type: VAR_SUM_NUMBERS
+              arguments:
+                numbers:
+                  type: LIST
+                  value:
+                    '1':
+                      type: VARIABLE
+                      value:
+                        name: record_fb___fr8
+                        type: LOCAL
+                    '2':
+                      type: NUMBER
+                      value: 40.0
+                    '3':
+                      type: NUMBER
+                      value: -1.0
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: record_fb___to9
+                    type: LOCAL
+              location:
+                x: 10
+            action_block6:
+              category: VARIABLE_ACTION
+              type: VAR_SUBSTRING_TEXT
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: record_fb___pt10
+                    type: LOCAL
+                text:
+                  type: VARIABLE
+                  value:
+                    name: record_fb__message
+                    type: LOCAL
+                from:
+                  type: VARIABLE
+                  value:
+                    name: record_fb___fr8
+                    type: LOCAL
+                to:
+                  type: VARIABLE
+                  value:
+                    name: record_fb___to9
+                    type: LOCAL
+              location:
+                x: 12
+            action_block7:
+              category: VARIABLE_ACTION
+              type: VAR_ADD_TO_LIST
+              arguments:
+                elements:
+                  type: LIST
+                  value:
+                    '1':
+                      type: VARIABLE
+                      value:
+                        name: record_fb___pt10
+                        type: LOCAL
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: record_fb___ch11
+                    type: LOCAL
+              location:
+                x: 14
+          location:
+            x: 24
+        action_block13:
+          category: VARIABLE_ACTION
+          type: VAR_SET_VALUE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: record_fb__message
+                type: LOCAL
+            value:
+              type: VARIABLE
+              value:
+                name: record_fb___ch11
+                type: LOCAL
+          location:
+            x: 26
+        condition_block14:
+          category: REPEAT_ACTION
+          type: REPEAT_FOR_LIST
+          target: RANDOM_PLAYER
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: record_fb__e
+                type: LOCAL
+            list:
+              type: VARIABLE
+              value:
+                name: record_fb___ch11
+                type: LOCAL
+          actions:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_ADD_ITEM_LORE_LINE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: record_fb__feedback_item
+                    type: LOCAL
+                item:
+                  type: VARIABLE
+                  value:
+                    name: record_fb__feedback_item
+                    type: LOCAL
+                line:
+                  type: TEXT
+                  value: §x§F§F§B§6§5§7%var_local(record_fb__e)
+              location:
+                x: 4
+          location:
+            x: 28
+        action_block15:
+          category: VARIABLE_ACTION
+          type: VAR_FORMAT_UNIX_TIME
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: record_fb__date
+                type: LOCAL
+            time:
+              type: EVENT_VALUE
+              value:
+                name: UNIX_TIME
+            format:
+              type: TEXT
+              value: dd/MM/yyyy hh:mm:ss
+          location:
+            x: 30
+        action_block16:
+          category: VARIABLE_ACTION
+          type: VAR_CONCAT_TEXT
+          arguments:
+            text:
+              type: LIST
+              value:
+                '1':
+                  type: TEXT
+                  value: §x§7§A§8§0§8§5Дата:§x§A§B§C§4§D§6
+                '2':
+                  type: VARIABLE
+                  value:
+                    name: record_fb__date
+                    type: LOCAL
+            variable:
+              type: VARIABLE
+              value:
+                name: record_fb__date
+                type: LOCAL
+            type:
+              type: TEXT
+              value: join-spaces
+          location:
+            x: 32
+        action_block17:
+          category: VARIABLE_ACTION
+          type: VAR_ADD_ITEM_LORE_LINE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: record_fb__feedback_item
+                type: LOCAL
+            item:
+              type: VARIABLE
+              value:
+                name: record_fb__feedback_item
+                type: LOCAL
+            line:
+              type: TEXT
+              value: '%var_local(record_fb__date)'
+          location:
+            x: 34
+        action_block18:
+          category: LAUNCH_METHOD_ACTION
+          type: LAUNCH_METHOD
+          name: record_fb_x4
+          arguments: {}
+          location:
+            x: 36
+        action_block19:
+          category: VARIABLE_ACTION
+          type: VAR_ADD_ITEM_LORE_LINE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: record_fb__feedback_item
+                type: LOCAL
+            item:
+              type: VARIABLE
+              value:
+                name: record_fb__feedback_item
+                type: LOCAL
+            line:
+              type: TEXT
+              value: ' '
+          location:
+            x: 38
+        action_block20:
+          category: VARIABLE_ACTION
+          type: VAR_ADD_ITEM_LORE_LINE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: record_fb__feedback_item
+                type: LOCAL
+            item:
+              type: VARIABLE
+              value:
+                name: record_fb__feedback_item
+                type: LOCAL
+            line:
+              type: TEXT
+              value: §x§3§A§3§A§3§A[ПКМ] - удалить сообщение
+          location:
+            x: 40
+        action_block21:
+          category: VARIABLE_ACTION
+          type: VAR_SET_CUSTOM_DATA_TO_ITEM
+          arguments:
+            result:
+              type: VARIABLE
+              value:
+                name: record_fb__feedback_item
+                type: LOCAL
+            item:
+              type: VARIABLE
+              value:
+                name: record_fb__feedback_item
+                type: LOCAL
+            key:
+              type: TEXT
+              value: author
+            value:
+              type: TEXT
+              value: '%selected%'
+          target: SELECTED
+          location:
+            x: 42
+        action_block22:
+          category: VARIABLE_ACTION
+          type: VAR_ADD_TO_LIST
+          arguments:
+            elements:
+              type: LIST
+              value:
+                '1':
+                  type: VARIABLE
+                  value:
+                    name: record_fb__feedback_item
+                    type: LOCAL
+            variable:
+              type: VARIABLE
+              value:
+                name: feedback_storage
+                type: SAVED
+          location:
+            x: 44
+        action_block23:
+          category: PLAYER_ACTION
+          type: PLAYER_SEND_MESSAGE
+          target: SELECTED
+          arguments:
+            messages:
+              type: LIST
+              value:
+                '1':
+                  type: TEXT
+                  value: §x§A§6§F§F§6§E✔ Сообщение записано. Спасибо за фидбэк! ☻
+            type:
+              type: TEXT
+              value: new-line
+          location:
+            x: 46
+        action_block24:
+          category: PLAYER_ACTION
+          type: PLAYER_PLAY_SOUND
+          target: SELECTED
+          arguments:
+            sound:
+              type: TEXT
+              value: entity.player.levelup
+            volume:
+              type: NUMBER
+              value: 0.5
+            pitch:
+              type: NUMBER
+              value: 0.81
+            category:
+              type: TEXT
+              value: master
+            location:
+              type: EVENT_VALUE
+              value:
+                name: LOCATION
+                target: DEFAULT
+          location:
+            x: 48
+        action_block25:
+          category: VARIABLE_ACTION
+          type: VAR_SUM_ASSIGN_NUMBER
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: '%selected%_feedback_stored_items_amount'
+                type: SAVED
+            number:
+              type: NUMBER
+              value: 1.0
+          target: SELECTED
+          location:
+            x: 50
+        action_block26:
+          category: VARIABLE_ACTION
+          type: VAR_SUM_NUMBERS
+          arguments:
+            numbers:
+              type: LIST
+              value:
+                '1':
+                  type: EVENT_VALUE
+                  value:
+                    name: UNIX_TIME
+                '2':
+                  type: VARIABLE
+                  value:
+                    name: feedback_command_cooldown_in_ms
+                    type: SAVED
+            variable:
+              type: VARIABLE
+              value:
+                name: '%selected%_feedback_next_use'
+                type: SAVED
+          target: SELECTED
+          location:
+            x: 52
+        action_block27:
+          category: VARIABLE_ACTION
+          type: VAR_SUM_ASSIGN_NUMBER
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: feedback_new_messages
+                type: SAVED
+            number:
+              type: NUMBER
+              value: 1.0
+          location:
+            x: 54
+    exec_block_1_4_32:
+      category: METHOD
+      type: METHOD
+      name: record_fb_x2
+      location:
+        x: 4
+        y: 1
+        z: 32
+      actions:
+        condition_block2:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_NUMBER_LESS
+          target: SELECTED
+          arguments:
+            first:
+              type: EVENT_VALUE
+              value:
+                name: UNIX_TIME
+            second:
+              type: VARIABLE
+              value:
+                name: '%selected%_feedback_next_use'
+                type: SAVED
+            equals:
+              type: BOOLEAN
+              value: false
+          actions:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_SUBTRACT_NUMBERS
+              arguments:
+                numbers:
+                  type: LIST
+                  value:
+                    '1':
+                      type: VARIABLE
+                      value:
+                        name: '%selected%_feedback_next_use'
+                        type: SAVED
+                    '2':
+                      type: EVENT_VALUE
+                      value:
+                        name: UNIX_TIME
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: record_fb__delay
+                    type: LOCAL
+              target: SELECTED
+              location:
+                x: 4
+            action_block3:
+              category: VARIABLE_ACTION
+              type: VAR_DIVIDE_NUMBER
+              arguments:
+                numbers:
+                  type: LIST
+                  value:
+                    '1':
+                      type: VARIABLE
+                      value:
+                        name: record_fb__delay
+                        type: LOCAL
+                    '2':
+                      type: NUMBER
+                      value: 1000.0
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: record_fb___mx1
+                    type: LOCAL
+              location:
+                x: 6
+            action_block4:
+              category: VARIABLE_ACTION
+              type: VAR_ROUND_NUMBER
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: record_fb___mx1
+                    type: LOCAL
+                number:
+                  type: VARIABLE
+                  value:
+                    name: record_fb___mx1
+                    type: LOCAL
+                type:
+                  type: TEXT
+                  value: floor
+                digits:
+                  type: NUMBER
+                  value: 0.0
+              location:
+                x: 8
+            action_block5:
+              category: VARIABLE_ACTION
+              type: VAR_SUM_NUMBERS
+              arguments:
+                numbers:
+                  type: LIST
+                  value:
+                    '1':
+                      type: VARIABLE
+                      value:
+                        name: record_fb___mx1
+                        type: LOCAL
+                    '2':
+                      type: NUMBER
+                      value: 1.0
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: record_fb___mx2
+                    type: LOCAL
+              location:
+                x: 10
+            action_block6:
+              category: VARIABLE_ACTION
+              type: VAR_REPLACE_TEXT
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: record_fb___mx2
+                    type: LOCAL
+                text:
+                  type: TEXT
+                  value: '%var_local(record_fb___mx2)'
+                target:
+                  type: TEXT
+                  value: '.0'
+              location:
+                x: 12
+            action_block7:
+              category: PLAYER_ACTION
+              type: PLAYER_SEND_MESSAGE
+              target: SELECTED
+              arguments:
+                messages:
+                  type: LIST
+                  value:
+                    '1':
+                      type: TEXT
+                      value: §e⌛ Подождите %var_local(record_fb___mx2) сек. чтобы
+                        использовать команду снова.
+                type:
+                  type: TEXT
+                  value: new-line
+              location:
+                x: 14
+          else:
+            action_block2:
+              category: LAUNCH_METHOD_ACTION
+              type: LAUNCH_METHOD
+              name: record_fb_x1
+              arguments: {}
+              location:
+                x: 4
+          location:
+            x: 6
+    exec_block_1_4_36:
+      category: METHOD
+      type: METHOD
+      name: record_fb_x3
+      location:
+        x: 4
+        y: 1
+        z: 36
+      actions:
+        condition_block2:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_NUMBER_GREATER
+          target: SELECTED
+          arguments:
+            first:
+              type: VARIABLE
+              value:
+                name: '%selected%_feedback_stored_items_amount'
+                type: SAVED
+            second:
+              type: VARIABLE
+              value:
+                name: feedback_max_stored_messages_per_player
+                type: SAVED
+            equals:
+              type: BOOLEAN
+              value: true
+          actions:
+            action_block2:
+              category: PLAYER_ACTION
+              type: PLAYER_SEND_MESSAGE
+              target: SELECTED
+              arguments:
+                messages:
+                  type: LIST
+                  value:
+                    '1':
+                      type: TEXT
+                      value: §c❌ Вы достигли лимита хранящихся сообщений на игрока.
+                type:
+                  type: TEXT
+                  value: new-line
+              location:
+                x: 4
+            action_block3:
+              category: PLAYER_ACTION
+              type: PLAYER_PLAY_SOUND
+              target: SELECTED
+              arguments:
+                sound:
+                  type: TEXT
+                  value: entity.villager.no
+                volume:
+                  type: NUMBER
+                  value: 0.8
+                pitch:
+                  type: NUMBER
+                  value: 1.0
+                category:
+                  type: TEXT
+                  value: master
+                location:
+                  type: EVENT_VALUE
+                  value:
+                    name: LOCATION
+                    target: DEFAULT
+              location:
+                x: 6
+          else:
+            action_block2:
+              category: LAUNCH_METHOD_ACTION
+              type: LAUNCH_METHOD
+              name: record_fb_x2
+              arguments: {}
+              location:
+                x: 4
+          location:
+            x: 6
+    exec_block_1_4_40:
+      category: METHOD
+      type: METHOD
+      name: record_fb_x4
+      location:
+        x: 4
+        y: 1
+        z: 40
+      actions:
+        action_block2:
+          category: VARIABLE_ACTION
+          type: VAR_SET_VALUE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: record_fb__client
+                type: LOCAL
+            value:
+              type: EVENT_VALUE
+              value:
+                name: CLIENT_BRAND
+          location:
+            x: 4
+        condition_block3:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_IS_NULL
+          target: RANDOM_PLAYER
+          opposed: true
+          arguments:
+            values:
+              type: LIST
+              value:
+                '1':
+                  type: VARIABLE
+                  value:
+                    name: record_fb__client
+                    type: LOCAL
+          location:
+            x: 6
+          actions:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_CONCAT_TEXT
+              arguments:
+                text:
+                  type: LIST
+                  value:
+                    '1':
+                      type: TEXT
+                      value: '§x§7§A§8§0§8§5Клиент: §7%var_local(record_fb__client)'
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: record_fb__client
+                    type: LOCAL
+                type:
+                  type: TEXT
+                  value: join
+              location:
+                x: 4
+            action_block3:
+              category: VARIABLE_ACTION
+              type: VAR_ADD_ITEM_LORE_LINE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: record_fb__feedback_item
+                    type: LOCAL
+                item:
+                  type: VARIABLE
+                  value:
+                    name: record_fb__feedback_item
+                    type: LOCAL
+                line:
+                  type: TEXT
+                  value: '%var_local(record_fb__client)'
+              location:
+                x: 6
+          else: {}
+        action_block4:
+          category: VARIABLE_ACTION
+          type: VAR_SET_VALUE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: record_fb__lang1
+                type: LOCAL
+            value:
+              type: EVENT_VALUE
+              value:
+                name: LOCALE_LANGUAGE
+          location:
+            x: 8
+        action_block5:
+          category: VARIABLE_ACTION
+          type: VAR_SET_VALUE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: record_fb__lang2
+                type: LOCAL
+            value:
+              type: EVENT_VALUE
+              value:
+                name: LOCALE_COUNTRY
+          location:
+            x: 10
+        condition_block6:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_IS_NULL
+          target: RANDOM_PLAYER
+          opposed: true
+          arguments:
+            values:
+              type: LIST
+              value:
+                '1':
+                  type: VARIABLE
+                  value:
+                    name: record_fb__lang1
+                    type: LOCAL
+                '2':
+                  type: VARIABLE
+                  value:
+                    name: record_fb__lang2
+                    type: LOCAL
+            all:
+              type: BOOLEAN
+              value: true
+          location:
+            x: 12
+          actions:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_CONCAT_TEXT
+              arguments:
+                text:
+                  type: LIST
+                  value:
+                    '1':
+                      type: TEXT
+                      value: '§x§7§A§8§0§8§5Язык: §x§A§B§C§4§D§6%var_local(record_fb__lang1)
+                        | %var_local(record_fb__lang2)'
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: record_fb__lang1
+                    type: LOCAL
+                type:
+                  type: TEXT
+                  value: join
+              location:
+                x: 4
+            action_block3:
+              category: VARIABLE_ACTION
+              type: VAR_ADD_ITEM_LORE_LINE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: record_fb__feedback_item
+                    type: LOCAL
+                item:
+                  type: VARIABLE
+                  value:
+                    name: record_fb__feedback_item
+                    type: LOCAL
+                line:
+                  type: TEXT
+                  value: '%var_local(record_fb__lang1)'
+              location:
+                x: 6
+          else: {}
+        action_block7:
+          category: VARIABLE_ACTION
+          type: VAR_SET_VALUE
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: record_fb__rdist
+                type: LOCAL
+            value:
+              type: EVENT_VALUE
+              value:
+                name: CLIENT_VIEW_DISTANCE
+          location:
+            x: 14
+        action_block8:
+          category: VARIABLE_ACTION
+          type: VAR_REPLACE_TEXT
+          arguments:
+            variable:
+              type: VARIABLE
+              value:
+                name: record_fb__rdist
+                type: LOCAL
+            text:
+              type: VARIABLE
+              value:
+                name: record_fb__rdist
+                type: LOCAL
+            target:
+              type: TEXT
+              value: '.0'
+          location:
+            x: 16
+        condition_block9:
+          category: VARIABLE_CONDITION
+          type: IF_VAR_IS_NULL
+          target: RANDOM_PLAYER
+          opposed: true
+          arguments:
+            values:
+              type: LIST
+              value:
+                '1':
+                  type: VARIABLE
+                  value:
+                    name: record_fb__rdist
+                    type: LOCAL
+          location:
+            x: 18
+          actions:
+            action_block2:
+              category: VARIABLE_ACTION
+              type: VAR_CONCAT_TEXT
+              arguments:
+                text:
+                  type: LIST
+                  value:
+                    '1':
+                      type: TEXT
+                      value: '§x§7§A§8§0§8§5Прорисовка: §x§A§B§C§4§D§6%var_local(record_fb__rdist)'
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: record_fb__rdist
+                    type: LOCAL
+                type:
+                  type: TEXT
+                  value: join
+              location:
+                x: 4
+            action_block3:
+              category: VARIABLE_ACTION
+              type: VAR_ADD_ITEM_LORE_LINE
+              arguments:
+                variable:
+                  type: VARIABLE
+                  value:
+                    name: record_fb__feedback_item
+                    type: LOCAL
+                item:
+                  type: VARIABLE
+                  value:
+                    name: record_fb__feedback_item
+                    type: LOCAL
+                line:
+                  type: TEXT
+                  value: '%var_local(record_fb__rdist)'
+              location:
+                x: 6
+          else: {}
